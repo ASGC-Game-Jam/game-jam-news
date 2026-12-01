@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Digest: full report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --abyss:  #071f25;
+  --deep:   #0C343D;
+  --sea:    #134F5C;
+  --tide:   #45818E;
+  --foam:   #76A5AF;
+  --mist:   #D0E0E3;
+  --gold:   #E3B341;
+  --gold-2: #F2CF6B;
+  --ink:    #E6F0F2;
+  --muted:  #9FBCC2;
+  --card:   rgba(12, 52, 61, 0.82);
+  --line:   rgba(227, 179, 65, 0.35);
+}
+* { box-sizing: border-box; }
+html { background: var(--abyss); }
+body {
+  margin: 0; padding: 48px 0; min-height: 100vh; color: var(--ink);
+  font: 400 17px/1.7 "Poppins", "Segoe UI", Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -5%, rgba(118, 165, 175, 0.35), transparent 70%),
+    radial-gradient(circle at 15% 85%, rgba(69, 129, 142, 0.18), transparent 40%),
+    linear-gradient(180deg, var(--sea) 0%, var(--deep) 35%, var(--abyss) 100%);
+}
+main {
+  position: relative; max-width: 760px; margin: 0 auto; padding: 8px 48px 40px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(208, 224, 227, 0.08);
+}
+@media (max-width: 800px) {
+  body { padding: 0; }
+  main { margin: 0; padding: 4px 16px 32px; border-radius: 0; border-left: 0; border-right: 0; }
+}
+
+/* Masthead: brass double rules like the deck's logo */
+.masthead { text-align: center; padding: 28px 0 6px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 14px;
+  color: var(--gold); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+}
+.kicker::before, .kicker::after {
+  content: ""; width: 56px; height: 5px;
+  border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+}
+h1 {
+  margin: 14px 0 8px; text-align: center;
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.2; font-weight: 700;
+  color: var(--gold-2); text-shadow: 0 2px 18px rgba(227, 179, 65, 0.25);
+}
+h1 + p { text-align: center; margin: 0 0 28px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+h1 + p em { font-style: normal; color: var(--muted); font-size: 0.9rem; letter-spacing: 0.02em; }
+
+h2 {
+  display: flex; align-items: center; gap: 12px;
+  margin: 2.4em 0 0.8em; color: var(--gold); font-size: 1.35rem; font-weight: 600; line-height: 1.3;
+}
+h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+h3 { color: var(--mist); font-weight: 600; margin: 1.8em 0 0.5em; }
+
+p, li { color: var(--ink); }
+strong { color: #fff; font-weight: 600; }
+a { color: var(--foam); text-decoration-color: rgba(118, 165, 175, 0.5); text-underline-offset: 3px; }
+a:hover { color: var(--gold-2); text-decoration-color: var(--gold-2); }
+ul, ol { padding-left: 1.3em; }
+li { margin: 0.35em 0; }
+li::marker { color: var(--gold); }
+code { background: rgba(7, 31, 37, 0.7); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+img {
+  display: block; max-width: 100%; margin: 22px auto 6px; border-radius: 12px;
+  border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+img + em, main > p > em:only-child { display: block; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+blockquote {
+  position: relative; margin: 22px 0; padding: 16px 20px 14px 26px;
+  background: linear-gradient(135deg, rgba(19, 79, 92, 0.75), rgba(7, 31, 37, 0.6));
+  border: 1px solid rgba(118, 165, 175, 0.25); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0;
+}
+blockquote::before {
+  content: "\201C"; position: absolute; left: 10px; top: -14px;
+  font-size: 3rem; line-height: 1; color: var(--gold); opacity: 0.6;
+}
+blockquote p { margin: 0.3em 0; }
+blockquote p:last-child { color: var(--muted); font-size: 0.9rem; }
+
+hr { border: 0; height: 5px; margin: 40px 0 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+hr + p { text-align: center; color: var(--mist); font-style: italic; }
+
+/* Archive list */
+.sub { text-align: center; color: var(--muted); margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.editions { list-style: none; padding: 0; margin: 0; }
+.editions li { margin: 0; }
+.editions a {
+  display: block; padding: 16px 18px; margin: 10px 0; text-decoration: none;
+  border: 1px solid rgba(118, 165, 175, 0.2); border-radius: 12px; background: rgba(7, 31, 37, 0.45);
+  transition: border-color .15s, transform .15s, background .15s;
+}
+.editions a:hover { border-color: var(--gold); background: rgba(19, 79, 92, 0.6); transform: translateY(-1px); }
+.editions .title { display: block; color: var(--gold-2); font-weight: 600; font-size: 1.08rem; line-height: 1.35; }
+.editions .meta { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+</style>
+</head>
+<body><main>
+<h1>Server report: Nov 15 – Nov 22, 2026</h1>
+<h2>Puzzle Room 1 crunch, a 5.8 engine upgrade green light, and the Eureka system takes shape</h2>
+<p><strong>1002</strong> messages · <strong>69</strong> active members · <strong>45</strong> active channels</p>
+<p>Project Atlantis had a busy week: 1,002 messages from 69 active members. Most of the energy went into making Gameplay 1's two puzzle rooms real. VibeBlind (Seth), now tech lead since Andrea left, posted a Target Play Sequence that dbugslayer called "exactly what I was looking for." Matt Barnes set the MVP: both puzzles completable, the journal holds the needed info, and both puzzles are reachable from the shared level. CoffeeAddict built Interactable/Interactor actor components on MisterLaddie's branch 530 after MisterLaddie asked for help ahead of Alpha 2. VibeBlind also introduced the "Eureka system," where clues and items are combined to solve puzzles or unlock dialogue. He and Xhemoz sketched a Discovery/Item/Idea class design for Gameplay Pillar 2, planned for around Nov 28 / Thanksgiving with version 0.2.0. dbugslayer cut build 0.1.5 after fixing a Shipping build break (issue #620, PR #621) and shipped it to Steam's qa_testing branch and GitHub Releases.</p>
+<p>On the engine side, VibeBlind proposed moving to Unreal 5.8.4 to give artists Mesh Terrain sculpting and the Substrate Toon Shader. Xhemoz tested Mesh Terrain and found that setting the resolution to 100/100 cut load times from about a minute to roughly 10 seconds. dbugslayer agreed to take the risk since there's little content yet and planned to submit the upgrade PR. Narrative, Quest Design and Characters &amp; Cinematics coordinated through a Narrative Leads x Puzzle meeting on Nov 20. Act 1 quests went out to pairs, and the deadline for puzzle outlines and fleshed-out quests became Friday Nov 27. Ridley defended Dr. Longshore after Xelnath floated cuts, and characters are now prioritized by the act they appear in.</p>
+<p>The week also showed strain. Several members left or stepped back, including YosephAlex4nder, Sean, Sanya, and Pruthvi (weekends only during exams). Anrakyr noted much of the investigation pod is inactive, and producers are down to about five. Infrastructure hiccups needed fixing too: a 502 on the git LFS server, Gitea password resets after the security breach, and a flaky org-join link. QA (Hamm, ThePokePreston) reported being a bit behind and flagged a wander-mode/oxygen UI bug (#617). Art reorganized its tasks onto GitHub, and the Beautiful Corner showed off seagrass, coral and rock assets.</p>
+<h2>Themes</h2>
+<ul>
+<li><strong>Building Puzzle Room 1 and the Gameplay 1 vision</strong> — The team converged on a concrete Gameplay 1 goal: two working puzzle rooms where pressing the wires opens the door. Supporting pieces included the Target Play Sequence, Matt Barnes's MVP, CoffeeAddict's Interactable/Interactor components, and the 2D layout tickets #635/#636/#637 for Anrakyr, Xhemoz, Arda and Aldo. (#[Gameplay] Puzzle Room 1 - Wired Door Interactions, #Investigation, #[Gameplay] Level Architecture, #Build/Release Pipeline, #🎯│tech-discussions)</li>
+<li><strong>Eureka system, investigation and the Gameplay 2 design</strong> — Investigation terms were clarified: examine means first-person zone scanning, and inspect means studying a held item. Ridley confirmed there's no literal camera or photo feature. Discoveries (Ideas and Items) combine into eurekas that unlock puzzles or dialogue, which needs journal text from Quest/GWR. Gameplay Pillar 2 targets Nov 28. (#Investigation, #When does Gameplay Pillar 2 start? I, #Quest Design Pod Discussions, #Game Writing / Research Pod Discussions, #UI/UX - Cross-Discipline Discussion)</li>
+<li><strong>Upgrading to Unreal 5.8.4</strong> — The 5.8.4 upgrade was proposed for artist tooling: Mesh Terrain, the Substrate Toon Shader, and less Blender-to-Gitea friction. Xhemoz profiled Mesh Terrain performance, dbugslayer agreed to submit the upgrade PR from dtavares/upgrade-unreal-5.8, and Zef reminded tech art, VFX and animation to double-check their work after the upgrade. (#Unreal 5.8.4, #[Gameplay] Level Architecture, #❔art-questions❔, #💻│tech-lead-discussion)</li>
+<li><strong>Narrative, quests and characters racing to Nov 27</strong> — The Narrative Leads x Puzzle meeting set puzzle outlines for Nov 27, with journal and quest dialogue work starting Nov 28. sadegun93 assigned Act 1 quest pairs, tracked in issue #641. Characters are prioritized by act; Seayssal is done in 2D, and by Saturday only Silik's and the researcher's dialogue samples were missing. (#📝│narrative-lead-discussion, #Quest Design Pod Discussions, #Characters and Cinematics Pod Discussions, #art-voice-channel, #🎯│art-discussions)</li>
+<li><strong>Access, security and onboarding friction</strong> — Members dealt with the git LFS 502, Gitea password resets after the breach, an Nginx CVE patch, the flaky org-join link, and Josue's fork-vs-clone and credential setup. The team leaned on Docs/SETUP.md, the Gitea Lock Setup Guide and Git Credential Manager. (#🎯│tech-discussions, #Oxygen System, #tech-voice-channel, #Join ASGC game jam issue, #❔art-questions❔, #GitHub - ASGC-Game-Jam/asgc-gamejam-2026...)</li>
+<li><strong>Shrinking team and production reorganization</strong> — Departures and reduced availability (YosephAlex4nder, Sean, Sanya, Pruthvi, Plasmak) prompted check-ins on who is still active. Responsibilities may be reshuffled, and butchbear and EMatter organized GitHub boards for art, narrative and tech. QA is behind and needs to clear the 1.4 and 1.5 tasks. (#🎯│production-discussions, #Production Handoffs, #🎯│qa-discussions, #📢│qa-announcements, #🔕│leads-inactive-or-away, #@Production it that time again  almost)</li>
+</ul>
+<h2>Shoutouts</h2>
+<ul>
+<li><strong>dbugslayer</strong> — Fixed the Shipping build break (#620/#621), shipped 0.1.5 to Steam and GitHub Releases, green-lit the 5.8 upgrade, and kept the puzzle work focused, all while juggling family matters.</li>
+<li><strong>CoffeeAddict</strong> — Jumped in to help MisterLaddie by building the Interactable/Interactor components, and drove the Investigation Examination Mode UI mockups.</li>
+<li><strong>Xhemoz</strong> — Profiled Mesh Terrain on 5.8 (load times down from about 1 minute to about 10 seconds), clarified the puzzle 1 design, and spent voice time onboarding Josue.</li>
+<li><strong>butchbear</strong> — Organized the Narrative Leads x Puzzle meeting, moved the art board onto GitHub and collected usernames, and kept the character and dialogue tasks tracked.</li>
+<li><strong>Adrian</strong> — Fixed the git LFS 502 within minutes, applied security updates, patched Nginx for a new CVE, and granted repo access quickly.</li>
+</ul>
+<h2>Most active</h2>
+<ul>
+<li>VibeBlind: 153 messages</li>
+<li>butchbear: 121 messages</li>
+<li>Xhemoz: 101 messages</li>
+<li>dbugslayer: 98 messages</li>
+<li>cpgeiste: 52 messages</li>
+</ul>
+<hr />
+<h1>Channels</h1>
+<h2>#Investigation</h2>
+<p><em>154 messages from 10 people</em></p>
+<p>The week opened with dbugslayer pushing to pin down a concrete end-to-end investigation loop for puzzle 1: which clue, which world action, and which Examine feedback. VibeBlind (Seth), who has taken over as tech lead since Andrea left, shared the clue docs. The clue source types are held object, inventory item, landmark, dialogue and overheard barks. dbugslayer suggested stubbing with colored cubes and journal text so integration isn't blocked. Anrakyr clarified the original design intent. "Theories" are a narrative idea, not a mechanic. "Examine" meant scanning an investigation zone in first person, while "inspect" meant closely studying a held item, Resident Evil–style. Anrakyr also suggested a simplified or fake inventory if the real one gets cut. VibeBlind then introduced the "Eureka system": photograph clues and pick up items, combine them into new clues or items, and use those to solve puzzles or open dialogue options. This also gives a clean event hook for world actions. Anrakyr agreed it was close to the original vision. CoffeeAddict joined to help with Examine UI/UX and posted an Examination Mode mockup; binarie noted Ramiro would mock UI in the cross-discipline channel.</p>
+<p>There was some confusion about whether specific clues needed defining for puzzle 1. dbugslayer insisted they do, and VibeBlind confirmed Narrative has been tasked with the specifics. To move forward, VibeBlind asked Anrakyr to work with Xhemoz on rough 2D top-down maps of the puzzle 1 and 2 sequences (GitHub tickets #635 and #636) as prep for Gameplay 2. The maps should mark item and clue locations, with overlays for underwater vs land, NPC patrols, quest chain, landmarks and items. Xhemoz clarified several points:</p>
+<ul>
+<li>Puzzle 1 is the flooded laboratory puzzle with a wire-reconnect door leading to an oxygenated zone.</li>
+<li>The puzzle room shares one entrance/exit for now.</li>
+<li>The area is submerged.</li>
+</ul>
+<p>By week's end, Skullbuster asked for a catch-up and was pointed to issue #26 (Investigation &amp; Eureka). Anrakyr remarked that investigation is largely done as a feature and much of the pod is inactive. ThePokePreston suggested playtesting to find gaps.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>dbugslayer proposed stubbing the investigation loop with colored cubes and journal text so systems can integrate while content is decided.</li>
+<li>Anrakyr clarified that 'examine' means FPS scanning in an investigation zone, while 'inspect' means closely studying a held item; theories are narrative, not mechanical.</li>
+<li>VibeBlind introduced the 'Eureka system': photograph clues and pick up items, then combine them to unlock puzzle solutions or dialogue options.</li>
+<li>CoffeeAddict joined to refine Examine UI/UX and posted an Investigation Examination Mode mockup.</li>
+<li>VibeBlind confirmed Narrative has been tasked with defining the specific clues for puzzle 1.</li>
+<li>Anrakyr and Xhemoz took on 2D top-down level maps for puzzles 1 and 2 (tickets #635/#636), using layered overlays for submerged areas, NPCs, quests, landmarks and items.</li>
+<li>Xhemoz confirmed puzzle 1 is the submerged flooded-lab puzzle: reconnect the wires to open a door to an oxygenated zone.</li>
+<li>Anrakyr noted investigation is largely done as a feature and much of the pod has gone inactive.</li>
+</ul>
+<p><strong>Topics:</strong> Puzzle 1 end-to-end loop, Clue source types, Eureka system, Examine vs inspect, Examine UI/UX, 2D level layout maps, Submerged level design, Team activity</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Which specific clue and world action will be used for puzzle 1? (Handed to Narrative, not yet answered)</li>
+<li>Will there be a real inventory system, or a simplified/fake one?</li>
+<li>Where is the wire door puzzle documented? (Xhemoz said they'd look)</li>
+<li>Is there an established method or doc for expanding Seth's play sequence into concrete use cases?</li>
+<li>How does the 2D puzzle map relate to the surrounding level layout, which isn't defined beyond Unreal greyboxes?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>ok, so I'm taking some liberties with the mechanic so we can get a prototype and gameplay loop out (and goal for solving the puzzles via the clues at the end). Dubbing it the Eureka system.
+Basically you can look at take pictures of clues and you can pick up items. Then you add them together to make new clues or items. Those can be used to solve clues or open dialogue options. It also gives us a specific event to tie to action listeners for world events etc</p>
+<p>— <strong>VibeBlind</strong> in #Investigation (<a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1572101474618576960">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Let’s make them up them and use stubs in the meantime. We need to have something so we can integrate the system and actually build the gameplay. </p>
+<p>Colored cubes in the world and text on the journal should be enough to get going while other teams figure out the content.</p>
+<p>— <strong>dbugslayer</strong> in #Investigation (<a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1571631073799049307">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I'm fairly certain examine mode is basically a metriod scan visor tho, we can have a literal generic cube at the end of a puzzle we look at (in examine mode) for now for all I care</p>
+<p>— <strong>VibeBlind</strong> in #Investigation (<a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1571631443485008008">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>yeah see sorry haha I read the words "flooded" but brain isnt used to designing an underwater environment so without thinking about it my brain was thinking "knee deep" or something 🤣</p>
+<p>— <strong>Anrakyr</strong> in #Investigation (<a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1573497046839857333">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1572043042305613996">CoffeeAddict's Investigation Examination Mode UI mockup</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1573169100153163830">Xhemoz's hub markers pointing toward puzzles 1 and 2</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1573497863521181746">Reference image for a layered top-down map concept</a></li>
+</ul>
+<h2>#🎯│tech-discussions</h2>
+<p><em>71 messages from 12 people</em></p>
+<p>The week in #tech-discussions opened with access and server troubles. Pruthvi couldn't push to the <code>narrative-twine</code> repo; cpgeiste pointed to HOW-TO-EDIT.md, which says write access comes from Xelnath, and VibeBlind shared the asgcgithub.pulli.me sign-up page. On Sunday morning Xhemoz and cpgeiste hit a 502 Bad Gateway that broke git lfs locks. Adrian fixed it within minutes and also applied the latest security updates, after cpgeiste suggested being careful with updates now that frontier models are finding lots of vulnerabilities. Next came a round of lock sorting on L_Atlantis. cpgeiste explained that map locks can be per-actor rather than per-level. dbugslayer told everyone they were free to release any of his locks.</p>
+<p>Later in the week, cpgeiste flagged to VibeBlind that the org-join setup Andrea built no longer works. Jess asked for a Gitea password reset and found out an access token works instead. EMatter posted a status check on the puzzle room tasks, with links to the Puzzle room 1, Puzzle room 2 and Level architecture workspaces. Hamm's QA questions on issue #392 got routed to Xhemoz, who confirmed L_District1_Cityhub is the right level, and to the Level Architecture channel. Jacob Braunhut learned his crouching PR (#569) needs rework. VibeBlind said crouching isn't blocking anything but a hiding indicator will be needed soon, since puzzle 2 should be out in about a week. dbugslayer said personal and family matters have limited his time. The week ended with Pruthvi asking why HDR in most games is poor.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Adrian fixed a 502 Bad Gateway on the git LFS server within minutes of being pinged and applied the latest security updates.</li>
+<li>cpgeiste explained that on maps you can lock individual actors rather than the whole level, unless you change something like the level blueprint.</li>
+<li>dbugslayer gave everyone permission to release his file locks, asking only to be told which ones were released.</li>
+<li>EMatter asked everyone assigned to puzzle room tasks to post updates or give tasks up for re-assignment, and linked the workspaces.</li>
+<li>Xhemoz confirmed L_District1_Cityhub is the correct level for QA of the Gameplay Hub Greybox issue (#392).</li>
+<li>Jacob Braunhut's crouching PR #569 needs rework; VibeBlind said it isn't blocking anything, but a hiding indicator is needed and puzzle 2 should be out in about a week.</li>
+<li>cpgeiste reported that the organization-join setup Andrea built no longer works.</li>
+<li>dbugslayer said personal and family commitments have left him little time and he hopes to work on the project over the weekend.</li>
+</ul>
+<p><strong>Topics:</strong> GitHub repo access / write permissions, Git LFS server outage, File locking in Unreal maps, Gitea password reset / tokens, Puzzle room task status, QA for Gameplay Hub greybox, Crouching PR and stealth, HDR in games</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Can the demo still be tested on Steam? Pruthvi had trouble on Bazzite Linux and got no reply.</li>
+<li>What is the error Xhemoz saw on a freshly opened branch (m56)? No one responded.</li>
+<li>When does Gameplay Pillar 2 start? Xhemoz wants to pick up an inventory ticket.</li>
+<li>Was Pruthvi's narrative-twine write access resolved after signing up via asgcgithub.pulli.me?</li>
+<li>Will someone fix the broken organization-join setup cpgeiste flagged to VibeBlind?</li>
+<li>Is poor HDR in games down to developer implementation or monitor hardware? Pruthvi's question went unanswered.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>This might be unrelated to the incident, but I believe we should probably be a bit more careful with updating these days due to frontier models finding a lot of vulnerabilities in every kind of software</p>
+<p>— <strong>cpgeiste</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1571587630343131229">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>@Xhemoz fixed 
+@cpgeiste yep, I applied the latest security updates now as well</p>
+<p>— <strong>Adrian</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1571588511176335472">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>(For the record, I'm not playing GTA VI. I'm in the state that Leonida is based on)</p>
+<p>— <strong>Jacob Braunhut</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1572811981113794672">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Hi everyone, I have been slammed with a ton of personal and family related tasks that have left me with very little time to work on the project. I’m hoping I will have some time over the weekend.</p>
+<p>— <strong>dbugslayer</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1573163660564504597">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1571584791743176774">cpgeiste confirms the git LFS server error during the Sunday outage</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1571590341025341572">cpgeiste's view of the LFS locks while sorting out who holds what on L_Atlantis</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1572398180690174073">EMatter's snapshot of the GitHub tech task list for the puzzle rooms</a></li>
+</ul>
+<h2>#Characters and Cinematics Pod Discussions</h2>
+<p><em>71 messages from 9 people</em></p>
+<p>GJtheAutist kicked off the week by checking in on character progress. Mechanika Charlotte said her bios are mostly in, but she lacks the time and Twine know-how to write and implement scenes. MagneticMemory offered to add her dialogue to Twine if she writes it in a Word doc, and Charlotte accepted. Ashrah Coliary reported that Omelia and Sabelle are done, while Ranhuma is in limbo pending the quest team's plans. jupiter still has changes to make, and butchbear kept the GitHub dialogue tasks updated. Pruthvi shared a status table based on the live Twine playable: bios are in good shape, but sample dialogues need more attention. He also helped Ashrah get the 'Rescue Omelia' scene linked in act-2.twee, and it now shows on the hub.</p>
+<p>Xelnath raised cutting Dr. Longshore and Silik if they aren't maintained. Ridley explained that Dr. Longshore is important in Act 1 and their portrait is on its second design iteration, nearing polish. Silik only appears later, has no art yet, and cutting them would mean some small plot rework that Ridley offered to assess. Xelnath asked that characters be prioritized by the act they appear in and by significance, and that Longshore's work be reassigned if it has fallen behind. Ridley confirmed the Act 1 priorities and model order were already worked out with Zef. butchbear posted concept art statuses on the GitHub project board and noted that the Waves sisters and Gerold Granite haven't been started. Xelnath also asked whether the team had planned main, side and one-off content in Twine using gold/silver/dirt paths. By the end of the week, butchbear reported that only Silik's and the researcher's dialogue samples were still missing.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>MagneticMemory offered to put Mechanika Charlotte's dialogue into Twine if she writes it in a Word doc, which drew a shout-out from GJtheAutist.</li>
+<li>Pruthvi shared a character status table from the live Twine playable: bios are progressing well, sample dialogues need work.</li>
+<li>Ashrah Coliary got the 'Rescue Omelia' example scene showing on the Act 2 hub after guidance from Pruthvi.</li>
+<li>Xelnath floated cutting Dr. Longshore and Silik; Ridley defended Longshore as key to Act 1, with a portrait approaching polish.</li>
+<li>Xelnath asked the team to prioritize characters by act and significance and to reassign Longshore's work if it falls behind.</li>
+<li>butchbear posted concept art statuses (King Lareas, Castella, Serena Waves, Seayssal, Aishu, Sir Richard Black) on the GitHub project board.</li>
+<li>Ridley noted Sir Richard is a portrait priority but not a model priority, since his model only appears near the end of the game.</li>
+<li>By Saturday, only Silik's and the researcher's dialogue samples were still missing.</li>
+</ul>
+<p><strong>Topics:</strong> Character bios and sample dialogue, Twine implementation, Character cuts and prioritization, Concept art and portrait status, GitHub task tracking, Gold/silver/dirt path content planning</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>When is Act 2 due to be complete? (MagneticMemory)</li>
+<li>Will Ranhuma be used by the quest team, changed, or scrapped?</li>
+<li>Did jupiter make the needed changes on the 17th, and does jupiter need help integrating? (butchbear)</li>
+<li>Should Silik be cut, and how much plot rework would that cause?</li>
+<li>Where is Dr. Longshore's art thread or progress?</li>
+<li>Has the team planned gold/silver/dirt path journeys (main quest, side quests, one-off dialogue) in Twine? (Xelnath)</li>
+<li>What are the GitHub usernames of art members such as Tristan, Debra and Michelle M.?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>If you have time to write the dialogue in a word doc, I can add it to Twine for you, if that would help.</p>
+<p>— <strong>MagneticMemory</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1572281155653341195">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Dr. Longshore’s portrait is coming along solidly, and their role is important in Act 1. Technically we could switch to Lumia to fill that role, but since the Dr. Longshore character art is approaching polishing phase I think that would be less than ideal.</p>
+<p>I can look into the potential impact of cutting Silik plot-wise. It would cause some small rework plot-side, I think, but they don’t have character art yet because they don’t come up until a later Act.</p>
+<p>— <strong>Ridley</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1573773719225114725">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Your faith in me is misplaced, I'm afraid 😅 I'm not sure why it's not appearing. I've checked with the guide and with what others wrote, and I don't seem to be missing anything?</p>
+<p>— <strong>Ashrah Coliary</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1573723016846647449">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Have you guys discussed gold/silver/dirt path (level design concept around priorities of player stories) and planning out how to write those journeys in twine?</p>
+<p>— <strong>Xelnath</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1573787484511412295">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1573579088583467008">Character bio and sample dialogue status from the live Twine playable</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1573768887244300479">Current character portrait status list</a></li>
+</ul>
+<h2>#[Gameplay] Puzzle Room 1 - Wired Door Interactions</h2>
+<p><em>66 messages from 10 people</em></p>
+<p>MisterLaddie flagged that he couldn't finish the puzzle system work in time for the next build or Alpha 2 and asked for help. He pushed his changes to branch 530-overhaul-puzzle-interactables-and-door-blueprints-logic-to-operate-correctly, and CoffeeAddict jumped on a call with him. CoffeeAddict built Interactable and Interactor actor components (Interactor covers the player and enemies) and pushed them. dbugslayer pointed to issue #541 as the ask. He decided to focus on using the component to build Puzzle 1 first, defer the BP_AtlantisInteractable refactor (possibly to MM), and handle discussion async. As of Nov 20, CoffeeAddict's component is done in the branch but still needs to replace the existing interactables; he plans to finish after his exams and demo it at the sync.</p>
+<p>The bigger conversation was about vision. dbugslayer asked for a write-up of the Gameplay 1 player experience. Lianhua shared the narrative team's Act 1 quest design doc, and VibeBlind posted a 'Target Play Sequence' (Tutorial Cave → District 1 → Learning to Investigate → Finding Aishui...). dbugslayer called it exactly what he wanted, and others praised it. Matt Barnes set the MVP: both puzzles completable, the journal presents all needed info, and both puzzles are reachable from the shared level. VibeBlind explained that narrative is mostly working on Twine and that full integration may come after the jam, while dbugslayer still pushed for more integration. On Nov 20, butchbear shared notes from a narrative leads meeting (Glen, Skip, Stephen): puzzle outlines are due Friday Nov 27, with journal and quest dialogue work starting Nov 28.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>MisterLaddie asked for help or a handoff on the puzzle/interactables system because of Alpha 2 deadline pressure.</li>
+<li>CoffeeAddict built Interactable and Interactor actor components and pushed them to MisterLaddie's branch 530.</li>
+<li>dbugslayer decided to build Puzzle 1 with the new component first and defer the BP_AtlantisInteractable refactor, possibly handing it to MM.</li>
+<li>VibeBlind posted a Target Play Sequence for Gameplay 1, which dbugslayer called 'exactly what I was looking for'.</li>
+<li>Matt Barnes defined the MVP: both puzzles completable, the journal holds the necessary puzzle info, and both puzzles are reachable from the shared level.</li>
+<li>VibeBlind proposed combining clues and items into 'eurekas' that unlock dialogue options and solve puzzles.</li>
+<li>Narrative leads plan puzzle outlines by Nov 27, with journal and quest dialogue work starting Nov 28.</li>
+<li>dbugslayer told designers the most helpful thing is to open the Unreal project and build things.</li>
+</ul>
+<p><strong>Topics:</strong> Interactable actor component, Puzzle 1 / wire and door puzzle, Alpha 2 deadline, Gameplay 1 player experience outline, Narrative integration, MVP scope, Eureka clue system</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is CoffeeAddict's Interactable/Interactor approach what issue #541 asks for? dbugslayer hasn't reviewed the branch yet.</li>
+<li>MM's trouble pushing changes: was it resolved?</li>
+<li>What is the status of Puzzle 2 (butchbear asked if it's blocked, done, or backlogged)?</li>
+<li>How should design contribute to individual steps of the play sequence (Anrakyr asked about GitHub tracking)?</li>
+<li>What do Ridley and Matt Barnes think of the full play sequence beyond the MVP, and does a follow-up meeting with Matt still need to happen?</li>
+<li>When will the sync to demo the interactable implementation happen?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Target Play Sequence</p>
+<p><strong>1. Tutorial Cave</strong>
+- Player begins following the intro scene
+- Gerold introduces the basic objective
+- Player learns swimming, ascending, descending, and the ballast system
+- Player encounters the wire and door puzzle (maybe schematic crafting)
+- Player solves the puzzle using basic interactions
+- Player encounters Seayssal, which causes the cave to collapse behind them
+- Player exits into Atlantis</p>
+<p><strong>2. Arrival in District 1</strong>
+- Player explores a small section of District 1
+- Player meets King Lareas
+- King explains that Sir Richard is missing and suspected of stealing Aquatech
+- Player receives the objective to find Sir Richard
+- Journal records the objective</p>
+<p><strong>3. Learning to Investigate</strong>
+- Player receives a small objective introducing Examine Mode (basically a camera)
+- Player examines an object or environmental feature
+- Player photographs a relevant detail (aka clues)
+- The clue is recorded in the Journal
+- Player can review what they discovered (theory crafting)
+- Player completes the objective and continues exploring</p>
+<p><strong>4. Finding Aishui</strong>
+- Player explores District 1 looking for information about Sir Richard
+- Player discovers NPCs discussing the Bleaching
+- Approaching directly causes the NPCs to stop discussing the subject
+- Player finds another position to overhear the conversation
+- Player learns where Aishui was last seen
+- Journal records the information and updates the objective
+- Player finds Aishui and speaks with him
+- Aishui directs the player toward Sir Richard's research station</p>
+<p><strong>5. Research Station Investigation</strong>
+- Player reaches the research station and discovers the entrance is locked
+- Player examines the entrance and finds an unfamiliar mechanism
+- Player photographs markings on the mechanism (schematic?)
+- Player discovers a nearby diagram containing related information
+- Player uses the information to solve the locking mechanism
+- Player enters the research station
+- Player encounters Castella
+- Castella explains that Sir Richard was investigating the Bleaching
+- Player receives an objective to look through his research</p>
+<p><strong>6. Discovering Sir Richard's Research</strong>
+- Player examines a small collection of objects and documents (adds Clues to Journal)
+- Player discovers information about Sir Richard's research
+- At least one discovery provides additional context for something examined earlier
+- Player can review discoveries in the Journal
+- Player discusses their findings with Castella
+- New dialogue becomes available based on what the player discovered
+- Castella reveals the schematic for the coral cleansing device
+- Player learns that additional components and expertise are needed to build it
+- Journal records the completed investigation</p>
+<p><strong>7. Ending</strong>
+- Castella explains that the device requires resources from other districts
+- Player receives an objective pointing toward the next part of the story</p>
+<p><em>The playable experience ends here (since we only have 2 months to actually do this)</em></p>
+<p>— <strong>VibeBlind</strong> in #[Gameplay] Puzzle Room 1 - Wired Door Interactions (<a href="https://discord.com/channels/1511905718419198013/1560726515254173806/1572064859883831329">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>This is exactly what I was looking for. Thank you so much @VibeBlind for laying it out. 4 emojis on the message to express my enthusiasm in finally seeing an outline of what we're making.</p>
+<p>@butchbear here you go. This is what I was was for. Even if folks have opinions and we end up changing some of it as we build it, this should help communicate to everyone what we're building and all efforts should concentrate on moving this forward.</p>
+<p>— <strong>dbugslayer</strong> in #[Gameplay] Puzzle Room 1 - Wired Door Interactions (<a href="https://discord.com/channels/1511905718419198013/1560726515254173806/1572350265359605892">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I think that is a great description for Ideal delivery. For clarity, my MVP is:
+- Both puzzles are completable
+- Journal presents all necessary puzzle information 
+- Both puzzles are accessible from the shared level.</p>
+<p>— <strong>Matt Barnes</strong> in #[Gameplay] Puzzle Room 1 - Wired Door Interactions (<a href="https://discord.com/channels/1511905718419198013/1560726515254173806/1572365464326111243">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I also want to bring up a refinement around journal/dialogue/investigation
+designing some things so we combine clues and/or items to make "eurekas" that unlock dialogue options and solve puzzles
+this has been pointed at loosely in a couple places but I'm solidifying it so we can make it</p>
+<p>— <strong>VibeBlind</strong> in #[Gameplay] Puzzle Room 1 - Wired Door Interactions (<a href="https://discord.com/channels/1511905718419198013/1560726515254173806/1572094504364679300">jump</a>)</p>
+</blockquote>
+<h2>#Unreal 5.8.4</h2>
+<p><em>46 messages from 4 people</em></p>
+<p>On Thursday evening (Nov 19), VibeBlind proposed upgrading the project to Unreal 5.8 (testing on 5.8.4), mainly to make life easier for artists: in-engine terrain/sculpting tools (a mesh terrain / cave brush approach) instead of many layered boxes, better cel-shading handling, and less friction from uploading assets from Blender to Gitea. Xhemoz reported that setting the resolution to 100/100 in the create-rectangle menu cut loading times from about 1 minute to roughly 10 seconds (estimated, not formally tested). He also noted that smoother terrain should fix many collision issues, and that he's pushing artists to get familiar with Unreal.</p>
+<p>dbugslayer said that ideally they would prototype and profile first, but the project probably can't afford that. Since there's barely any content yet, he agreed to take the risk and upgrade. CoffeeAddict and Xhemoz also backed the upgrade. Decisions: dbugslayer will submit the 5.8 upgrade PR the next day, and anyone running an artist proof of concept (VibeBlind is talking with Zef about it) can branch off dbugslayer's 5.8 branch (<code>dtavares/upgrade-unreal-5.8</code>, which appears to be on hotfix 5.8.3). VibeBlind asked dbugslayer, as a lead, to also accept his bug template PR. dbugslayer suggested giving the whole team a heads-up about the upgrade ahead of time.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xhemoz found that setting resolution to 100/100 in the create-rectangle menu cut loading from about 1 min to about 10 s on 5.8.4 (rough estimate).</li>
+<li>VibeBlind suspects the cave brush made the geometry too detailed and wants to move away from 'so many layered boxes'.</li>
+<li>The main motivation for upgrading is art: familiar tooling in-engine, cel-shading improvements, and less friction uploading to Gitea.</li>
+<li>dbugslayer agreed to upgrade to 5.8 since there's little content yet, skipping a full prototype/profile pass.</li>
+<li>dbugslayer will submit the 5.8 upgrade PR the next day; artist proofs of concept can branch off his 5.8 branch.</li>
+<li>VibeBlind is talking with Zef about getting artists to do a proof of concept on 5.8 that's integrated into the main project.</li>
+<li>dbugslayer suggested giving the whole team a heads-up before the upgrade lands.</li>
+</ul>
+<p><strong>Topics:</strong> Unreal 5.8 upgrade, Loading time performance, Terrain/cave brush tooling, Artist pipeline friction, Gitea uploads, Bug template PR</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is the cave brush worth keeping if the goal is better loading times? (VibeBlind asked Xhemoz)</li>
+<li>Where is the bug template PR on GitHub? (Xhemoz asked, unanswered)</li>
+<li>Who will notify the whole team about the 5.8 upgrade, and when?</li>
+<li>Will Zef's artists actually do a proof of concept on 5.8?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>my main concern is if we don't remove friction for artists getting there stuff into the engine we will be stuck with programmer art forever</p>
+<p>— <strong>VibeBlind</strong> in #Unreal 5.8.4 (<a href="https://discord.com/channels/1511905718419198013/1573148427393564724/1573156722854334577">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>as slow as we are, I think us hitting a bump vs them hitting a bump will still be faster since we can fix it</p>
+<p>— <strong>VibeBlind</strong> in #Unreal 5.8.4 (<a href="https://discord.com/channels/1511905718419198013/1573148427393564724/1573156909546999999">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>my hope is if we can get artists in Unreal with somewhat familiar tooling then they'll be happy</p>
+<p>— <strong>VibeBlind</strong> in #Unreal 5.8.4 (<a href="https://discord.com/channels/1511905718419198013/1573148427393564724/1573152830511124521">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I rather do it before less techy people start getting involved more deeply</p>
+<p>— <strong>VibeBlind</strong> in #Unreal 5.8.4 (<a href="https://discord.com/channels/1511905718419198013/1573148427393564724/1573158807276888085">jump</a>)</p>
+</blockquote>
+<h2>#UI/UX - Cross-Discipline Discussion</h2>
+<p><em>42 messages from 5 people</em></p>
+<p>CoffeeAddict kicked off the week by recruiting help for the investigation POD's UI (linking their channel). binarie declined to take it on due to limited time, choosing to focus on the pause menu, and flagged that the UI style guide needs updating after changes from art. CoffeeAddict built a rough mock-up of Investigation Examination Mode to nail down layout first, then posted a revised version, which binarie critiqued in detail: avoid the glowing backdrop for accessibility, rethink the 'E to interact' prompt, adjust header/body text sizing and spacing, and fix the off-center composition. Lunaz_xo pushed back on calling the style guide update a 'redo', suggesting the team agree on keywords (mystery, adventure, steampunk, clever and cozy) and blend art's concept with the existing guide, landing between cartoony and digital-horror. VibeBlind advised staying stylized rather than realistic to avoid the uncanny valley, noting it would allow Doki Doki Literature Club-style contrasts if the game gets creepier.</p>
+<p>Lunaz_xo agreed to take charge of the main menu. binarie started on the options menu and asked about a full-screen vs. popup pause menu; Lunaz_xo favored a centered popup with a blurred background for immersion, but said any choice is fine as long as the reasoning is clear, and shared a Game UI Database link for inspiration. Lunaz_xo also checked with fishiesrcool on whether art had the info from the unofficial meeting, and fishiesrcool said the conversation about finding a 3D artist for the journal is still on their to-do list. binarie aimed for a first options menu iteration by Saturday but got sidetracked by Unreal Engine on another project and pushed it to Sunday.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>CoffeeAddict invited members to help the investigation POD build its UI and shared a mock-up of Investigation Examination Mode.</li>
+<li>binarie gave five concrete critique points on the mock-up, including an accessibility concern about the glowing text backdrop.</li>
+<li>Lunaz_xo proposed aligning the style guide rather than redoing it, with keywords: mystery, adventure, steampunk, clever and cozy.</li>
+<li>VibeBlind argued for staying stylized to avoid the uncanny valley, leaving room for DDLC-style creepy contrasts later.</li>
+<li>Lunaz_xo agreed to take charge of the main menu design.</li>
+<li>For the pause menu, Lunaz_xo recommended a centered popup with a blurred game background and shared a Game UI Database reference.</li>
+<li>fishiesrcool still needs to have the conversation about finding a 3D artist for the journal.</li>
+<li>binarie's options menu first iteration slipped from Saturday to Sunday after a day spent fighting Unreal Engine.</li>
+</ul>
+<p><strong>Topics:</strong> Investigation POD UI, Examination Mode mock-up, UI style guide update, Art direction alignment, Pause menu design, Options menu, Main menu, Uncanny valley / stylization</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will the UI style guide be updated to reflect art's changes, and has the team agreed on the keywords Lunaz_xo proposed?</li>
+<li>Did Lunaz_xo and binarie hold the suggested VC to go through the style guide together?</li>
+<li>Has art received all the info from the unofficial meeting? fishiesrcool only addressed the 3D journal artist.</li>
+<li>Who will be the 3D artist for the journal?</li>
+<li>Will binarie go with a popup or full-screen pause menu, or make both variants?</li>
+<li>Is the options menu first iteration done?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Not a redo! Let's just adjust and align, like Zef said. First we should decide what vibe/emotion we want the interface to give, then have the style guide follow that. I'm personally a bit hesitant about the super cartoony concept, since the game is mysterious without being scary, but it shouldn't go full digital-horror/metal either. Somewhere in the middle. Our style guide isn't very stylized mostly because I'm not an artist or asset creator, so I'd love to see a concept from art that combines our style guide with what they had in mind. Zef said art will adapt to what we land on, so let's pull in the parts of their concept that fit our direction and tune the rest together. If we agree on a few keywords (mystery, adventure, steampunk, clever and cozy), we can keep most of what we already have. Happy to hop in a vc tomorrow or some other time this week if you want to go through it together!</p>
+<p>— <strong>✧･ﾟ: * 𝓛𝓾𝓷𝓪𝔃_𝔁𝓸 ꨄ *:･ﾟ✧</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1572012398599209105">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I see the vision, however I cannot give the best feedback until I go back around and realign the doc.</p>
+<p>Some initial points that I can mention:
+1. Avoid glow for the bottom as a backdrop, the contrast between the text and glow at a glance feels like it would be an accessibility hazard. If you need a backdrop, then you could try and use something darker.
+2. The E to interact on the left feels tacked on, could move it to the bottom row if it's important
+3. The text spacing on the right between the header and the text should be reduced, with the header's font size being increased by 1.25~ and the text size being reduced by 0.9~
+4. the item and the accompanying text can be moved to the left, the composition is not centered
+5. The item can be moved upwards slightly, currently it is centered on the body text rather than the header + text</p>
+<p>— <strong>binarie</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1572056262055559330">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>it also let's us do some doki doki lit club contrasts if we do lean into the creepy stuff later</p>
+<p>— <strong>VibeBlind</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1572061030920487084">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>i ended up spending the whole day fighting unreal engine about a different project 💔</p>
+<p>— <strong>binarie</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1573914583112880191">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1572008960641335417">CoffeeAddict's first quick mock-up of Investigation Examination Mode</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1572046905784143872">Revised Investigation Examination Mode mock-up, pending a camera depth pass</a></li>
+</ul>
+<h2>#Oxygen System</h2>
+<p><em>42 messages from 7 people</em></p>
+<p>Josue Monge (Ho-suay) spent the week working on the menu-pause input for the ASGC Game Jam 2026 project and hit an "Add Component by Class" error. Xhemoz explained that the Class field has a dropdown for selecting a class, but Josue still couldn't find "WBD Pause Menu" in the search. CoffeeAddict pointed him to issue #563 (Remove Tab binding for opening the journal) as a possible next task. dbugslayer offered to help, but his wife got sick, so he asked Xhemoz or CoffeeAddict to step in. Xhemoz took over and the two hopped into voice on Friday.</p>
+<p>During that session it turned out Josue needed write access to the repo. Luna tagged Adrian, who added him. Josue then forked the repo by mistake. VibeBlind clarified that he should clone it instead, shared Docs/SETUP.md and jumped into VC to help. By Saturday evening Josue was still asking what to do next on GitHub. VibeBlind summed up the remaining step: use the terminal (Rider's built-in one should work, so no Git Bash needed) to prompt the Git Credential Manager for Gitea, using the same credentials as https://asgc.freemyip.com. He also posted a list of git/LFS diagnostic commands to run.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>CoffeeAddict suggested issue #563 (Remove Tab binding for opening the journal) as Josue's next task after the pause menu.</li>
+<li>Josue shared a screenshot of an Add Component error, and Xhemoz explained the Class dropdown that needs to be set.</li>
+<li>dbugslayer had to step back because his wife was sick, and Xhemoz stepped in to help Josue over voice.</li>
+<li>Adrian gave Josue write access to the repo after Xhemoz asked who to contact.</li>
+<li>VibeBlind explained that Josue should clone the repo rather than fork it, and pointed to Docs/SETUP.md.</li>
+<li>VibeBlind said the remaining fix is to trigger the Git Credential Manager for Gitea from Rider's terminal, using the asgc.freemyip.com credentials.</li>
+<li>VibeBlind posted git LFS diagnostic commands to run: lfs version, remote -v, lfs env, lfs locks, and the lfs.locksverify config check.</li>
+</ul>
+<p><strong>Topics:</strong> Pause menu input, Unreal Add Component error, Repo access, Git clone vs fork, Git LFS / Gitea credentials, Issue #563</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is the Add Component / WBD Pause Menu error actually resolved?</li>
+<li>Was Josue's repo fixed after talking with Seth? (Xhemoz's question in m38 was answered only indirectly.)</li>
+<li>Did Josue manage to authenticate with Gitea through the credential manager?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Ok. I may be able to help you out later this evening but it’s a stretch. My wife is sick, so I have to help her and the kids.</p>
+<p>— <strong>dbugslayer</strong> in #Oxygen System (<a href="https://discord.com/channels/1511905718419198013/1533801825080315965/1573467286998618373">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>you shouldn't need to fork the repo</p>
+<p>— <strong>VibeBlind</strong> in #Oxygen System (<a href="https://discord.com/channels/1511905718419198013/1533801825080315965/1573752235622666353">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I think the gist is they need to use the terminal and prompt the git credential manager for Gitea</p>
+<p>— <strong>VibeBlind</strong> in #Oxygen System (<a href="https://discord.com/channels/1511905718419198013/1533801825080315965/1573931953739145297">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1533801825080315965/1572493008664797276">Josue's screenshot of the Add Component error while wiring up the pause menu</a></li>
+</ul>
+<h2>#art-voice-channel</h2>
+<p><em>42 messages from 10 people</em></p>
+<p>This week's #art-voice-channel chat (a text log alongside voice calls) covered two sessions. On Wed Nov 18, CamCamtehCamsta joined but had to leave at 7 their time. They also got stuck on a Gitea login: they had forgotten their password and couldn't get the recovery to work. They had wanted to change it anyway because of the data breach. Nitro said there had been no new progress on their concept art since what the group saw nine days earlier, and starsixty9 said something looked awesome. The session closed with TebTheCat and Vaporstar4x4 commiserating about rain and flooding.</p>
+<p>On Sat Nov 21, Venom said that they and Alex consider Seayssal basically done, at least in 2D. Venom asked whether to move on to other characters (concept, turnaround, portrait, etc.) or other 2D tasks, and agreed to help with portraits. butchbear asked where to find the narrative Twine for concept art, and Zef shared https://asgc-game-jam.github.io/narrative-twine/. butchbear had expected the art to be under the character codex. butchbear also flagged Alexander's comment about focusing on characters who appear in Act 1.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>CamCamtehCamsta couldn't recover their Gitea password and wanted to change it because of the data breach.</li>
+<li>Nitro reported no new concept art progress since what the group saw 9 days earlier.</li>
+<li>Venom said Seayssal is basically done in 2D with Alex and offered to work on other characters or 2D tasks.</li>
+<li>Venom agreed to help with character portraits.</li>
+<li>Zef shared the narrative Twine link: https://asgc-game-jam.github.io/narrative-twine/</li>
+<li>butchbear raised Alexander's suggestion to focus on characters who appear in Act 1.</li>
+<li>TebTheCat and Vaporstar4x4 compared notes on rain and flooding.</li>
+</ul>
+<p><strong>Topics:</strong> Gitea account recovery, Data breach / password changes, Concept art progress, Seayssal character completion, Character portraits, Narrative Twine, Act 1 character priorities</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>How will CamCamtehCamsta regain access to Gitea and change their password after the data breach?</li>
+<li>Which characters should Venom take on next, beyond the portraits?</li>
+<li>Will the team adopt Alexander's suggestion to prioritize Act 1 characters?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>you sounded like a dad LMAOO</p>
+<p>— <strong>butchbear</strong> in #art-voice-channel (<a href="https://discord.com/channels/1511905718419198013/1526439925996720199/1573812564201177139">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I think Alex and I have seayssal overall seems done and at least in a 2d sense. should I start working on other characters in the concept turnaround portrait etc. or are there any other characters we need at the moment? or any other 2d things that need help I'm happy to help too.</p>
+<p>— <strong>Venom</strong> in #art-voice-channel (<a href="https://discord.com/channels/1511905718419198013/1526439925996720199/1573808284148695184">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>rain and flooding 😭</p>
+<p>— <strong>TebTheCat</strong> in #art-voice-channel (<a href="https://discord.com/channels/1511905718419198013/1526439925996720199/1572809953574649939">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1526439925996720199/1572806990835621989">CamCamtehCamsta's screenshot of the Gitea password recovery problem</a></li>
+</ul>
+<h2>#📝│narrative-lead-discussion</h2>
+<p><em>40 messages from 9 people</em></p>
+<p>Most of the week went into setting up a meeting between the Narrative Leads, the Director side and the Puzzle/Game Design team. butchbear shared a when2meet poll and picked Friday Nov 20 at 11AM PST / 2PM EST / 7PM GMT. Ridley said it mattered most that Stephen and Abdullah attend, with Joseph and Ridley as optional stand-ins, and invited Matt to bring his puzzle leads. butchbear's first Google Calendar invite showed "no availability" for Ridley, so Ridley posted a working invite instead. The meeting happened, and butchbear shared the notes doc. Ridley reported it was productive: Glen Knauer and Thomas Ladd gave details on Puzzle 1 and the state of Game Design. Both asked to be paired with a Tech buddy who knows the current code, because they want to help finish Puzzle 1 but feel out of their depth with its complexity.</p>
+<p>Pruthvi confirmed to Anrakyr that the "Current Plot Outline" tab of the Plot Outline doc is the current and final narrative reference, used to design quests and inform the bibles. YosephAlex4nder announced he is leaving the jam and the Discord to recover after the flu and a demanding holiday season at his day job. He noted that Sean and Sanya had also left, and said Jason, Pruthvi and Safronio (with help from Evan) can carry Narrative through the final stretch. The team sent warm farewells.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>butchbear organized scheduling via when2meet and picked Friday Nov 20, 11AM PST / 2PM EST / 7PM GMT for the Narrative Leads x Puzzle meeting.</li>
+<li>Ridley said Stephen and Abdullah were the priority attendees; Joseph and Ridley were not critical but would stand in if needed.</li>
+<li>butchbear's first calendar invite didn't work ("no availability"), so Ridley posted a working Google Calendar invite.</li>
+<li>Pruthvi confirmed the 'Current Plot Outline' tab is the final narrative reference used for quests and the bibles.</li>
+<li>YosephAlex4nder announced his departure from the jam and server after Sean and Sanya also left, naming Jason, Pruthvi and Safronio (with help from Evan) to carry Narrative.</li>
+<li>Meeting notes were shared in 'ASGC 2026: Narrative Leads x Puzzle Meeting Notes'.</li>
+<li>Glen Knauer and Thomas Ladd attended and asked to be paired with a Tech buddy so they can help finish Puzzle 1, as they feel out of their depth with the existing code.</li>
+</ul>
+<p><strong>Topics:</strong> Meeting scheduling, Google Calendar invites, Plot Outline reference, Team departures, Puzzle 1 status, Game Design / Tech pairing</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Who from Tech will be paired with Glen Knauer and Thomas Ladd to help finish Puzzle 1?</li>
+<li>Did Stephen and Abdullah attend the meeting, and does Daniel have the information he needed?</li>
+<li>Does Narrative need to redistribute YosephAlex4nder's responsibilities beyond Jason, Pruthvi and Safronio?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Hey, Team.</p>
+<p>Getting knocked out by the flu the past week has turned into a catalyst for something I had been anticipating for quite some time now. Today really showed me how despite my best intentions, I cannot predict how everything can shift in a blink of an eye.</p>
+<p>I will be departing from the jam to reclaim time for myself to recover the energy I need to fully execute on my primary responsibilities needed for survival, and then use whatever is left for my own projects and other volunteer causes I have been neglecting. I will also be leaving the Discord server to ensure I'm not tempted to check in (which I am prone to do). </p>
+<p>My day job has always had a history of hitting me with curveballs, but this holiday season seems to be the most irregular and energy consuming I've dealt with so far. Despite my best laid plans, I wasn't able to secure the bandwidth I needed to meet my own expectations of myself for this jam.</p>
+<p>I think despite losing Sean, then Sanya, and now myself... Jason, Pruthvi, and Safronio are more than capable of supporting Narrative needs as the project approaches the final stretch. Evan has also been lending support whenever possible.</p>
+<p>You're almost there! Stay focused and please take care of each other. I'm elated at all the progress that has been made despite the unique challenges you've faced and I look forward to where you'll land when you cross the finish line.</p>
+<p>💚</p>
+<p>— <strong>YosephAlex4nder</strong> in #📝│narrative-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517557907036836082/1573211701959204905">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>It was productive. Glen Knauer and Thomas Ladd showed up, so we were able to get details from them on Puzzle 1 and the general state of things in Game Design. They both mentioned that they would like to get paired up with a buddy from Tech who understands the current code well, because they both want to help finish Puzzle 1 but feel very out of their depth with the complexity of the code that has been implemented at this point.</p>
+<p>— <strong>Ridley</strong> in #📝│narrative-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517557907036836082/1573554277744644190">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Yep, the Current Plot Outline tab is the current and final version we've settled on.
+We're using it to design the quests and inform the bibles in place.</p>
+<p>— <strong>Pruthvi</strong> in #📝│narrative-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517557907036836082/1573026771769622589">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I can try after I finish a codex for art department ~~I say try because I never made a google calendar invite before LMAOO but I'm sure it's easy~~ then I will post here. Should I ping or not?</p>
+<p>— <strong>butchbear</strong> in #📝│narrative-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517557907036836082/1572701254067556555">jump</a>)</p>
+</blockquote>
+<h2>#🎯│art-discussions</h2>
+<p><em>38 messages from 11 people</em></p>
+<p>This week in #art-discussions was mostly about getting the art team's tasks organized on GitHub for Project Atlantis. Xhemoz opened with a few tickets for tech artists to bring assets into the engine, tagged 'good first issue' and 'tech art domain'. On Wed Nov 18, butchbear shared a 'Project Atlantis Art Board' spreadsheet to check which tasks were current before updating GitHub. Zef confirmed that NICK! is working on the pipe models. Crab rock, Big Rock and bleached coral are unassigned. The bleaching effect, cave rock and intake pipes are all still in review, with the pipes and bleaching effect closest to finished. Zef also explained the team tracks assets in its own ArtTeam_Asset_List spreadsheet but uses GitHub to communicate once tasks are picked up or finished. By that evening butchbear had added and updated all tasks on GitHub and was only missing art members' GitHub usernames to assign them.</p>
+<p>Over the rest of the week butchbear collected usernames: Robert Meeks (bisaiah19), NICK! (Kaluha64), TebTheCat (dkuang4) and Nitro (NitroBuilder101). Invites went out and butchbear shared the org link (https://github.com/ASGC-Game-Jam). butchbear said the goal is to show production who owns each task and to add artifacts tracking progress and last updates, and also checked in on Fri Nov 20 about blockers or concerns. VarunP from narrative asked for access so he can add his finished character, Sir Richard Black. That sparked a brief mix-up with 'the researcher' character (which butchbear thinks is the doctor, 'Long… shore'). GJtheAutist clarified that Sir Richard Black went to the city before the player, and finding out what happened to him is one of the player's objectives.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xhemoz created engine-integration tickets for tech artists, labeled 'good first issue' and 'tech art domain'.</li>
+<li>butchbear shared a Project Atlantis Art Board spreadsheet to audit current tasks before reorganizing GitHub.</li>
+<li>Zef: NICK! is on pipe models; crab rock, Big Rock and bleached coral are unassigned; bleaching effect, cave rock and intake pipes are in review, with pipes and bleaching effect nearly done.</li>
+<li>butchbear finished adding and updating all art tasks on GitHub and began collecting usernames to assign people.</li>
+<li>GitHub usernames shared: bisaiah19 (Robert Meeks), Kaluha64 (NICK!), dkuang4 (TebTheCat), NitroBuilder101 (Nitro).</li>
+<li>butchbear posted the ASGC-Game-Jam GitHub org link so VarunP could add his finished character.</li>
+<li>GJtheAutist explained that Sir Richard Black went to the city before the player, and finding out what happened to him is a player objective.</li>
+</ul>
+<p><strong>Topics:</strong> GitHub task organization, Art asset status tracking, Tech art engine integration tickets, Bleaching effect, Team onboarding to GitHub, Narrative characters (Sir Richard Black, the researcher)</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>big_al asked whether to publish a branch and prepare the bleaching effect PR the same way as before or do it differently; no answer was given.</li>
+<li>CamCamtehCamsta asked about the cave drawing textures and was told they're unclaimed, but hasn't confirmed taking them yet.</li>
+<li>Michelle M. and starsixty9 haven't shared GitHub usernames yet, and VarunP's username wasn't posted.</li>
+<li>Xhemoz said 'Oops yes I will fix that' in response to something not shown; it's unclear what needed fixing.</li>
+<li>Nobody responded to butchbear's Nov 20 check-in about blockers or concerns.</li>
+<li>The name of 'the researcher' character (the doctor, 'Long… shore'?) wasn't confirmed.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I see thank you! I will look after I donate blood I’m just organizing GitHub boards since it was asked :-) </p>
+<p>can I ask if bleaching effect, cave rock, and in take pipes are done ?  Or is bleaching effect is in review ?</p>
+<p>— <strong>butchbear</strong> in #🎯│art-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254470951108608/1572745234486403223">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Sir Richard Black is the person who went to the city before the player character. One of the player's objectives is to figure out what happened to him.</p>
+<p>— <strong>GJtheAutist</strong> in #🎯│art-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254470951108608/1573875181460394045">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Long… shore</p>
+<p>— <strong>butchbear</strong> in #🎯│art-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254470951108608/1573868732785238200">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Hey sorry for spam just wanting to check if people are ok with their tasks or are on blockers or have any concerns ? Still feeling the vibe and wanting to get a feel on how people work &lt;:teamtaco:1560059983150710864&gt;</p>
+<p>— <strong>butchbear</strong> in #🎯│art-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254470951108608/1573566201941074022">jump</a>)</p>
+</blockquote>
+<h2>#Build/Release Pipeline</h2>
+<p><em>38 messages from 6 people</em></p>
+<p>dbugslayer recovered from an internet outage on Tue Nov 17 and cut build 0.1.5. The Win64 Shipping build failed before cooking because <code>ProjectAtlantis.Build.cs</code> added <code>InkpotEditor</code> (and with it <code>UnrealEd</code>) to the Shipping target. dbugslayer reported this in issue #620 and fixed it in PR #621, which VibeBlind merged. The 0.1.5 tag was moved to commit <code>652895b4</code> so the version number didn't have to change. The build was published to the Steam <code>qa_testing</code> branch and to GitHub Releases. Neither dbugslayer nor VibeBlind had permission to post in the announcement channel, so Ricchio offered to send the announcement and VibeBlind told him to go ahead. dbugslayer also asked for the release notes to be checked because they looked off. Several PRs, including a sizable stealth PR from ramiro, missed the build, so QA can look at it in-engine for now.</p>
+<p>VibeBlind laid out the milestone plan. Gameplay 1's goal is just the two puzzle rooms, not a polished product. Gameplay 2 starts around Thanksgiving with a move to 0.2.0 and focuses on getting the Eureka crafting stuff working so quests make sense. Xhemoz suggested clues could be materials for blueprints, and VibeBlind stressed that for now pressing the wires should simply open the door ("a violent agreement"). dbugslayer proposed bumping the minor version weekly and reserving patch versions for fixes like this one, so missed PRs could reach QA sooner. On Mac support, Cafedunoir and Brandon Trabon are both on Apple Silicon, so dbugslayer will skip Intel Mac builds unless someone objects.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Win64 Shipping build broke because InkpotEditor pulled UnrealEd into a non-editor target; dbugslayer fixed it (issue #620, PR #621) the same evening.</li>
+<li>The 0.1.5 tag was moved to commit 652895b4 to avoid changing version numbers.</li>
+<li>Build 0.1.5 was published to Steam's qa_testing branch and GitHub Releases.</li>
+<li>Ricchio took over posting the announcement since dbugslayer and VibeBlind lacked channel permissions.</li>
+<li>Gameplay 2 starts around Thanksgiving with version 0.2.0 and focuses on the Eureka crafting system.</li>
+<li>VibeBlind reiterated that the Gameplay 1 goal is just two working puzzle rooms: press the wires, the door opens.</li>
+<li>dbugslayer proposed weekly minor-version bumps, with patch versions reserved for hotfix rebuilds.</li>
+<li>Intel Mac support will be dropped for now since everyone who responded is on Apple Silicon.</li>
+</ul>
+<p><strong>Topics:</strong> 0.1.5 build, Win64 Shipping build fix, Versioning scheme, Release announcements and permissions, Gameplay 1/2 milestones, Eureka crafting system, Mac platform support</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Were the 0.1.5 release notes, which dbugslayer said looked off, ever checked or corrected?</li>
+<li>Will the team adopt the proposed weekly minor / hotfix patch versioning scheme?</li>
+<li>Will missed PRs (e.g., ramiro's stealth PR) get a follow-up QA build before next week?</li>
+<li>Why don't dbugslayer and VibeBlind have permission to post in the announcement channel?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Was looking at how to fix it and you already push the fix like an hour after I started looking</p>
+<p>— <strong>VibeBlind</strong> in #Build/Release Pipeline (<a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1572446111162040365">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>a violent agreement as my dad says</p>
+<p>— <strong>VibeBlind</strong> in #Build/Release Pipeline (<a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1572461873884831864">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I literally just want you to press a button (the wires) and the door opens</p>
+<p>— <strong>VibeBlind</strong> in #Build/Release Pipeline (<a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1572461713242988705">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>We should consider revisiting how we bump the build version on these weekly builds. IMO, we should increase <strong>minor</strong> weekly and reserve <strong>patch</strong> for situations such as the one we’re in atm. </p>
+<p>It would allows us to get the PRs that didn’t make in time on yesterday’s build and not have to wait another week to hand QA a new build. </p>
+<p>We can still hand them a new build regardless but it’ll require changing how we’ve been bumping the build version.</p>
+<p>— <strong>dbugslayer</strong> in #Build/Release Pipeline (<a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1572621773755781122">jump</a>)</p>
+</blockquote>
+<h2>#[Gameplay] Level Architecture</h2>
+<p><em>32 messages from 6 people</em></p>
+<p>Most of the week went to Xhemoz testing UE 5.8's experimental Mesh Terrain plugin. His first test in a fresh 5.8 project made the editor hang for about a minute in PIE whenever the terrain loaded, even with World Partition. Turning on level streaming helped. He also found that high polygon counts are the likely culprit: a remesh modifier, or setting the plugin's resolution to 100/100, made things noticeably faster. He built a test tunnel and noted Mesh Terrain could speed up world creation for VibeBlind if performance can be sorted out. dbugslayer was cautious because the feature is experimental and the team is small, but said the stakes are low enough to take risks. He also pointed out the project can move to 5.8 regardless, and suggested Xhemoz use his existing 5.8 upgrade branch rather than a new project. He asked Xhemoz to push the test to a branch so others could compare performance.</p>
+<p>On QA, Hamm reviewed issue #392 (Gameplay Hub Greybox Level / L_District1_Cityhub) and flagged missing lighting assets, no player start, and the tutorial section in L_Atlantis connecting to the puzzle 1 path. Xhemoz explained the acceptance criteria predate the switch to World Partition and said to use #393 instead, so Hamm closed #392 as done. Xhemoz also has PR #590 open to re-enable level streaming, which didn't merge correctly the first time, and was fixing a new asset redirector. dbugslayer shared a tip: for levels without a player start, use the 'Current Camera Location' spawn option in Play Mode settings. Later, VibeBlind posted three new 2D layout issues (#635 Puzzle 1, #636 Puzzle 2, #637 World Map), which Arda and Aldo are working on. Matt Barnes asked to review them before they're closed.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xhemoz found Mesh Terrain in UE 5.8 causes roughly 1-minute editor hangs in PIE, even with World Partition.</li>
+<li>Enabling level streaming and lowering terrain resolution to 100/100 (or remeshing) noticeably improved Mesh Terrain performance.</li>
+<li>dbugslayer is hesitant about the experimental Mesh Terrain feature but open to upgrading the project to 5.8 regardless.</li>
+<li>Hamm closed QA issue #392 as done after Xhemoz explained its criteria were outdated; #393 is the accurate replacement.</li>
+<li>Xhemoz has PR #590 open to re-enable level streaming, which didn't merge correctly the first time.</li>
+<li>dbugslayer shared the 'Current Camera Location' spawn setting for testing levels without a player start.</li>
+<li>VibeBlind posted 2D layout issues #635, #636 and #637; Arda and Aldo are taking them, and Matt Barnes wants to review before closure.</li>
+</ul>
+<p><strong>Topics:</strong> UE 5.8 Mesh Terrain, Editor performance, 5.8 upgrade branch, World Partition / level streaming, QA backlog, Level layouts</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will Xhemoz push the Mesh Terrain test to a branch so dbugslayer can test performance on his machine?</li>
+<li>Are there settings that would make Mesh Terrain performant enough to adopt?</li>
+<li>Hamm's question about how to switch out of wander mode to get full game controls in L_Atlantis went unanswered.</li>
+<li>Is the tutorial section in L_Atlantis meant to attach to the path to puzzle 1 rather than pathway 3 by the district entrance?</li>
+<li>butchbear's check-in on how everyone is doing emotionally/mentally got no replies.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>lol. That’s what you should have done though. The whole point of that branch is to deal with the upgrade. 😉</p>
+<p>— <strong>dbugslayer</strong> in #[Gameplay] Level Architecture (<a href="https://discord.com/channels/1511905718419198013/1565084183322169344/1571633482449293494">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Made a tunnel with the plugin and I can defiantly understand the concerns around performance with it.  If we can figure out the performance with it it should speed up world creation @VibeBlind</p>
+<p>— <strong>Xhemoz</strong> in #[Gameplay] Level Architecture (<a href="https://discord.com/channels/1511905718419198013/1565084183322169344/1571641894046535813">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Regarding levels that don't have a player start/spawn point; you can use the <strong>Current Camera Location</strong> in the <strong>Spawn player at ...</strong> section of the <strong>Play Mode and Play Settings</strong>.</p>
+<p>— <strong>dbugslayer</strong> in #[Gameplay] Level Architecture (<a href="https://discord.com/channels/1511905718419198013/1565084183322169344/1572424065224810518">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>hiii wanting to check how we are emotionally/mentally/anything. ive been quiet but lurking bc it seemed everybody understands and doesnt need anything but i just wanna make sure :-)</p>
+<p>— <strong>butchbear</strong> in #[Gameplay] Level Architecture (<a href="https://discord.com/channels/1511905718419198013/1565084183322169344/1571742815682302004">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1565084183322169344/1571641894046535813">Xhemoz's test tunnel built with UE 5.8's experimental Mesh Terrain plugin</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1565084183322169344/1572424065224810518">Play Mode settings showing the 'Current Camera Location' spawn option</a></li>
+</ul>
+<h2>#Quest Design Pod Discussions</h2>
+<p><em>31 messages from 10 people</em></p>
+<p>sadegun93 moved from letting people pick quests to directly assigning Act 1 quest pairs. The pairs were Lianhua + Pruthvi on the first quest, Dione + Plasmak on the second, Luolang + Pimenefusarund on the third, and sadegun93 on the fourth. He shared the Quest Brainstorming doc and Pruthvi's quest details spreadsheet. He also listed what each quest should include: a flowchart if the quest isn't linear, a very small cast list, relevant locations, and per-objective bark notes for Game Writing. Plasmak had to sit out, so Laurence offered to help Dione around his Nov 20–23 absence, and Dione agreed.</p>
+<p>Ridley brought in Seth's Target Play Sequence. He clarified that there will be no literal camera or photo feature. Instead, 'investigate mode' is a 1st-person camera view that highlights interactable objects, and the player's discoveries add pre-written journal notes, whose text Quest/GWR must supply. Matt and Seth want item 3 (investigation) to be a main quest, and Ridley asked the pod for corrections to the sequence. VibeBlind noted the sequence is an optimistic 'north star' for what might reach Unreal by the end of the jam. On Nov 20, Dione and Pruthvi said they needed more time, and the deadline for fleshed-out quests was extended to Friday, Nov 27. Leadership also noted that Characters &amp; Cinematics (led by GJtheAutist) can help with required dialogue and with NPC choices. Ridley posted a full resource link list, and Pruthvi opened GitHub issue #641 to track Act 1 quest progress.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>sadegun93 assigned the Act 1 quests to pairs and outlined the expected deliverables: flowchart, small cast list, locations, and bark notes per objective.</li>
+<li>Plasmak dropped out of the second quest, and Laurence stepped in to help Dione.</li>
+<li>Ridley confirmed there is no photo/camera feature: investigate mode is a 1st-person view that highlights interactables and adds MC-written journal notes.</li>
+<li>Quest Design/GWR will need to write the literal journal text for each quest item note.</li>
+<li>Matt and Seth asked for Target Play Sequence item 3 (investigation) to become a main quest.</li>
+<li>The deadline for fleshed-out quests was extended to Friday, Nov 27.</li>
+<li>GJtheAutist, lead of Characters &amp; Cinematics, offered the pod's help with NPC recommendations and dialogue or bark requests.</li>
+<li>Pruthvi created GitHub issue #641 to track Act 1 quest progress.</li>
+</ul>
+<p><strong>Topics:</strong> Act 1 quest assignments, Target Play Sequence, Investigate mode &amp; journal notes, Deadline extension, Characters &amp; Cinematics support, Resource links</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>butchbear asked sadegun93 for his availability across Sun–Sat, and there was no reply in the channel.</li>
+<li>Ridley asked what else in the Target Play Sequence should be modified, including how item 5 might fold into existing quests such as item 6, and this was not answered beyond sadegun93's initial reply.</li>
+<li>sadegun93 said additional Game Design context links would come later, and they had not been posted yet.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Okay, I chatted with Seth and we don't need to have the player using a literal camera object to take photos. Apparently this became an option after combat got cut in terms of design resource time (so very recently), but we don't have time to pivot back to the whole photo-journalist premise on the narrative side. I don't think we need a photo feature with what we have slated for the story at this point.</p>
+<p>The player enter into 'investigate mode' will just go into a 1st-person <em>camera view</em> (as opposed to normally being in 3rd-person) that they will use to look around the environment they are in, which will highlight interactable objects. Then the player can either take the object into their inventory and look at it there or pick it up and look at it more closely in-game. After examining/taking such an object, eavesdropping on a conversation, reading a document, having a dialogue with an NPCs, etc. (anything that gives the player important information for their quest), a pre-written note (which Quest/GWR will need to provide the literal written journal text for) will be added to the journal about each new quest item. The idea with said note will be that MC would have written this note for their own reference.</p>
+<p>— <strong>Ridley</strong> in #Quest Design Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534828038351491183/1572494493670965259">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I will say that is the optimistic goal, but we need a north star to map out mechanics to and why the player would be doing something</p>
+<p>— <strong>VibeBlind</strong> in #Quest Design Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534828038351491183/1572768713461997620">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Apologies for the delay, but this is the breakdown for the rest of this week: https://docs.google.com/document/d/1GmmZMJLp1L1d1kZ0Od8vIp5gxSrtsJyVFBoOu_0bldE/edit?tab=t.569e4q271ct5</p>
+<p>First Quest - @Lianhua  + @Pruthvi </p>
+<p>Second Quest - @Dione  + @Plasmak </p>
+<p>Third Quest - @Luolang  + @Pimenefusarund </p>
+<p>Fourth Quest - Myself</p>
+<p>The brainstorming for them all has already started. Things just need to be fleshed out a bit more for Game Writing to be able to hit the ground running when that process begins.</p>
+<p>I see that Pruthvi made a spreadsheet for quest details: https://docs.google.com/spreadsheets/d/1sLFIp0Dv50TSxNA6xh5pC49d-ReEjKe6wIU5xahDXzs/edit?usp=sharing</p>
+<p>From the prior "Per Pod" formats, I'd probably say to keep the following in mind as well:</p>
+<ul>
+<li>Quest Flowchart (If not strictly linear)</li>
+<li>Very small cast list (If anyone other than just the giver shows up)</li>
+<li>The relevant locations</li>
+<li>Bark Notes</li>
+<li>In the current spreadsheet, there's one objective per line, so a matching bark note that briefly tells GW what it should be about (if there is one at all) for that corresponding objective should help them along.</li>
+</ul>
+<p>— <strong>sadegun93</strong> in #Quest Design Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534828038351491183/1571868679728009289">jump</a>)</p>
+</blockquote>
+<h2>#🎯│qa-discussions</h2>
+<p><em>28 messages from 4 people</em></p>
+<p>Hamm worked through the QA spreadsheet and found it messy. Many items are QA-tagged but not in the build, such as the debug menu planned for Gameplay Pillar 1 (11/20/26). Others are purely technical audio tasks that are hard to verify, and few items say where they're implemented. While exploring the Steam release, Hamm found a bug where wander mode stops working. ThePokePreston and Hamm suspect the oxygen system is still draining in the background without updating the UI, combined with the temporary tutorial oxygen softlock fix. Luna confirmed hitting the same bug.</p>
+<p>Hamm contacted tech about issue #392 (Gameplay Hub Greybox Level). He grouped 8 audio issues (#63, #64, #68, #75, #101, #102, #103, #424) that need someone to coordinate validation with the audio team. He also grouped 9 investigation/journal issues (#142, #435–#440, #491, #492) that could be tested together. ThePokePreston noted much of the list is only testable in engine, because the Steam build has a dialogue UI bug and is missing dialogue NPCs. Rha and Hamm were both sick this week.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Hamm found a bug where wander mode disappears, leaving only ascend/descend.</li>
+<li>The suspected cause is a broken oxygen UI plus the temporary tutorial oxygen softlock fix.</li>
+<li>8 audio QA issues need someone to coordinate validation with the audio team.</li>
+<li>9 investigation/journal issues were grouped for joint testing.</li>
+<li>The Steam build has a dialogue UI bug and lacks dialogue NPCs, so testers should use the in-engine build.</li>
+<li>Hamm reached out to tech about #392 Gameplay Hub Greybox Level.</li>
+</ul>
+<p><strong>Topics:</strong> QA triage, Wander mode bug, Oxygen UI, Audio issues, Investigation/Journal issues</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Who will talk to the audio team to validate the 8 audio issues?</li>
+<li>How to handle QA-tagged issues not yet in the build: leave them in QA or not?</li>
+<li>What's going on with #392 Gameplay Hub Greybox Level?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I'm happy to verify everything, but I feel like I need to be psychic.</p>
+<p>— <strong>Hamm</strong> in #🎯│qa-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254601720987668/1572393735923310604">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>god, how have I been working for over an hour and gotten so little done.  LOL</p>
+<p>— <strong>Hamm</strong> in #🎯│qa-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254601720987668/1572393247022514279">jump</a>)</p>
+</blockquote>
+<h2>#❔art-questions❔</h2>
+<p><em>23 messages from 6 people</em></p>
+<p>CamCamtehCamsta worked through setting up Unreal with Git. Jess pointed to page 8 of the Gitea_Lock_Setup_Guide.pdf for the Development editor settings, and explained that password fields don't show what you type, so you just paste and press Enter. CamCamtehCamsta also asked whether contributing to git needs admin permissions. Brandon Trabon and VibeBlind said no, because admin is only for tech leads.</p>
+<p>VibeBlind announced that the project will upgrade to Unreal 5.8.4. The aim is to give artists Mesh Terrain sculpting for roughing out caves and less detailed areas, plus the Substrate Toon Shader, and he encouraged everyone to spend more time in engine. Zef estimated that about 75% of the team has Unreal access. He said environment and level designers should decide how to use the new tools, and that tech art, VFX and animation may need to double-check their work after the upgrade. Zef also clarified the art style: not cel shaded, but something like the shared OurStyle reference images.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Jess shared the Gitea Lock Setup Guide (page 8) for Unreal's Git/Development editor settings.</li>
+<li>Password prompts don't show typed characters; paste the password and press Enter.</li>
+<li>VibeBlind plans to upgrade to Unreal 5.8.4 for Mesh Terrain and the Substrate Toon Shader.</li>
+<li>Zef: roughly 75% of the team has Unreal access, though fewer have the game downloaded and playable.</li>
+<li>Zef clarified the style is not cel shaded and shared two reference images.</li>
+<li>Admin permissions are not needed to contribute on git; admin is for tech leads.</li>
+</ul>
+<p><strong>Topics:</strong> Unreal Git setup, Unreal 5.8.4 upgrade, Mesh Terrain, Art style, Permissions</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Sculpting vs. quad modeling preference: Zef left this to the level designers and environment artists to decide.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>same here, but all the way from 5.2 😂</p>
+<p>— <strong>Anki</strong> in #❔art-questions❔ (<a href="https://discord.com/channels/1511905718419198013/1528746046744690698/1573225777892171928">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>the more you guys are in engine with us the better</p>
+<p>— <strong>VibeBlind</strong> in #❔art-questions❔ (<a href="https://discord.com/channels/1511905718419198013/1528746046744690698/1573159425198260296">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1528746046744690698/1573161948974022698">Art style references for the project's look (OurStyle1/2)</a></li>
+</ul>
+<h2>#Beautiful Corner (Sprint #GoTime lol)</h2>
+<p><em>18 messages from 4 people</em></p>
+<p>Michelle M. showed progress on a magic coral, smoothing it out and starting to make it look more natural. Zef asked Mollunn for seagrass gradient variants. A marine biologist friend told Mollunn that white grass bottoms are actually roots, so Mollunn proposed a dark-bottom, light-top gradient with a more radial clump shape. Zef advised keeping it simple with small, medium and large patches that can be painted as instances. Mollunn delivered a version that reads better plus a variant, and Zef jokingly asked whether the variant could move. Robert Meeks shared two sculpted rocks in Blender, earning a Shrek Donkey 'I like that boulder' GIF from Zef.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Michelle M. made progress on a magic coral asset, now much smoother.</li>
+<li>Mollunn learned from a marine biology friend that white seagrass bottoms are roots.</li>
+<li>Zef recommended small, medium and large grass clumps to paint areas with.</li>
+<li>Mollunn's revised seagrass has a dark-to-light gradient and reads better (+4 reactions).</li>
+<li>Robert Meeks sculpted two rocks in Blender (+7 on the first).</li>
+</ul>
+<p><strong>Topics:</strong> Environment art, Coral, Seagrass, Rock sculpting</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Can the seagrass variant be animated, as Zef hinted?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>This research about aquatic grass is taking me down a huge rabbit hole damn</p>
+<p>— <strong>Mollunn</strong> in #Beautiful Corner (Sprint #GoTime lol) (<a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1572120718034866207">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>https://klipy.com/gifs/shrek-donkey-76</p>
+<p>— <strong>Zef</strong> in #Beautiful Corner (Sprint #GoTime lol) (<a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1573060325723611168">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1571987113459716180">Michelle M.'s smoothed magic coral</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1572479339218468864">Mollunn's revised seagrass with a dark-to-light gradient</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1572901897164292157">Robert Meeks's sculpted rock</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1573806788929658940">Robert Meeks's second sculpted rock</a></li>
+</ul>
+<h2>#tech-voice-channel</h2>
+<p><em>18 messages from 2 people</em></p>
+<p>In a voice session, dbugslayer and cpgeiste troubleshot git and git-lfs credentials on a Linux rpm-ostree system. They installed git-lfs, inspected credential helper configs and cleared cached credentials. They then installed Git Credential Manager from the GitHub releases (gcm-linux_amd64 tarball), configured it with the secretservice credential store, and ran diagnostics.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>git-lfs installed via rpm-ostree.</li>
+<li>Git Credential Manager installed from GitHub releases and set to the secretservice credential store.</li>
+</ul>
+<p><strong>Topics:</strong> Git LFS, Git Credential Manager, Linux setup</p>
+<h2>#When does Gameplay Pillar 2 start? I</h2>
+<p><em>17 messages from 3 people</em></p>
+<p>Xhemoz asked when Gameplay Pillar 2 starts. dbugslayer suggested after Pillar 1, and VibeBlind said it's planned for November 28th, but more importantly after Gameplay 1 puzzles are playable, since puzzles will then be extended with quest/dialogue/inventory/clue features. VibeBlind clarified inventory is meant to be more 'point and click adventure' than 'skyrim 1000 cabbages' — essentially an inventory of clues, some of which are physical objects.</p>
+<p>Xhemoz and VibeBlind aligned on a design: a table of 'Discoveries' that can be Ideas or Items, combinable to solve puzzles, with an IsClue flag. VibeBlind sketched C++ classes (UDiscovery with bIsClue, bCanCombine, bIsDiscovered and OnDiscovered; UItem with Quantity; UIdea), and Xhemoz confirmed that matched his thinking.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Gameplay Pillar 2 is planned for November 28th, contingent on Gameplay 1 puzzles being playable.</li>
+<li>Inventory will be point-and-click-adventure style, focused on clues rather than bulk items.</li>
+<li>Agreed design: Discoveries (Ideas and Items) share a base class and can be combined to solve puzzles.</li>
+<li>VibeBlind shared a C++ sketch of UDiscovery, UItem and UIdea classes.</li>
+</ul>
+<p><strong>Topics:</strong> Gameplay Pillar 2, Inventory system, Clues and discoveries, C++ architecture</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>want to point out inventory atm is much more <code>point and click adventure</code> than <code>skyrim 1000 cabbages</code></p>
+<p>— <strong>VibeBlind</strong> in #When does Gameplay Pillar 2 start? I (<a href="https://discord.com/channels/1511905718419198013/1572757907798495233/1572769779482234881">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>So like you have a table of "Discoveries" which can be "Idea" or "Items", and you can combine Discoveries to solve puzzles and stuff. Discovery would have <code>IsClue</code> in it, which would be a boolean</p>
+<p>— <strong>VibeBlind</strong> in #When does Gameplay Pillar 2 start? I (<a href="https://discord.com/channels/1511905718419198013/1572757907798495233/1572773369785352315">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>```C++
+class UDiscovery : public UObject
+{
+    bool bIsClue; // determines if the discovery is relevant to an investigation
+    bool bCanCombine; // determines if it can be combined
+    bool bIsDiscovered; // determines if the player has found it</p>
+<pre><code>virtual void OnDiscovered();
+</code></pre>
+<p>};</p>
+<p>class UItem : public UDiscovery
+{
+    int32 Quantity;
+    void OnDiscovered() override;
+};</p>
+<p>class UIdea : public UDiscovery
+{
+    void OnDiscovered() override;
+};
+```</p>
+<p>— <strong>VibeBlind</strong> in #When does Gameplay Pillar 2 start? I (<a href="https://discord.com/channels/1511905718419198013/1572757907798495233/1572775243410579567">jump</a>)</p>
+</blockquote>
+<h2>#🎯│production-discussions</h2>
+<p><em>16 messages from 7 people</em></p>
+<p>VibeBlind (Seth) said he never managed to meet dbugslayer but has been grooming the backlog for the upcoming milestone. Cafedunoir offered to go through things with him. Cafedunoir made a last call on the Producer meeting when2meet, with Sunday looking most favorable. butchbear asked how many producers, including design producers, are left, since tech needs more production support. ThePokePreston estimated about 5 and said he's mostly doing QA. butchbear noted that Pruthvi stepped down to focus on exams.</p>
+<p>Cafedunoir posted the weekend agenda: stand-up, a check on who is still active given low turnout, possible reshuffling of responsibilities, and updates from a chat with Seth on tickets and refinement. Cafedunoir also confirmed David is still active as a design producer. Pruthvi will work weekends only for a month and will cover Twine commits, the world bible, Sample Dialogue and Bio tasks; he set up Act 1 quest tasks (GitHub issue #641). Character content is going well, while quest content and the world bible are lagging. EMatter confirmed the meeting is Sunday at 9pm EST.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Producer meeting is likely moving to Sunday, based on the when2meet.</li>
+<li>The team appears to be down to roughly 5 active producers, and tech needs more production support.</li>
+<li>ThePokePreston says he's about 50% of the current QA workforce.</li>
+<li>Pruthvi is limited to weekends for a month because of exams but set up the Act 1 quest tasks in issue #641.</li>
+<li>Quest content and the world bible are lagging; character content is going well.</li>
+<li>The weekend meeting agenda includes checking who is still active and possibly reshuffling responsibilities.</li>
+</ul>
+<p><strong>Topics:</strong> Producer staffing, Meeting scheduling, Backlog grooming, Narrative tasks, QA</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>How many producers and design producers are still active?</li>
+<li>Who will provide production support for tech?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>so rn, afaik, Evan is kind of a bridge between tech and design, you are supporting narrative and design and art it looks like?, I am mostly QA at this point (like I'm 50% of the current QA workforce)</p>
+<p>— <strong>ThePokePreston</strong> in #🎯│production-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254677226848436/1573522399935205588">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Like Safronio mentioned, I'll be busy with my exam preps, so my time with the jam will now be restricted to the weekends for a month, starting today. Saying that, I'm looking after any Twine content being committed and pushed into the github project, and getting a version of the world bible completed. Character content is going pretty smoothly so far, but quest content and world bible is lagging behind. We have our extended deadline, so I'll see what we've achieved by then, and highlight any potential blockers on the way.</p>
+<p>@butchbear Since I'm looking after the Sample Dialogue and Bio tasks, I'll look into updating those issues on Github, so it's less work for you to shoulder. This will include the Act 1 quest tasks, which I think need setting up. ~~I'll look into that as well~~ <a href="https://github.com/ASGC-Game-Jam/asgc-gamejam-2026/issues/641">It's done</a>!</p>
+<p>— <strong>Pruthvi</strong> in #🎯│production-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254677226848436/1573578719472390197">jump</a>)</p>
+</blockquote>
+<h2>#Sprint 5 - Player Character Model</h2>
+<p><em>14 messages from 4 people</em></p>
+<p>Koa:D is still reskinning the player character and removing unnecessary bones. Xhemoz dropped Koa's FBX onto the Manny mesh in engine and got some funny scaling, caused by the Manny rig rather than anything Koa did. Koa then realized they had forgotten about LazyMonkey's new low-poly mesh version. On Wednesday, Xelnath asked who was handling it. Koa had parented the current rig to the new mesh, which means restarting all the reskinning done on the previous version.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xhemoz tested the character FBX on Manny in engine and got comically weird scaling.</li>
+<li>Koa:D forgot about LazyMonkey's newer low-poly mesh (+6 reactions).</li>
+<li>Koa:D parented the rig to the new mesh and has to redo the reskinning.</li>
+</ul>
+<p><strong>Topics:</strong> Character rigging, Skinning, Unreal Manny rig, Low-poly mesh</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>When will the reskinned player character be ready?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Soooo, ummmmm, I completely forgot about the new version of the lowpoly mesh that  @LazyMonkey did for us... so I think anyone in the know can understand the implication here🤦‍♂️</p>
+<p>— <strong>Koa:D</strong> in #Sprint 5 - Player Character Model (<a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1571741989639164036">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>You didn't do anything lol. It's cause I changed the manny mesh to our character mesh which used the manny rig</p>
+<p>— <strong>Xhemoz</strong> in #Sprint 5 - Player Character Model (<a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1571611629429325886">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1571591601086529627">Character mesh on the Manny rig with hilariously weird scaling</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1571822293716439131">LazyMonkey's image reply to the scaling mishap</a></li>
+</ul>
+<h2>#Production Handoffs</h2>
+<p><em>14 messages from 4 people</em></p>
+<p>YosephAlex4nder caught up on production, noting decent movement across teams, and forwarded a message sent to Jason about top-of-mind priorities. EMatter shared how they posted a GitHub task status summary for tech and offered to do similar for narrative and to help create tasks.</p>
+<p>butchbear confirmed the narrative dialogue tasks were accurate but struggled to create a new parent task for Bios mirroring 'Sample Dialogues', even losing a task after removing its parent. EMatter explained parent relationships, and VibeBlind found the view was filtering out non-children of Sample Dialogues, removed the filter, and said tasks just need to be under the Narrative team. butchbear said they'd edit the task with more info.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>YosephAlex4nder reported decent progress across teams and shared priorities sent to Jason.</li>
+<li>EMatter offered to compile GitHub task status for narrative as done for tech, and to help create tasks.</li>
+<li>butchbear wanted to add a Bios parent task alongside Sample Dialogues on the GitHub board.</li>
+<li>VibeBlind fixed a view filter that hid tasks not under Sample Dialogues.</li>
+</ul>
+<p><strong>Topics:</strong> Production status, GitHub Projects, Narrative tasks, Task organization</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I made a task - removed it from the parent - but now I lost it 😅</p>
+<p>— <strong>butchbear</strong> in #Production Handoffs (<a href="https://discord.com/channels/1511905718419198013/1529871369121038597/1573194217986068521">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1529871369121038597/1573188751608254524">butchbear's screenshot of the narrative GitHub task structure</a></li>
+</ul>
+<h2>#Game Writing / Research Pod Discussions</h2>
+<p><em>13 messages from 5 people</em></p>
+<p>Imraël offered to help Pruthvi develop an idea, and Pruthvi accepted. They agreed to work async in writing because their timezones are too far apart for calls. VibeBlind asked who to talk to about Investigation as a feature. Upcoming implementation decisions on finding clues and what happens after discovery (notably that the player has a camera) may have story implications, especially now that combat is gone and most actions are stealth and clue-finding.</p>
+<p>Lianhua wasn't sure there was a narrative POC for investigation and suggested Skip. Pruthvi confirmed that Thomas used to be the Investigation narrative PoC and that nobody replaced him after he left; Pruthvi is the Journal PoC. Skip is the best contact. Ridley later said they'd work it out with Seth.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Imraël and Pruthvi agreed to collaborate async in writing because of timezone differences.</li>
+<li>VibeBlind raised concerns that investigation mechanics, including the player having a camera, could affect the story.</li>
+<li>With combat cut, most player actions now revolve around stealth and finding clues.</li>
+<li>Pruthvi clarified that Thomas was the Investigation narrative PoC and there's been no replacement since he left; Skip is the go-to contact.</li>
+<li>Ridley said they'd work it out with Seth.</li>
+</ul>
+<p><strong>Topics:</strong> Investigation feature, Narrative points of contact, Async collaboration, Camera mechanic</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Who will become the new narrative PoC for Investigation?</li>
+<li>Will the camera mechanic have story implications that narrative needs to address?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>especially since the bulk of actions you take are around stealthing and finding clues now that combat is gone</p>
+<p>— <strong>VibeBlind</strong> in #Game Writing / Research Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827744628834344/1572059157241139363">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Previously, Thomas was our investigation narrative PoC, while I am the Journal narrative PoC. With Thomas' departure, there hasn't been a specific person for Investigation. So Skip would be the best person to reach out to.</p>
+<p>— <strong>Pruthvi</strong> in #Game Writing / Research Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827744628834344/1572105880743452675">jump</a>)</p>
+</blockquote>
+<h2>#Dialogue</h2>
+<p><em>12 messages from 3 people</em></p>
+<p>EMatter pointed Matt Barnes to cpgeiste for questions about the dialogue system. They couldn't find a shared call time, so Matt asked for a video covering the code, implementation and how content should be provided. Meanwhile cpgeiste shared setup tips: use the Inky 0.15.2 editor on StorySource/AdventureMode.ink, which is used by the Tutorial level. Changes appear after saving and re-entering play mode, and .NET 5.0 can be installed if errors occur. On Nov 21 cpgeiste posted the 'Dialogue System Explanation' video (https://youtu.be/0uYjm3JeSWI) and promised a second video with practical examples. Matt plans to review it over the weekend.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>cpgeiste is the go-to contact for the dialogue system.</li>
+<li>Dialogue content is written in Ink via the Inky editor; the file is StorySource/AdventureMode.ink.</li>
+<li>Dialogue System Explanation video posted: https://youtu.be/0uYjm3JeSWI</li>
+<li>A second video with practical examples is coming.</li>
+</ul>
+<p><strong>Topics:</strong> Dialogue system, Ink/Inky, Documentation video</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Second practical examples video still pending.</li>
+<li>Matt Barnes may have follow-up questions after reviewing.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Meanwhile I make the video in less than 48h
+Here's a few things that should make you able to play around with the dialogue content at least </p>
+<ul>
+<li>Download <a href="https://github.com/inkle/inky/releases/tag/0.15.2">Inky</a> It's the editor that will allow you to edit easily and preview the story files (which have all the content)
+The current file in use in the Tutorial level is under asgc-gamejam-2026/StorySource/AdventureMode.ink</li>
+<li>
+<p>You can modify it, hit save, go to the editor and re-enter play mode and you'll see the changes reflected in the game dialogue</p>
+</li>
+<li>
+<p>You probably won't need this but if you ever get errors or smth, install this <a href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-5.0.17-windows-x64-installer">.Net 5.0</a></p>
+</li>
+</ul>
+<p>— <strong>cpgeiste</strong> in #Dialogue (<a href="https://discord.com/channels/1511905718419198013/1534715260143931502/1573417488857825303">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>https://youtu.be/0uYjm3JeSWI</p>
+<p>— <strong>cpgeiste</strong> in #Dialogue (<a href="https://discord.com/channels/1511905718419198013/1534715260143931502/1573781183681007656">jump</a>)</p>
+</blockquote>
+<h2>#🎯│audio-discussions</h2>
+<p><em>10 messages from 5 people</em></p>
+<p>Clara updated the tech audio tasks on GitHub and the SFX asset list, which has roughly 100+ sounds to make. LockedInFish and Kararo volunteered to pick some up, and Clara offered gameplay reference videos. Alex Connelly shared a draft Seayssal ocean monster theme and asked for opinions. NateTheMood added OST tasks to the sheet so the crew can claim them. Clara reported the music system is mostly implemented in engine, oxygen warnings with temp sounds are nearly done, and the UI audio plugin is still waiting to be merged.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The SFX asset list has about 100+ sounds to make.</li>
+<li>LockedInFish and Kararo volunteered for SFX tasks.</li>
+<li>Alex Connelly shared a draft Seayssal monster theme.</li>
+<li>NateTheMood added OST tasks to the asset list.</li>
+<li>The music system is mostly in engine; the UI audio plugin still needs merging.</li>
+</ul>
+<p><strong>Topics:</strong> SFX tasks, OST, Music system, UI audio</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is the Seayssal draft a good direction? Feedback was requested.</li>
+<li>Which sounds did LockedInFish and Kararo claim?</li>
+<li>When will the UI audio plugin be merged?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Made an inscrutable ocean monster sound for Seayssal, would love opinions on if this is a good direction</p>
+<p>— <strong>Alex Connelly</strong> in #🎯│audio-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254504836890664/1572475295922004080">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Sounds good. I have the music system implemented in engine. For the most part. Tech is going in for oxygen and player warnings around that. Which is almost done. Have some temp sounds in for that. I'll keep chipping away at stuff here. Still need my UI plugin for audio merged in 😢  that will make it super easy to add audio to the UI.</p>
+<p>— <strong>Clara</strong> in #🎯│audio-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254504836890664/1573770892776054957">jump</a>)</p>
+</blockquote>
+<h2>#Join ASGC game jam issue</h2>
+<p><em>8 messages from 2 people</em></p>
+<p>cpgeiste and VibeBlind troubleshot the ASGC game jam join link, which wasn't reliably sending invitation emails. After repeated retries cpgeiste did receive one, possibly after about 30 minutes, but later attempts failed again. VibeBlind said the link worked for someone the night before, and that its owner had promised to keep it active for the jam. They suspected a server-side issue.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Invite emails from the jam join link arrive inconsistently.</li>
+<li>cpgeiste got one invite after several retries, possibly with about a 30-minute delay.</li>
+<li>The link owner said it would stay active for the duration of the jam.</li>
+</ul>
+<p><strong>Topics:</strong> Game jam invite link, Email issues</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Why the jam invite link inconsistently fails to send emails.</li>
+</ul>
+<h2>#🔕│leads-inactive-or-away</h2>
+<p><em>7 messages from 4 people</em></p>
+<p>Leads posted availability updates. MisterLaddie was away for 7 hours on Sunday for work. YosephAlex4nder had been bedridden with the flu since the 13th and planned to catch up later in the week, drawing lots of well-wishes. MisterLaddie also gave advance notice of limited availability on specific Tuesdays and Thursdays from 12/1 through 1/19 while working on getting a driver's license. ThePokePreston replied with a GTA V car-flip GIF, which dbugslayer enjoyed.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>YosephAlex4nder is recovering from the flu after being bedridden since the 13th (+12 reactions).</li>
+<li>MisterLaddie will be unavailable or limited on set dates from 12/1 to 1/19 while getting a driver's license.</li>
+<li>ThePokePreston answered with a GTA V flip GIF.</li>
+</ul>
+<p><strong>Topics:</strong> Availability, Health, Scheduling</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I've been bedridden since the 13th thanks to the flu, but finally got some sunlight on my skin today.</p>
+<p>Still not feeling 100% but will try to fully catch up later in the week. Will make an attempt to respond to any lingering messages I received during my absence.</p>
+<p>— <strong>YosephAlex4nder</strong> in #🔕│leads-inactive-or-away (<a href="https://discord.com/channels/1511905718419198013/1528068500365643907/1572011823379775541">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>You’ve got some mad driving skills 🤣 After all the flipping and turning still landed on wheels 👏 🤣</p>
+<p>— <strong>dbugslayer</strong> in #🔕│leads-inactive-or-away (<a href="https://discord.com/channels/1511905718419198013/1528068500365643907/1573158761713901662">jump</a>)</p>
+</blockquote>
+<h2>#📌│art-status-update</h2>
+<p><em>6 messages from 1 people</em></p>
+<p>Zef scheduled two Art team meetings for the week in the art voice channel, with recordings planned. The weekend meeting was later moved a little later. After Saturday's meeting, Zef promised a text update in place of the recording to clarify next steps and the current art status.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Two art meetings were scheduled, one midweek and one weekend follow-up.</li>
+<li>The weekend meeting was pushed later.</li>
+<li>Zef will post a text update instead of the Saturday recording.</li>
+</ul>
+<p><strong>Topics:</strong> Art meetings, Scheduling</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Thanks for stopping by, those that did, I will post a text update for everyone by tomorrow in lieu of the recording.</p>
+<p>That way next steps and current art status are clear so we can crank out our current deliverables. Thanks for being awesome yall!</p>
+<p>— <strong>Zef</strong> in #📌│art-status-update (<a href="https://discord.com/channels/1511905718419198013/1521248871290769458/1573814735126790236">jump</a>)</p>
+</blockquote>
+<h2>#Can the demo no longer be tested on</h2>
+<p><em>6 messages from 2 people</em></p>
+<p>The thread started with a question about testing the demo on Linux. dbugslayer at first replied that Linux isn't supported (only Windows and Mac builds exist) but then asked whether they were on the qa_testing branch. Pruthvi explained that Proton makes native Linux support unnecessary. He switched to the qa-testing branch and it worked once missing redistributables were sorted. He also found that the Default Public Version build has the executable in a Windows subfolder instead of the root. dbugslayer confirmed that's a packaging issue and that weekly builds go to qa-testing.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The demo is playable on Steam via the qa-testing beta branch, where weekly builds are published.</li>
+<li>Pruthvi explained that Proton removes the need for native Linux support.</li>
+<li>The Default Public Version build has a packaging issue: the executable sits in a Windows subfolder instead of the root.</li>
+</ul>
+<p><strong>Topics:</strong> Linux/Proton, Steam branches, Build packaging, QA</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will the Default Public Version build be repackaged to fix the executable path?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<blockquote>
+<p>We don't really support Linux atm though
+I could try and answer any Linux-related questions where possible. Thanks to Proton, Linux native support isn't necessary. The games themselves install on the system as a Windows/DOS executable file. Linux users just have an additional compatibility layer setting we get to choose to run those games on. As long as a layer is switched on, it will work just fine. If there are any hitches with a layer, then we just trial-and-error with a few layers till we find the one that works best. Less platform maintenance, more games for everyone. GE-Proton is a community-built one, not affiliated with Valve, but Steam has it as an option too. Apparently a lot better compared to certain layers.</p>
+<p>Are you on the qa_testing branch?
+Yes, I'd forgotten to check the Betas section, so when I got time, I switched to the <code>qa-testing</code> branch before booting the game again. Had some issues with missing redistrib components, so I took a few minutes to figure that out. But it worked perfectly. Since the error said the executable file itself is missing, I checked out the installation folders directly, and saw the difference between the folder structure of the <code>Default Public Version</code> version (the left image) and the <code>qa-testing</code> version (the right image). The former's executable itself was sitting inside <code>~/ASGCPlaytest/Windows/ProjectAtlantis.exe</code> rather than <code>~/ASGCPlaytest/ProjectAtlantis.exe</code>.</p>
+</blockquote>
+<p>I'll be sticking to the <code>qa-testing</code> branch for now, in that case.</p>
+<p>— <strong>Pruthvi</strong> in #Can the demo no longer be tested on (<a href="https://discord.com/channels/1511905718419198013/1571784570851037184/1572142618207584268">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1571784570851037184/1572142618207584268">Folder structure comparison between the Default Public and qa-testing builds</a></li>
+</ul>
+<h2>#Anyone else's branch getting this? I</h2>
+<p><em>5 messages from 2 people</em></p>
+<p>Xhemoz hit an issue in ProjectAtlantis/Maps and possibly fixed it by right-clicking the Maps folder and choosing Fix Up Redirectors. dbugslayer said the project runs fine for him and asked Xhemoz to report it if it recurs.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Fix Up Redirectors on the Maps folder may have resolved Xhemoz's branch issue.</li>
+</ul>
+<p><strong>Topics:</strong> Unreal redirectors, Branch issue</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Whether the issue is truly fixed.</li>
+</ul>
+<h2>#🎸│general</h2>
+<p><em>4 messages from 2 people</em></p>
+<p>ꪑỉᨶꫝꪖꪶ ᠻꪹỉꫀᦔ shared updated office hours event links now that Jessica is back. butchbear asked whether there's a production mentor. There isn't one unless a Mentor/Coach/Teacher volunteers for production-focused office hours.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Office hours were updated after Jessica's return.</li>
+<li>There is currently no production mentor offering office hours.</li>
+</ul>
+<p><strong>Topics:</strong> Office hours, Mentorship</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will any mentor volunteer to hold production-focused office hours?</li>
+</ul>
+<h2>#🎯│narrative-discussions</h2>
+<p><em>4 messages from 4 people</em></p>
+<p>A quiet week of availability updates. Lianhua will be away November 19–23. Pruthvi is stepping back from the jam to prepare for exams running December 1–29, limiting activity to weekends (with the exception of Dec 13–14) until exams end. butchbear wished Pruthvi good luck.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Lianhua announced being away November 19–23.</li>
+<li>Pruthvi will mostly be active only on weekends through December due to exams from the 1st to the 29th, and unavailable Dec 13–14.</li>
+<li>butchbear wished Pruthvi good luck on exams.</li>
+</ul>
+<p><strong>Topics:</strong> Availability, Time off, Exams</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I too must step away from the jam a fair bit. Gotta start prepping for my exams, which stretch from the 1st till the 29th next month, so my weekdays are going to go on that. Saying that, I'll be keeping my activity to the weekends, between <t:1795048200:t>  to <t:1795055400:t> if I'm awake, and <t:1795095000:t> to <t:1795033800:t> if I'm still at home. (Only exception is Dec 13-14, I will be too busy internally screaming from the workload during that weekend.) I'll be back to my regular programming once the exams end.</p>
+<p>— <strong>Pruthvi</strong> in #🎯│narrative-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254556477161552/1573041233679491085">jump</a>)</p>
+</blockquote>
+<h2>#🎵│audio-lead-discussion</h2>
+<p><em>4 messages from 4 people</em></p>
+<p>Clara shared that the team she was set to join on December 1st had its entire project cancelled and everyone laid off, so she's back to job hunting — joking it's good news for this project but bad news for her. dbugslayer, Devang Parikh and Anrakyr offered sympathy and encouragement.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Clara's upcoming Dec 1 job fell through after the whole project was cancelled and the team laid off.</li>
+<li>Community members dbugslayer, Devang Parikh and Anrakyr sent support and well-wishes.</li>
+</ul>
+<p><strong>Topics:</strong> Job search, Layoffs, Community support</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Annnndddd Good news for the project. bad news for me.</p>
+<p>The team I was going to join Dec 1st just called. The entire project just got cancelled and everyone laid off. So back to looking for work for me.</p>
+<p>— <strong>Clara</strong> in #🎵│audio-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1519054987534008460/1572690087811096789">jump</a>)</p>
+</blockquote>
+<h2>#📢│qa-announcements</h2>
+<p><em>4 messages from 2 people</em></p>
+<p>ThePokePreston called the weekly QA meeting and later posted an update: QA is a bit behind and needs to clear all 1.4 and 1.5 tasks from the GitHub Project this week (testing, validating, writing defect/bug reports), including in-engine testing. The regression list is almost done, missing only test steps for newer features, and should be finished this week. NamasteGeek apologized for missing the meeting due to a busy work day.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>QA is slightly behind schedule.</li>
+<li>Priority this week: clear 1.4 and 1.5 tasks on the GitHub board, including in-engine testing.</li>
+<li>Regression list nearly complete; remaining steps for new features to be filled in this week.</li>
+<li>NamasteGeek apologized for unintentionally missing the meeting.</li>
+</ul>
+<p><strong>Topics:</strong> QA meeting, Testing backlog, Regression list, Bug reports</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>@QA Update from today's meeting</p>
+<p>We are a little bit behind on QA testing. This week we need to clear the board of 1.4 AND 1.5 tasks from the Github Project, so testing, validating, and writing defect/bug report.</p>
+<p>The regression list is almost done, all that is missing is steps to test the newer features that are implemented/being worked on, so we will also finish that this week.</p>
+<p>Whatever bandwidth you guys have, please prioritize testing for the 1.4/5 tasks on the github. This will need in engine testing as well. If the board is cleared, fill out the regression list with any missing information.</p>
+<p>Thanks guys!</p>
+<p>— <strong>ThePokePreston</strong> in #📢│qa-announcements (<a href="https://discord.com/channels/1511905718419198013/1521241936101507143/1573223571986317313">jump</a>)</p>
+</blockquote>
+<h2>#NPC/Creature Art</h2>
+<p><em>4 messages from 1 people</em></p>
+<p>butchbear posted several replies to earlier messages, but their content isn't included in this transcript, so there's nothing further to summarize.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>butchbear posted several replies on Saturday, Nov 21 (content not visible).</li>
+</ul>
+<p><strong>Topics:</strong> NPC/Creature art</p>
+<h2>#@Production it that time again  almost</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>EMatter will keep creating GitHub tasks from ticket requests, focusing on the tech pillar of the puzzles. They plan to post open tasks in tech-discussions to request status updates and to make sure tasks are actionable. butchbear updated the art board and wants a chance to create tickets next sprint. butchbear also asked when due dates apply to non-tech teams, since they're adding notes to art tasks that are missing tags and assignees.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>EMatter is turning ticket requests into GitHub tasks with a focus on puzzle tech.</li>
+<li>butchbear updated the art board and is adding missing tags and assignees.</li>
+<li>butchbear asked about due dates for non-tech teams.</li>
+</ul>
+<p><strong>Topics:</strong> GitHub tasks, Sprint planning, Art board, Due dates</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>What are the general due dates for non-tech teams such as art?</li>
+<li>Which sprint is currently active?</li>
+</ul>
+<h2>#@Clara Smith | Tech Audio Lead I'd</h2>
+<p><em>3 messages from 1 people</em></p>
+<p>Clara reported that audio in engine so far is just the music system, which takes gameplay data to drive the music, plus a UI CSS styling system under review. There are no sounds yet and only about 2 tracks, and the audio team is quiet, with few or no sound designers. Clara groomed the audio backlog into six Tech Audio Specs: movement #79, player feedback #516, UI #517, mix #512, world/interactables #591 and ambience #592. Feature audio tasks sit under the gameplay specs, and the weapon audio issues were closed since combat is cut. Clara needs physical surface types for footsteps and conversation start/end events with the speaker from #585.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The audio backlog was groomed into six Tech Audio Specs.</li>
+<li>Weapon audio issues were closed because combat was cut.</li>
+<li>The audio team may have few or no sound designers left.</li>
+<li>Clara needs footstep surface types and conversation events from #585.</li>
+</ul>
+<p><strong>Topics:</strong> Audio systems, Backlog grooming, Cross-team dependencies</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Who will provide physical surface types for footsteps?</li>
+<li>Who will provide conversation start/end events with the speaker (#585)?</li>
+<li>Are there any sound designers still active?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I've groomed the audio backlog to your structure. Six Tech Audio Specs for shared systems (movement #79, player feedback #516, UI #517, mix #512, world/interactables #591, ambience #592), and feature audio Tasks under each gameplay Spec (ballast, refill, hiding, doors, puzzles, enemies, District 1). I also closed the weapon audio issues, since combat is cut. Details are in the issues.</p>
+<p>Two things I need from other teams: physical surface types for footsteps, and conversation start/end events with the speaker from #585 for character themes.</p>
+<p>— <strong>Clara</strong> in #@Clara Smith | Tech Audio Lead I'd (<a href="https://discord.com/channels/1511905718419198013/1570990599702716518/1571966277537239190">jump</a>)</p>
+</blockquote>
+<h2>#GitHub - ASGC-Game-Jam/asgc-gamejam-2026...</h2>
+<p><em>3 messages from 1 people</em></p>
+<p>dbugslayer reminded someone that Seth had mentioned the security breach and asked whether they had seen the announcement and reset their Gitea password. dbugslayer advised making sure <code>git lfs locks</code> runs without errors as a first test.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Users should reset their Gitea password after the security breach.</li>
+<li>Check that <code>git lfs locks</code> runs without errors.</li>
+</ul>
+<p><strong>Topics:</strong> Security, Git LFS, Gitea</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Has the user reset their Gitea password and confirmed <code>git lfs locks</code> works?</li>
+</ul>
+<h2>#🎯│director-discussion</h2>
+<p><em>3 messages from 3 people</em></p>
+<p>Cafedunoir asked the Directors to drop topics for Tuesday's call into the thread. Ridley flagged an earlier message by VibeBlind as something they have questions about and want to discuss during the meeting.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Cafedunoir called for agenda topics for the Nov 17 director call.</li>
+<li>Ridley wants to discuss VibeBlind's earlier post at the meeting.</li>
+</ul>
+<p><strong>Topics:</strong> Director meeting agenda</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Ridley's questions about VibeBlind's post, deferred to the meeting.</li>
+</ul>
+<h2>#Journal</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>butchbear proposed a meeting between the investigation and journal leads so they could write up a document for puzzle 1. Glenny agreed, but butchbear then said never mind, as it seems to have been resolved.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>butchbear proposed an investigation/journal leads meeting for the puzzle 1 doc.</li>
+<li>Glenny agreed, then butchbear said it was no longer needed.</li>
+</ul>
+<p><strong>Topics:</strong> Puzzle 1 documentation, Investigation &amp; Journal</p>
+<h2>#✂️│qa-clips</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>Hamm filed issue #617, 'Wander Mode Stops Working', with a video clip. Eventually the player can't enter wander mode and is dropped into descend mode. Hamm suspected background oxygen drain without UI updates, or a timer. ThePokePreston pointed to PR #493 (tutorial oxygen softlock prevention), which makes this intended behavior for now. Hamm agreed but said the bug should still be used to investigate the broken oxygen meter UI.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Issue #617 filed with the video No_Wandering_Allowed.mp4.</li>
+<li>PR #493 explains the behavior as an intended softlock prevention.</li>
+<li>The oxygen meter UI breaking still needs investigation.</li>
+</ul>
+<p><strong>Topics:</strong> Wander mode bug, Oxygen UI, PR #493</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Why the oxygen meter UI isn't updating.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>https://github.com/ASGC-Game-Jam/asgc-gamejam-2026/issues/617</p>
+<p>Okay.  So first off what do we have.  We have a bug where eventually you stop being able to enter wander mode.  You can ascend, you can descend, but you can't wander.  </p>
+<p>At first I wasn't sure what was causing it, as it just felt random.  But as I continued to hammer away at it (multiple restarts of the game), I noticed that if you're in wander mode when this happens, you'll just...drop into descend mode, and not be able to reactivate wander.  </p>
+<p>Based on the systems we have, I'm wondering if perhaps oxygen is being drained in the background, without updating the UI, and the player is running out of oxygen?  It's either that, or wander has somehow been placed onto a timer that eventually runs out.</p>
+<p>— <strong>Hamm</strong> in #✂️│qa-clips (<a href="https://discord.com/channels/1511905718419198013/1560381528096116746/1572392038874353676">jump</a>)</p>
+</blockquote>
+<h2>#[ASGC-Game-Jam/asgc-gamejam-2026] Pull r...</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>dbugslayer asked Xhemoz to quickly review a one-line PR that fixes which level loads from the main menu, aiming to include it in 0.1.5. Xhemoz agreed to review it right away.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>One-line fix for the main menu level load, targeted for 0.1.5.</li>
+</ul>
+<p><strong>Topics:</strong> PR review, Release 0.1.5</p>
+<h2>#[ASGC-Game-Jam/asgc-gamejam-2026] Pull r...</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>dbugslayer asked cpgeiste to review a PR that was blocking the weekly release. cpgeiste approved it.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>A release-blocking PR was reviewed and approved by cpgeiste.</li>
+</ul>
+<p><strong>Topics:</strong> PR review, Weekly release</p>
+<h2>#Gabriella Longtin - 3D Artist [Prop/Creature]</h2>
+<p><em>3 messages from 1 people</em></p>
+<p>Zef gave Gabi (Gabriella Longtin) feedback on the mermaid sculpt, with an oversculpt FBX and screenshots. The feedback: simplify shapes and smooth roughness, clarify form transitions without overly defined muscles, remove the finger webbing (to be added later as planes), and join the mesh into one object. He also recommended Anatomy For Sculptors (artstation.com/anatomy4sculptors) as a muscle reference.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Mermaid sculpt feedback delivered with the Mermaid_Feedback.fbx oversculpt.</li>
+<li>Remove finger webbing and join the mesh into one object.</li>
+<li>Anatomy For Sculptors recommended as a reference.</li>
+</ul>
+<p><strong>Topics:</strong> Mermaid sculpt, Art feedback</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Hey Gabi, sorry for the delay on this!  I did a little oversculpting so you could see what we're aiming for. 
+mostly just:
+- simplifying the shapes and smoothing out some of the roughness
+- clarify some of the transitions in form but we dont need extremely defined muscles
+- remove the "webbing" between the fingers, we can add that as simple planes later i think. 
+- also join the whole mesh so that its one object (we'll cut it up later when we start thinking about how to customize after its sculpted)</p>
+<p>https://www.artstation.com/anatomy4sculptors</p>
+<p>also super helpful if i havent brought it up before, if i have just use it as ref for how the muscles sit, but we dont need it as defined as this, but it helps make sure our general shapes are correct.</p>
+<p>Happy Sculpting! Keep up the good work!</p>
+<p>— <strong>Zef</strong> in #Gabriella Longtin - 3D Artist [Prop/Creature] (<a href="https://discord.com/channels/1511905718419198013/1529463396544544768/1572488262906413156">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1529463396544544768/1572488318082351104">Zef's oversculpt feedback on the mermaid model</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1529463396544544768/1572488434608644127">Another view of the mermaid sculpt feedback</a></li>
+</ul>
+<h2>#💻│tech-lead-discussion</h2>
+<p><em>3 messages from 3 people</em></p>
+<p>VibeBlind asked tech leads for opinions on moving to Unreal 5.8.4 before major level design changes. Xhemoz shared that setting resolution to 100/100 in the create rectangle menu noticeably improves performance on 5.8.4, cutting roughly 1-minute load times to about 10 seconds (estimated). Separately, Adrian flagged a new Nginx CVE and said he's updating to the latest stable patch.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Proposal to upgrade to 5.8.4 before major level design changes.</li>
+<li>Xhemoz found a resolution setting that cut load times from ~1 min to ~10s on 5.8.4.</li>
+<li>Adrian is patching Nginx for a newly discovered CVE.</li>
+</ul>
+<p><strong>Topics:</strong> Engine upgrade, Performance, Security patch</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Should the project move to 5.8.4 before starting major level design changes? (no decision yet)</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>So I worked out a way to increase performance on 5.8.4 by changing the resolution to 100/100 as its an option in the create rectangle menu that is quite noticeable. It makes 1min loading times to 10s or so. Didn't do exact testing just estimating by watching the clock on my pc</p>
+<p>— <strong>Xhemoz</strong> in #💻│tech-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517557141429551186/1573150193438818406">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>PSA: new CVE discovered in Nginx. I am updating out to the latest stable patch.</p>
+<p>— <strong>Adrian</strong> in #💻│tech-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517557141429551186/1573963142331891733">jump</a>)</p>
+</blockquote>
+<h2>#District Design</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>Matt Barnes suggested a meeting with key stakeholders to optimize the district's current layout, since it's grown cumulatively, and asked butchbear to set it up. butchbear agreed to send a calendar invite and asked whether the schedule should be posted in Puzzle Room 1 or Level Architecture.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Matt Barnes wants stakeholders to agree on an optimized overall district layout.</li>
+<li>butchbear will organize the meeting and send a calendar ping.</li>
+</ul>
+<p><strong>Topics:</strong> District layout, Level design, Meeting planning</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Where should the meeting schedule be posted — Puzzle Room 1 or Level Architecture?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I dont know about blockers, but we should set up a meeting to go over optimizing the current layout. Its more or less been cumulatively added to, so id like to get key stakeholders together to agree on overall layout.</p>
+<p>— <strong>Matt Barnes</strong> in #District Design (<a href="https://discord.com/channels/1511905718419198013/1537525414199566377/1573849263753134141">jump</a>)</p>
+</blockquote>
+</main></body>
+</html>
