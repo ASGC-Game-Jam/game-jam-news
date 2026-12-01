@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Digest: full report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --abyss:  #071f25;
+  --deep:   #0C343D;
+  --sea:    #134F5C;
+  --tide:   #45818E;
+  --foam:   #76A5AF;
+  --mist:   #D0E0E3;
+  --gold:   #E3B341;
+  --gold-2: #F2CF6B;
+  --ink:    #E6F0F2;
+  --muted:  #9FBCC2;
+  --card:   rgba(12, 52, 61, 0.82);
+  --line:   rgba(227, 179, 65, 0.35);
+}
+* { box-sizing: border-box; }
+html { background: var(--abyss); }
+body {
+  margin: 0; padding: 48px 0; min-height: 100vh; color: var(--ink);
+  font: 400 17px/1.7 "Poppins", "Segoe UI", Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -5%, rgba(118, 165, 175, 0.35), transparent 70%),
+    radial-gradient(circle at 15% 85%, rgba(69, 129, 142, 0.18), transparent 40%),
+    linear-gradient(180deg, var(--sea) 0%, var(--deep) 35%, var(--abyss) 100%);
+}
+main {
+  position: relative; max-width: 760px; margin: 0 auto; padding: 8px 48px 40px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(208, 224, 227, 0.08);
+}
+@media (max-width: 800px) {
+  body { padding: 0; }
+  main { margin: 0; padding: 4px 16px 32px; border-radius: 0; border-left: 0; border-right: 0; }
+}
+
+/* Masthead: brass double rules like the deck's logo */
+.masthead { text-align: center; padding: 28px 0 6px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 14px;
+  color: var(--gold); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+}
+.kicker::before, .kicker::after {
+  content: ""; width: 56px; height: 5px;
+  border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+}
+h1 {
+  margin: 14px 0 8px; text-align: center;
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.2; font-weight: 700;
+  color: var(--gold-2); text-shadow: 0 2px 18px rgba(227, 179, 65, 0.25);
+}
+h1 + p { text-align: center; margin: 0 0 28px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+h1 + p em { font-style: normal; color: var(--muted); font-size: 0.9rem; letter-spacing: 0.02em; }
+
+h2 {
+  display: flex; align-items: center; gap: 12px;
+  margin: 2.4em 0 0.8em; color: var(--gold); font-size: 1.35rem; font-weight: 600; line-height: 1.3;
+}
+h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+h3 { color: var(--mist); font-weight: 600; margin: 1.8em 0 0.5em; }
+
+p, li { color: var(--ink); }
+strong { color: #fff; font-weight: 600; }
+a { color: var(--foam); text-decoration-color: rgba(118, 165, 175, 0.5); text-underline-offset: 3px; }
+a:hover { color: var(--gold-2); text-decoration-color: var(--gold-2); }
+ul, ol { padding-left: 1.3em; }
+li { margin: 0.35em 0; }
+li::marker { color: var(--gold); }
+code { background: rgba(7, 31, 37, 0.7); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+img {
+  display: block; max-width: 100%; margin: 22px auto 6px; border-radius: 12px;
+  border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+img + em, main > p > em:only-child { display: block; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+blockquote {
+  position: relative; margin: 22px 0; padding: 16px 20px 14px 26px;
+  background: linear-gradient(135deg, rgba(19, 79, 92, 0.75), rgba(7, 31, 37, 0.6));
+  border: 1px solid rgba(118, 165, 175, 0.25); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0;
+}
+blockquote::before {
+  content: "\201C"; position: absolute; left: 10px; top: -14px;
+  font-size: 3rem; line-height: 1; color: var(--gold); opacity: 0.6;
+}
+blockquote p { margin: 0.3em 0; }
+blockquote p:last-child { color: var(--muted); font-size: 0.9rem; }
+
+hr { border: 0; height: 5px; margin: 40px 0 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+hr + p { text-align: center; color: var(--mist); font-style: italic; }
+
+/* Archive list */
+.sub { text-align: center; color: var(--muted); margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.editions { list-style: none; padding: 0; margin: 0; }
+.editions li { margin: 0; }
+.editions a {
+  display: block; padding: 16px 18px; margin: 10px 0; text-decoration: none;
+  border: 1px solid rgba(118, 165, 175, 0.2); border-radius: 12px; background: rgba(7, 31, 37, 0.45);
+  transition: border-color .15s, transform .15s, background .15s;
+}
+.editions a:hover { border-color: var(--gold); background: rgba(19, 79, 92, 0.6); transform: translateY(-1px); }
+.editions .title { display: block; color: var(--gold-2); font-weight: 600; font-size: 1.08rem; line-height: 1.35; }
+.editions .meta { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+</style>
+</head>
+<body><main>
+<h1>Server report: Nov 08 – Nov 15, 2026</h1>
+<h2>v0.1.4 ships through sick days and a Gitea breach as Gameplay 1 takes shape and Atlantis becomes Koralis</h2>
+<p><strong>938</strong> messages · <strong>75</strong> active members · <strong>52</strong> active channels</p>
+<p>It was a busy week for Project Atlantis: 938 messages from 75 active members. With Xandemon out sick and Ricchio in the ER, dbugslayer took over the build and published ProjectAtlantis v0.1.4 for Windows on GitHub and Steam on Nov 11, followed by macOS on Nov 12. The release rebinds Interact to F (B/Circle on controller), adds ballast cycling on Q/E (LB/RB) and lets J open the journal while swimming. On gameplay, CoffeeAddict built most of the Puzzle 2 stealth prototype: NPC patrols (PR #537), detection, wall occlusion, search behavior and hiding spots. The stealth PR is not on main yet. Puzzle 1 missed 0.1.4, and the plan now is for MisterLaddie to build an interactable actor component (#541) that will later replace BP_AtlantisInteractable. cpgeiste's Ink dialogue integration, with a typewriter effect for Castella, was merged on Nov 12. dbugslayer's L_Atlantis brings the levels together, and his ocean/District 1 PR #544 slipped to 0.1.5.</p>
+<p>A bot security breach on Gitea meant everyone had to log back in and set up 2FA. That produced a wave of login problems, which dbugslayer, Lunaz_xo, Xhemoz and Adrian (who rotated the OAuth keys) worked through one person at a time. Glenny's 'Registration is disabled' error was still waiting on a server config fix at the end of the week. On the process side, the team moved from ClickUp to GitHub and toward Kanban. Alpha 2 was renamed Gameplay 1 / Gameplay Pillar 1 and split into Gameplay, Beautiful and Narrative pillars, and producers were asked to keep everything tracked in the backlog and triage it regularly. QA introduced a new rule for tickets that can't be validated, and the regression list was about half done by Tuesday.</p>
+<p>On the creative side, the narrative team settled on final names: Atlantis is now Koralis (people: Koraleans), the currency is Merunes, and the districts are Luxial, Ryman, Thresan, Diyon and Umbryss. Coraltech is going to another poll. Ridley set an 11/21 deadline for fleshing out the Act 1 quests, with Twine implementation targeted for mid-December. The player character model was retopologized, stitched, rigged and critiqued in detail, and the rig is now with Koa:D. Concept art for King Lareas, Serena Waves and Dr. Longshore kept arriving alongside Beautiful Corner assets like kelp, glowing mushrooms and water styles. GreenCat compiled the directors' status videos into a single update.</p>
+<h2>Themes</h2>
+<ul>
+<li><strong>Gitea breach and the login cleanup</strong> — After the bot security breach, OAuth keys were rotated and everyone had to set up 2FA and use access tokens. Many people hit authentication problems. Lunaz_xo's GiteaSetup.zip and the repo's 2FA doc fixed most cases, and Glenny's registration error is still waiting on a server fix. (#🎯│tech-discussions, #Ok, I'm still having issue logging on, #I'm trying to log in, but I'm having, #Im getting a weird new (to me) issue, #❔tech-questions❔, #Gitea Security, #@Aldo Xhemollari [Tech] (EST), @Glen, #Quest Design Pod Discussions, #🎯│art-discussions)</li>
+<li><strong>Gameplay 1 vertical slice: stealth, puzzles and levels</strong> — Alpha 2 became Gameplay 1, a vertical slice built around two puzzles. CoffeeAddict's stealth prototype progressed quickly, Puzzle 1 is being rebuilt around an interactable component (#541), L_Atlantis combines the levels, and the UI team is working on a detection meter, the pause menu and the style guide. (#[Gameplay] Puzzle Room 2 - Basic Stealth, #[Gameplay] Puzzle Room 1 - Wired Door Interactions, #Gameplay, #[Gameplay] Level Architecture, #UI/UX - Cross-Discipline Discussion, #Oxygen System, #Inkpot inegration, #Dialogue)</li>
+<li><strong>Backlog discipline and the producer role</strong> — The team moved from ClickUp to GitHub and Kanban, simplified task templates, split milestones by pillar and adopted distributed open-source practices over meetings. Producers were asked to keep everything in the backlog, refine tickets, watch for stalled issues and act as bridges between disciplines. (#This has been a recurring issue since, #🎯│production-discussions, #@Production it that time again  almost, #Since we are moving out of click up I’ll, #Production Handoffs, #🎯│audio-discussions, #🗓️│production-lead-discussion)</li>
+<li><strong>Builds and QA</strong> — v0.1.4 shipped for Windows and macOS with new input controls. QA set a new process for tickets that can't be validated, worked through the regression list, and planned Steam Deck testing. (#Build/Release Pipeline, #❔qa-questions❔, #🎯│qa-discussions, #🎸│general)</li>
+<li><strong>Worldbuilding and narrative structure</strong> — Final names were chosen (Koralis, Merunes, the districts, Steamtech/Hydrotech), the World Bible was updated, characters were reassigned after departures, Act 1 quests are due 11/21, and Trust will be a hidden variable. (#🎯│narrative-discussions, #Characters and Cinematics Pod Discussions, #Quest Design Pod Discussions, #Game Writing / Research Pod Discussions, #📝│narrative-lead-discussion, #Coraltech Name Ideas, #❔narrative-questions❔)</li>
+<li><strong>Art pipeline: player character and stylized assets</strong> — The player model was retopologized, stitched and re-rigged, with the rig handed to Koa:D. The art team pinned specs and agreed on batch integration, and concept work and Beautiful Corner assets moved forward under Zef's stylized-not-realistic direction. (#Sprint 5 - Player Character Model, #3D Animation Pod, #🎯│art-discussions, #Beautiful Corner (Sprint #GoTime lol), #Narrative Corner (Sprint #GoTime lol), #Sprint 7 - Janitor Snail, #Nicholas Wittie 3D Artist)</li>
+</ul>
+<h2>Shoutouts</h2>
+<ul>
+<li><strong>dbugslayer</strong> — Shipped v0.1.4 on Windows and macOS while juggling sick kids, documented the new controls, helped many people through Gitea logins and built L_Atlantis.</li>
+<li><strong>CoffeeAddict</strong> — Built the Puzzle 2 stealth prototype: patrols, detection, occlusion, search behavior and hiding spots.</li>
+<li><strong>cpgeiste</strong> — Built two dialogue systems and got the Ink integration with the Castella typewriter demo merged.</li>
+<li><strong>VibeBlind</strong> — Restructured the GitHub backlog, milestones and task templates, and reworked tickets after team departures.</li>
+<li><strong>GreenCat</strong> — Compiled the directors' status videos into one polished update video.</li>
+</ul>
+<h2>Most active</h2>
+<ul>
+<li>dbugslayer: 126 messages</li>
+<li>VibeBlind: 69 messages</li>
+<li>Xhemoz: 66 messages</li>
+<li>CoffeeAddict: 64 messages</li>
+<li>Zef: 51 messages</li>
+</ul>
+<hr />
+<h1>Channels</h1>
+<h2>#UI/UX - Cross-Discipline Discussion</h2>
+<p><em>83 messages from 8 people</em></p>
+<p>The week opened with a Sunday (Nov 8) concepting meeting held in binarie's Discord VC, where CoffeeAddict shared a Google Drive folder and binarie shared the Figma 'Vision Board for Project Atlantis'. Lunaz_xo floated the idea that the overall UI stays steampunk while the in-game journal uses a minimal digital interface. CoffeeAddict asked for a quick detection meter for the Basic Stealth puzzle room (GitHub issue #529) and pitched a Metal Gear/Far Cry–style mix: a sphere around the player that points toward enemies who have line of sight. Kurezar joined and shared a Google Forms template for playtesting HUD/UI screens, noting that even wireframes or doodles can go in front of players early. Alta asked what unit the oxygen gauge should use; binarie said visual systems are preferred over numbers, and Lunaz suggested a pressure gauge with made-up symbols and colored or patterned zones instead of readable numbers.</p>
+<p>binarie set aside the options menu (not a priority on the task board) to refine the UI style guide. Lunaz suggested leaning the non-journal UI more steampunk (brass, copper and bronze tones; gears and rivets; Victorian or stencil fonts) and added a suggestions section to the guide. binarie favored Cinzel Decorative, with IM Fell English SC as a temporary font, and was skeptical of Stardos Stencil. Zef (art) cautioned that the game is stylized rather than realistic. He pointed to an earlier HUD concept, the mood board and the GameUI Database, and asked that Michael's concept work not be fed into Figma's AI, since the art team's guideline is no AI-generated assets. Zef clarified that the HUD concept is a bit too cartoony but that the direction should lean stylized over realism. Lunaz asked for an art pass on one UI piece to find a middle ground, and Zef suggested first aligning on the game's feel through the art POC. VibeBlind created issue #584 (UI Design Gameplay 1) for the first milestone. On Nov 14, CoffeeAddict rallied the team around open tickets (Credits widget, Options/Pause menu, Main menu, plus implementing them); binarie is still on the Pause Menu but is busy with a game jam this weekend.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Lunaz_xo proposed steampunk outer UI framing around a minimal digital journal interface.</li>
+<li>CoffeeAddict requested a basic detection meter (issue #529) and pitched a 3D directional sphere around the player inspired by MGS and Far Cry.</li>
+<li>Kurezar shared a ready-made UI screen survey template for playtesting, even for wireframes and doodles.</li>
+<li>For the oxygen gauge, Lunaz suggested a pressure gauge with made-up symbols and colored zones rather than readable numbers.</li>
+<li>binarie refined the UI style guide; Cinzel Decorative was favored, with IM Fell English SC as a temp font and Stardos Stencil questioned.</li>
+<li>Zef reminded everyone that the art direction is stylized, not realistic, and asked that Michael's concept art not be fed into Figma AI, per the team's no-AI asset guideline.</li>
+<li>VibeBlind opened issue #584 (UI Design Gameplay 1) for the first gameplay milestone.</li>
+<li>CoffeeAddict listed the open tickets for the next 2 weeks; binarie remains on the Pause Menu after his game jam weekend.</li>
+</ul>
+<p><strong>Topics:</strong> Project Atlantis concepting meeting, Steampunk vs digital journal UI, Stealth detection meter, UI playtesting template, Oxygen gauge design, UI style guide and typography, Art direction alignment and AI policy, Ticket assignments</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is the detection meter displayed on the player, the enemy, or both? (CoffeeAddict was unsure)</li>
+<li>Should oxygen represent 'time left' or literal oxygen remaining?</li>
+<li>Will someone on the art team do a UI concept pass based on the style guide, as Lunaz requested?</li>
+<li>Who will take the Credits widget and Main Menu design tickets?</li>
+<li>What core feel (mystery, adventure, steampunk, thriller) should the UI emphasize, per Zef's suggestion to align with the art POC?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>The UI style guide is still very important (and a job posting I saw a while back asked for experience creating and implementing style guides so I must get the experience)</p>
+<p>— <strong>binarie</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1569546588668305551">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>My main gripe with the stencil font is that from a technical standpoint it would be really difficult to get clean edges like that in water, but we can always explain it with suspension of disbelief lollllll</p>
+<p>— <strong>binarie</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1570099109107474533">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p><a href="https://discord.com/channels/1511905718419198013/1521340614577360926/1549244499971280968">This</a> was posted in progress chat a while ago and gives a pretty simple idea of what we could do, low screen impact, minimal text.</p>
+<p>We also had a bit of brainstorming in our mood board as well. </p>
+<p>Theres also a ton of inspiration to pull from <a href="https://www.gameuidatabase.com/index.php?&amp;tag=8">GameUI Database</a>
+Art team should be able to help you narrow down ideas that are more in line with our intended art direction, so let me or @fishiesrcool know if you have any questions!</p>
+<blockquote>
+<p>Also side note: Please do not feed Michael's Concept work into Figma, there's plenty of other publicly available work to have it source from. The goal of the Art team was not to use AI in the creation of our images. Regardless of my personal stance on the issue, those were the guidelines specified from the outset. Idea generation from the tech side is fine, but actual asset generation and review will have to be done by a team member. Thanks!</p>
+</blockquote>
+<p>— <strong>Zef</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1570437391129382922">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>the earlier we can get it infront of players, the more iterations we can do for it till it's just right!</p>
+<p>— <strong>Kurezar</strong> in #UI/UX - Cross-Discipline Discussion (<a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1569452319593201799">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1568977662406299738">Steampunk UI framing with a minimal digital journal quest screen concept</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1569135139387215962">MGS: Survive directional detection indicator used as a reference for the stealth meter</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1570057423585017898">Pressure gauge oxygen concept with symbolic markings and colored zones</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1568358311600849118/1570085743874023588">Lunaz's inspiration shots blending minimal digital and steampunk UI</a></li>
+</ul>
+<h2>#This has been a recurring issue since</h2>
+<p><em>56 messages from 4 people</em></p>
+<p>On Mon Nov 9, dbugslayer and VibeBlind discussed how to improve backlog grooming for the game jam project. VibeBlind listed what had already been tried: more producers, unifying the backlog tool (dbugslayer called this a win), simplified tickets, getting others to write tickets, and moving meeting times. The core problems are too few leads, timezone spread that makes training and buy-in hard, and leads not owning their epics. VibeBlind also shared that Andrea left the project, so the investigation/clue tasks are being reworked. dbugslayer urged tying work to vertical slices of playable deliverables and keeping process scope lean, since the jam ends in about 2.5 months. VibeBlind clarified that Alpha 2 has been renamed Gameplay 1, a vertical slice around the 2 puzzles, with Gameplay 2 focused on journal/dialogue for quests. dbugslayer pointed to <code>L_Atlantis</code>, which combines the tutorial, district 1 hub and puzzle 1 as level instances. Xhemoz picked up the epics assigned to them, opened PR #539 and is working with the art team to get assets in.</p>
+<p>EMatter described feeling overexposed as a producer: they can see many chats but lack clarity on task status and on where to jump in. dbugslayer reassured them and recommended keeping all work tracked in the backlog rather than in Discord conversations. VibeBlind said the most valuable thing a producer can do is make sure feature requests and bugs land in the backlog, erring toward duplicate issues. dbugslayer added that producers should also watch for stalled issues and check in on them. The group broadly agreed to lean on distributed open-source practices instead of meetings. VibeBlind floated making a video on creating and closing tickets. dbugslayer suggested finding existing public docs or videos to point people to instead, and stressed that contributors need to show agency and self-direct.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>VibeBlind shared a list of backlog-grooming approaches already tried; the unified backlog tool is done.</li>
+<li>Andrea left the project, so VibeBlind is reworking the investigation/clue tasks.</li>
+<li>Alpha 2 has been renamed Gameplay 1, a vertical slice around the 2 puzzles; Gameplay 2 targets journal/dialogue for quests.</li>
+<li>dbugslayer made <code>L_Atlantis</code>, combining the tutorial, district 1 hub and puzzle 1 as level instances, and is looking for people to polish each level.</li>
+<li>Xhemoz opened PR #539, picked up the assigned epics and is coordinating with the art team on assets.</li>
+<li>EMatter described overexposure without actionable task visibility; the advice was to centralize all tracking in the backlog.</li>
+<li>The group agreed to adopt distributed open-source practices over studio-style meetings.</li>
+<li>Rather than VibeBlind making a ticket-writing video, dbugslayer suggested pointing people to existing public GitHub docs or YouTube videos.</li>
+</ul>
+<p><strong>Topics:</strong> Backlog grooming, Producer role, Milestones (Gameplay 1/2), Vertical slices, Level design: L_Atlantis, Open-source workflow, Contributor agency, Onboarding juniors</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Who will find and share an existing guide or video on how to make and close tickets?</li>
+<li>Who will work on polishing the individual levels within L_Atlantis?</li>
+<li>How will loose forks and branches of the clue/investigation work be unified?</li>
+<li>Will leads fill out weekly domain status reports, and how will that be enforced?</li>
+<li>Is EMatter's current backlog work the right focus, and what other avenues could they be pointed toward?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>By far the most valuable thing you can do as producer is make sure features requests and bugs end up in the backlog. Err towards duplicate issues over totally losing them in the discord convo.</p>
+<p>— <strong>VibeBlind</strong> in #This has been a recurring issue since (<a href="https://discord.com/channels/1511905718419198013/1569409141938855950/1569477218545958974">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Despite us trying to mimic a studio setup, we would benefit from adopting practices used by distributed open source teams. At this point is pretty clear that finding time for meetings is an uphill battle for several reasons.</p>
+<p>— <strong>dbugslayer</strong> in #This has been a recurring issue since (<a href="https://discord.com/channels/1511905718419198013/1569409141938855950/1569480886762864764">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Did you see I made <code>L_Atlantis</code>? That combines the tutorial, district 1 hub and puzzle 1 as level instances.  Programmer art in its truest form 😆 </p>
+<p>We need people to get people working on each of those levels and making them pretty and more functional</p>
+<p>— <strong>dbugslayer</strong> in #This has been a recurring issue since (<a href="https://discord.com/channels/1511905718419198013/1569409141938855950/1569418609011200063">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>We also have to conscious of the scope even on our processes though. This is a gamejam after all and it'll be over in 2.5 months. So, I'm all in favor in being more organized and efficient but we have to optimize for speed, otherwise we won't get much done.</p>
+<p>— <strong>dbugslayer</strong> in #This has been a recurring issue since (<a href="https://discord.com/channels/1511905718419198013/1569409141938855950/1569412297183723532">jump</a>)</p>
+</blockquote>
+<h2>#[Gameplay] Puzzle Room 2 - Basic Stealth</h2>
+<p><em>54 messages from 6 people</em></p>
+<p>The week opened with dbugslayer pushing the Puzzle Room 2 (Basic Stealth) group to stop drifting and start building, pointing to the puzzle design doc and FDS-012 (Environmental Puzzles). VibeBlind narrowed the prototype scope to: Start &gt; navigate NPC patrols &gt; use hiding spots to avoid detection &gt; reach the end area &gt; investigate an object &gt; done. The one remaining design decision is what happens when the player is detected. NPC dialogue barks for overheard gossip clues were deferred to the next milestone, unless they could be as simple as an examinable cube. dbugslayer asked everyone to create sub-issues under #508 (Puzzle 2 - Gameplay Deliverable) and assign themselves.</p>
+<p>CoffeeAddict took the lead in Unreal. Awesomeosity confirmed perception already exists (#132) but patrolling behaviors did not. Over the next few days CoffeeAddict built basic patrols (PR #537), a graybox of the level, and stop points on patrol routes. He then added detection, wall occlusion and search behavior, plus hiding spots that work regardless of geometry, sharing videos along the way. Matt Barnes caught up, offered to own the on-detection decision and held a sync call. Since the work isn't on main yet (CoffeeAddict is still working on the PR), Matt is using CoffeeAddict's videos in a status update. dbugslayer also noted that Alpha 2 has been renamed Gameplay Pillar 1.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>dbugslayer urged the team not to wait for a full spec and to start a block-out right away.</li>
+<li>VibeBlind set the prototype loop: patrols, hiding spots, reach the end, investigate an object; gossip barks were deferred to the next milestone.</li>
+<li>Sub-issues for the work are to be tracked under GitHub issue #508, Puzzle 2 - Gameplay Deliverable.</li>
+<li>Awesomeosity confirmed the perception system (#132) exists, but patrolling did not.</li>
+<li>CoffeeAddict shipped basic NPC patrols in PR #537 and started the Puzzle 2 graybox.</li>
+<li>CoffeeAddict got detection, line-of-sight blocking through walls, NPC search behavior and geometry-independent hiding spots working.</li>
+<li>Matt Barnes held a sync call and is using CoffeeAddict's videos for a status update and a pitch to Alex.</li>
+<li>Alpha 2 is now called Gameplay Pillar 1.</li>
+</ul>
+<p><strong>Topics:</strong> Puzzle Room 2 stealth prototype, NPC patrols and perception, Detection and search AI, Hiding spots, Graybox / level block-out, Issue tracking (#508, PR #537), Deferred dialogue barks, Milestone renaming</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>What happens when the player is detected? Matt Barnes offered to decide but needs a clearer picture of where each mechanic stands.</li>
+<li>Is there a backlog issue for the Puzzle 2 level block-out? dbugslayer asked @EMatter and got no answer.</li>
+<li>Which entry in the puzzle design doc is officially Puzzle 2? dbugslayer's question wasn't explicitly answered.</li>
+<li>When will the detection, search and hiding-spot work be merged to main? The PR is still in progress.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<blockquote>
+<p>Is there actually a puzzle to build? I see lots of ideas here, but right now I can' really see something to actually implement!</p>
+</blockquote>
+<p>We should have had one for a while now, if not, what's everyone involved with this puzzle been doing all of this time? If there are questions, raise them, seek answers (or answer them yourself) and keep moving. From what I can tell, we're just drifting and the feature isn't being built. At a very minimum, we should have had a block-out of the level at this point with the group involved iterating on it, exploring ideas, etc.</p>
+<p>Don't wait to be handed a fully fleshed out spec, with all the answers before you can start building something. This is a jam, we need to move quick, otherwise the game doesn't get done.</p>
+<p>The puzzle designs are in <a href="https://docs.google.com/document/d/1fmCHQ-EkEDH-s6jUCRgHwdz0lBCpzSX_2ThSaRyejxU/edit?tab=t.0#heading=h.2l99xxxwz7fd">this</a> doc. Which of them is puzzle 2? What's the issue in our backlog that captures this task?</p>
+<p>Please, don't wait. Take action.</p>
+<p>— <strong>dbugslayer</strong> in #[Gameplay] Puzzle Room 2 - Basic Stealth (<a href="https://discord.com/channels/1511905718419198013/1565098040593743922/1568992387743879319">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Okay basic patrols are done its nothing fancy but it is something</p>
+<p>— <strong>CoffeeAddict</strong> in #[Gameplay] Puzzle Room 2 - Basic Stealth (<a href="https://discord.com/channels/1511905718419198013/1565098040593743922/1569186933308002445">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>okay its getting there (now I just gonna make sure that they cant see through walls)</p>
+<p>— <strong>CoffeeAddict</strong> in #[Gameplay] Puzzle Room 2 - Basic Stealth (<a href="https://discord.com/channels/1511905718419198013/1565098040593743922/1569825210792939562">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>It's now called <strong>Gameplay Pillar 1</strong>. Alpha 2 is so last week! Gotta keep up with the kool kids. 😁  https://discord.com/channels/1511905718419198013/1521254677226848436/1569180480627150979</p>
+<p>— <strong>dbugslayer</strong> in #[Gameplay] Puzzle Room 2 - Basic Stealth (<a href="https://discord.com/channels/1511905718419198013/1565098040593743922/1569778708833902795">jump</a>)</p>
+</blockquote>
+<h2>#🎯│tech-discussions</h2>
+<p><em>53 messages from 11 people</em></p>
+<p>The week in #tech-discussions was mostly about tooling and keeping the ASGC 2026 game jam project organized. Several people hit Gitea/Git authentication problems. Lunaz_xo shared a GiteaSetup.zip that lets you sign in with GitHub instead of a Gitea password, and it worked for CoffeeAddict and Xhemoz. Xhemoz also offered to help Glenny in VC at dbugslayer's request. Later, MM got a Git LFS locking API error when pushing. VibeBlind explained there had been a bot security breach and that everyone needs to log back into Gitea and set up 2FA. cpgeiste and Lunaz_xo handed the locked HUD asset (WBP_HUD_Root) back and forth so each could finish their PRs.</p>
+<p>On project management, VibeBlind switched GitHub task bundling from 'by build' to 'by deliverable'. Some tasks were unarchived and rewritten, and the Gameplay 1 tasks were reworked into clear, completable scopes. Some work moved to Gameplay 2, which starts around the end of the month, and future expansions should get new tasks rather than growing old ones. dbugslayer asked how the team will track which build a feature landed in and recommended weekly backlog triage by production, directors and leads. VibeBlind noted there aren't enough people grooming tasks and that first-time leads get overwhelmed. dbugslayer reminded @Tech to review PRs, and Xandemon reviewed the version bump PR. Other bits: a well-received YouTube video, 'Advice For Prospective Game Programmers'; a tip that GitHub issues have a 'bug' type; and Lunaz_xo's proposal for a toggleable player flashlight, which Xhemoz supported.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Lunaz_xo's GiteaSetup.zip let people sign in via GitHub without a Gitea password, fixing auth for CoffeeAddict and Xhemoz.</li>
+<li>VibeBlind reverted GitHub task bundling from 'by build' to 'by deliverable' and unarchived some older tasks.</li>
+<li>dbugslayer asked how the team will track which build a feature landed in and pushed for at least weekly backlog triage.</li>
+<li>VibeBlind restructured the Gameplay 1 tasks into clear, completable scopes, with some work moved to Gameplay 2 (starting around the end of the month).</li>
+<li>Xandemon quickly reviewed dbugslayer's version bump PR after a PSA asking @Tech to keep PR reviews moving.</li>
+<li>Lunaz_xo proposed a toggleable player flashlight for dark underwater areas, possibly part of the diving suit art; Xhemoz supported it.</li>
+<li>A bot security breach means everyone must log back into Gitea and set up 2FA, which explains MM's LFS push errors.</li>
+<li>The YouTube video 'Advice For Prospective Game Programmers' (credited to dbugslayer, shared by VibeBlind) was well received.</li>
+</ul>
+<p><strong>Topics:</strong> Gitea authentication, Git LFS locking, Security breach &amp; 2FA, Task/backlog organization, PR reviews, HUD asset locking, Bug reporting on GitHub, Flashlight feature idea, Game dev career advice video</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>How will the team distinguish which build a feature landed in now that tasks are bundled by deliverable? (dbugslayer)</li>
+<li>Has anyone been triaging the backlog, and how often? (dbugslayer asked @EMatter; no answer)</li>
+<li>Matt Barnes couldn't pull main because of authentication failures; no reply in the channel.</li>
+<li>Will the player flashlight be added, and who would implement it?</li>
+<li>Will a backlog refinement meeting be scheduled, as Xhemoz suggested?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>You guys may notice a lot of tasks may seem a bit different. Been working through them this week to hopefully make more clear what our goal is for Gameplay 1. If something is missing, it's likely been merged and simplified to make it easier to read and hopefully easier to do. That said, some pieces of work have been moved into Gameplay 2 (which will be starting up roughly end of the month). </p>
+<p>Related, a number of archived tasks have been brought back and rewritten because of general confusion on where people should be looking for things related to their pods. The goal is to give each task a clear scope and something we can actually call complete. If we need to expand on a feature for later milestones, we should create new tasks for that work rather than keep adding to existing ones until they become impossible to finish. If something you've been working on has changed or no longer makes sense, please bring it up so we can get it sorted out</p>
+<p>— <strong>VibeBlind</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1570665753902841968">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Anything I need to know about design, narrative, or studio experience, I head straight to his channel. Just gold nuggets of information every time.</p>
+<p>— <strong>Pruthvi</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1570304760672944270">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>These issue with that is it overwhelming for newer people being lead for first time (eg investigation)</p>
+<p>— <strong>VibeBlind</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1569409398403506193">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Since this seems like how people are using the github anyway, I'm going to revert from bundling tasks by build to bundling by deliverable.</p>
+<p>That means that somethings that we previously exposed are now parented to some older tasks (some even being unarchived). I will continue working through and trying to make them current and unparenting/hiding things that are entirely closed or done.</p>
+<p>I will figure out a way to stop people from necroing completed work items later because they keep ballooning in scope because they are vaguely related to pod names</p>
+<p>— <strong>VibeBlind</strong> in #🎯│tech-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254441703968888/1569226876499533874">jump</a>)</p>
+</blockquote>
+<h2>#Characters and Cinematics Pod Discussions</h2>
+<p><em>51 messages from 9 people</em></p>
+<p>A busy week of character housekeeping in the Characters and Cinematics Pod. MagneticMemory (Milena) took over the characters left behind by Sam, who has left the jam: Polyp, Pearl, Dench and the Angler. Lianhua explained that the Angler sits under "Citizen Watch Plant" in the Codex and needs renaming, that the Quest Pod hasn't settled any quests yet, and that the bios have to be moved from Sam's Google Doc into the Twine character codex. Milena copied the bios over. GJtheAutist then pointed to the codex character list at the bottom of src/story.twee in the ASGC-Game-Jam/narrative-twine repo and renamed the Angler entry. He also flagged that one of Laurence's brothers needs his codex link updated after a name change.</p>
+<p>Lianhua forwarded a message (not shown here) with the final character names for visibility. She then updated her characters' scenes and the Google Doc and Twine bios for King Lareas Refidal, Seayssal and Aishui. butchbear (thanked by Lianhua as Safronio) was updating and assigning production tasks on GitHub, so he asked people for their GitHub usernames. Xelnath planned to record a walkthrough of the progress. Pruthvi proposed clearer commit summaries: "Finished CharacterName Bio", "Finished CharacterName Sample", or "Housekeeping" for small edits. Milena agreed to follow this. Laurence added scenes to the codex for Gumboh, Skuttle, Willun and Abol.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>MagneticMemory took over Sam's characters (Polyp, Pearl, Dench, Angler), copied their bios into Twine and started on their scenes.</li>
+<li>GJtheAutist found the codex character list at the bottom of src/story.twee and renamed Citizen Watch Plant to Angler.</li>
+<li>Lianhua shared the final character names and updated the bios and scenes for King Lareas Refidal, Seayssal and Aishui to match.</li>
+<li>butchbear assigned GitHub tasks and collected usernames; MagneticMemory's is MRomaniuk1701.</li>
+<li>Pruthvi proposed commit message conventions: "Finished CharacterName Bio", "Finished CharacterName Sample" and "Housekeeping".</li>
+<li>Laurence added scenes to the codex for Gumboh, Skuttle, Willun and Abol.</li>
+<li>Xelnath planned to record a walkthrough of the work done so far.</li>
+</ul>
+<p><strong>Topics:</strong> Character codex updates, Character name changes, Reassigning a departed member's characters, GitHub task assignment, Commit message conventions, Twine / story.twee</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>jupiter doesn't appear to have a GitHub account set up or added to the project yet; butchbear said someone could add them, but nobody confirmed doing it.</li>
+<li>No quests are tied to Polyp, Pearl, Dench or the Angler yet; this is waiting on the Quest Pod.</li>
+<li>It's not confirmed whether Laurence fixed the codex link for the renamed brother.</li>
+<li>butchbear said he would assign names for the sample dialogue, but no follow-up appears in this window.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Hey everyone, nice work on getting work around the character content done. One slight suggestion: when pushing your updates to Github, make a note on what you're changing. While a summary is indeed enough, "update xyz.twee" is too vague to make checking off two different categories of issues in Github convenient for the production team.</p>
+<p>So, if you're pushing a completed (even if not final) Bio draft, "Finished CharacterName Bio" is good enough.
+If you're pushing a character's completed (even if not final) sample scene/dialogue, "Finished CharacterName Sample" is good.
+Anything else (smaller edits, typo/grammar fixes, or granular polishes) can just have "Housekeeping" as its summary. (Or you can allow the smaller changes to accumulate till the end of the week [or day, if you're worried about data loss] to push them. "Weekly/Daily Housekeeping", if you will.)</p>
+<p>— <strong>Pruthvi</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1570285244941340703">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I am going to make the recording of what’s been done tonight. Great to see these updates coming through</p>
+<p>— <strong>Xelnath</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1570166161671323741">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Thank you!! I thought I looked at all the files, but I didn't scroll down far enough 😅</p>
+<p>— <strong>MagneticMemory</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1569508828851081338">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Oh thank you I've been using that aha I had it pinned :-)</p>
+<p>— <strong>butchbear</strong> in #Characters and Cinematics Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1570146260541767823">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1534827929668947998/1569508439787442198">GJtheAutist's screenshot of the codex character list in story.twee after renaming the Angler</a></li>
+</ul>
+<h2>#Sprint 5 - Player Character Model</h2>
+<p><em>42 messages from 7 people</em></p>
+<p>LazyMonkey (Cosmin) finished the retopology of the player character, fixed the UVs, added a forgotten belt piece and uploaded the high and low poly files to Drive. The model came in at 18K polys instead of the 12K target. Brandon Trabon offered to texture, but Zef asked him to rig it first so animators like Jake Goodheart could start. Brandon used AutoRig Pro to rig and weight paint the model and uploaded both an Unreal-oriented FBX and a Blender file. Jake said the Blender file would be the most useful.</p>
+<p>Zef ran a stress test and found the model isn't a single mesh, so it tears open at extreme poses such as the swim animations. He also flagged topology issues and offered two paths: stitch the current model (faster) or go back and rebuild cleaner topology (slower, better quality). Zef asked Brandon to tidy the weights so tech and animation have a stand-in that's better than Manny. LazyMonkey chose to stitch the model now and retopologize later, and he uploaded the stitched arms on Nov 13. Diana Donado then gave detailed feedback. For the model: earlier fixes still outstanding, close the mesh (especially the armpits), make the helmet one piece, thin the helmet edges, and give the helmet windows a glass look. For the rig: fix joint placement with a proper spine and hand joints, cut the roughly 392 bones, fix the IK/FK switches and pole vectors, and rework the controls. She stressed that correct bone placement matters more than simply limiting bones, and that topology must be rig-ready first. Brandon re-rigged but still got about 370 bones, found non-manifold edges and separate pieces, and handed the rig to Koa:D. The week ended with Xhemoz asking whether the model is ready for the engine.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>LazyMonkey finished the retopology and UVs and uploaded high and low poly files, noting the model is 18K polys instead of the 12K target.</li>
+<li>Brandon Trabon rigged the character with AutoRig Pro and uploaded both an Unreal-oriented FBX and a Blender file.</li>
+<li>Zef's stress test showed the mesh isn't a single piece and breaks open at extreme poses like the swim animations.</li>
+<li>Zef offered two paths: stitch the existing model quickly, or rebuild the topology for higher quality.</li>
+<li>LazyMonkey chose to stitch the model now and retopologize later, and uploaded the stitched arms on Nov 13.</li>
+<li>Diana Donado gave detailed feedback: close the mesh, make the helmet one piece, thin the helmet edges, add glass to the visor windows, and overhaul the rig.</li>
+<li>Diana flagged the roughly 392-bone rig as far too many and said correct joint placement and rig-ready topology come first.</li>
+<li>Brandon's re-rig still produced about 370 bones, so he handed rigging over to Koa:D.</li>
+</ul>
+<p><strong>Topics:</strong> Player character retopology, UVs and texturing, Rigging with AutoRig Pro, Mesh stitching and topology issues, Art director feedback, Unreal engine readiness</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is the model ready to be put into the engine? (Xhemoz, unanswered)</li>
+<li>What is the way forward for the separate pieces and non-manifold edges: join the low poly manually or redo the retopology from the high poly? (Brandon, no reply)</li>
+<li>Will LazyMonkey's planned second retopology happen, and on what timeline?</li>
+<li>Who will handle texturing and materials? Brandon offered, but it was deferred until after rigging.</li>
+<li>Will LazyMonkey take on the bags as he offered?</li>
+<li>Will Koa:D's rig rework resolve the bone count, IK/FK switches and joint placement issues?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Hey @LazyMonkey and @Brandon Trabon 
+Did my own little stress test and I've got some good news and I've got some bad news.</p>
+<p>Good news is the model looks super cool and we could throw him in game right now!
+The bad news is that if we did, he would not work properly and it would not do him justice <a:FeelsWeakMan:870791981939425330> </p>
+<p>For @LazyMonkey, a couple fundamentals issues, in image 1 we can see that the model is not all a single mesh, so at some extremes of movement (which the player would be in judging by our current swim animations) the mesh breaks open and you can see inside it, or completely disconnects. 
+Overall the poly count is decent, but the wireframe/topology itself has some issues that are gonna be hard to simply course correct. We've got a couple of different options, each with their own distinct challenges:
+ - Keep it the way it is and we try to make it work (fastest, but lower quality)</p>
+<blockquote>
+<p>we sew up the loose bits of the model and make sure the entire thing is one piece. The helmet and back of the character will not do much bending. The model isn't professional quality, but it may still simply work for our needs.
+- Go back a few steps to ensure a fundamentally better quality model (slower, but higher quality) 
+we jump back a couple steps to the simpler version of the model and remake some of the shapes to that the shapes are better defined and the loops are better for the animators. This may take more time, if you're not used to poly modeling, but can be much faster if you are.
+- Start from scratch (slowest, but possibly best quality)
+I dont think this one is a particularly reasonable option, but it could be if you have the time and know how to address the fundamental issues quickly. It would basically be going from concept to finish simply modeling the shapes with lowest polygons necessary and then adding subdivision to get to final polished stage. (Think build a PS1 graphics version, then add subdivision and adjustment to make PS2 version)</p>
+</blockquote>
+<p>For @Brandon Trabon, the rig tool did a great job marking out the base lines for us, but we'll still have to go in and customize the skin and weights a bit to make sure the MC animates properly.
+The real trick will be to separate things that are soft and malleable and things that are rigid and stiff. Those things will have to be affected by the bones differently. Something like the knee pads, should only really move with the knee or lower leg, while the wetsuit around it would still need to be affected a bit by the surrounding areas. We'd have to avoid bending the metal in odd place as well (obviously some of it we can fudge a bit, but as the general rule we don't want bendy hard surface)</p>
+<p>Let me know what you guys want to do, either here or offline and we can work something out. Hope that makes sense to you guys and I know it kinda sucks, but these things happen. We still have plenty of time to get this guy set to jet though so dont fret 🦾 (least we can do is send this over as the prototype stand-in for Tech to use for Alpha 2)</p>
+<p>— <strong>Zef</strong> in #Sprint 5 - Player Character Model (<a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1570279796586319896">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>@Brandon Trabon @Brandon Trabon @Zef  I’m jumping in directly instead of going through Alex, because going straight to the source is faster here. Here’s my feedback after a first look.</p>
+<p>@LazyMonkey -- Low poly
+Good base, no need to redo it, but there’s still some work to do:
+• Please start with the fixes I asked for earlier; they haven’t been done yet.
+• Close the mesh, especially in the armpit area.
+• The helmet needs to be one piece so the texturing is accurate. It’s still two pieces.
+• The helmet edges on the torso are still too thick. Please thin them so it feels lighter.
+• When texturing, the helmet’s small windows need a glass look. Right now the character reads like a robot with an oddly colored helmet, not someone inside a suit.</p>
+<p>@Brandon Trabon — Rig
+Sorry, I know it’s a lot, but the rig needs another pass before it can work in engine:
+• Skeleton: joint placement needs fixing. Only joint information is exported to the engine, not the controllers, so the skeleton has to be right. It needs a proper spine, no overlapping joints, and joints in the hands.
+• Joint count: about 392 bones is far too many for this type of character. Please simplify.
+• IK/FK: the switches on the arms and legs aren’t set up correctly, and the pole vectors aren’t connected to any bones.
+• Controls: some are missing, while the hands have more than needed. Where movement is limited, like the head, you can restrict the controls. That will make the animators’ work easier.</p>
+<p>Process note for everyone: the skinning issues come partly from the mesh. Before rigging starts, the rigger should review the topology with the modeler and flag problems, like the open armpits. Doing this first avoids back-and-forth and saves a lot of time.</p>
+<p>I’ll take a closer look and send visual examples this weekend or as soon as I can.</p>
+<p>— <strong>Diana Donado</strong> in #Sprint 5 - Player Character Model (<a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1570552197089861674">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>It's not about limiting the bones. It's about placing the correctly and where they are needed. If you do that I bet the number will lower. But before anything  you need to review the topology and be sure it's rig ready....</p>
+<p>— <strong>Diana Donado</strong> in #Sprint 5 - Player Character Model (<a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1570574469091692736">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>OK @Zef I've finished the basic rig and weight painting...do you want me to export it to FBX? Or since it was created in Blender do you want me to upload the Blender file? Also alert to @Jake Goodheart</p>
+<p>— <strong>Brandon Trabon</strong> in #Sprint 5 - Player Character Model (<a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1569945753261047819">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1569040223516762203">The finished retopologized player character with materials set up for Substance Painter</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1569584363308580934">Updated model with optimized UVs and the newly added belt</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1570279796586319896">Zef's stress test showing the mesh tearing at extreme poses</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1550991795738120192/1570637172648976504">Breakdown of the model's separate mesh pieces and non-manifold edges</a></li>
+</ul>
+<h2>#Quest Design Pod Discussions</h2>
+<p><em>32 messages from 7 people</em></p>
+<p>The week opened with Pruthvi unable to push prepared files to the <code>narrative-twine</code> GitHub repo, which he and Pim needed to start drafting Act 3 quests in Twine. He could pull from <code>main</code> but not push, even though he'd pushed to the same branch the day before. Xelnath couldn't see any change on his end and wondered if it was related to the "gitea infiltration," pinging VibeBlind. The issue was still unresolved at the end of the transcript.</p>
+<p>On the design side, Dione asked what to work on. sadegun93 and RocketDell told Dione to keep fleshing out Act 2. RocketDell noted the team is moving to Kanban, so sprints won't work the same way, and offered to break the Acts into smaller GitHub tasks. sadegun93 then announced the next step: designing the four Act 1 main quests, with some people working solo and others in pairs, and invited preferences before assigning them. Lianhua, who updated the Act 1 quests after Skip's feedback, asked to be paired with someone experienced, and was paired with Pruthvi. Pruthvi also created a Google Sheet to hold all quest design content and suggested moving the Quest Format into a sheet too. Late in the week, Plasmak returned and asked how to join, and sadegun93 pointed them to the Act 1 quest assignment as the place to start.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Pruthvi couldn't push to the <code>narrative-twine</code> repo despite having pull access and a successful push the previous day; Xelnath suspected a link to the gitea infiltration and pinged VibeBlind.</li>
+<li>RocketDell announced the team is moving to Kanban, so sprints won't work exactly the same, and offered to break the Acts into smaller GitHub tasks.</li>
+<li>sadegun93 laid out the next step: designing the four Act 1 main quests, with solo workers and pairs, and assignments coming in a day or two.</li>
+<li>Lianhua updated the Act 1 quests based on Skip's feedback and asked to learn from someone with quest design experience.</li>
+<li>Pruthvi and Lianhua agreed to pair up on an Act 1 quest.</li>
+<li>Pruthvi created a Google Sheet for all quest design content and proposed moving the table-based Quest Format into Sheets.</li>
+<li>Dione will keep working on Act 2 quest outlines in the meantime.</li>
+<li>Plasmak returned after being away and was pointed to the Act 1 quest assignments as the way to get involved.</li>
+</ul>
+<p><strong>Topics:</strong> GitHub push permissions, narrative-twine repo, Act 1 quest assignments, Act 2 outlines, Act 3 Twine drafting, Kanban transition, Quest design pairing, Quest Format in Google Sheets</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Why can't Pruthvi push to the <code>narrative-twine</code> repo, and is it related to the gitea infiltration? VibeBlind hadn't responded.</li>
+<li>Which Act 1 quests will each person (Dione, Pruthvi, Lianhua, Luolang, Pimenefusarund, Plasmak) work on? Assignments were still pending.</li>
+<li>Will the Quest Format move from a doc to a sheet as Pruthvi suggested?</li>
+<li>How exactly will Plasmak be brought into the Act 1 quest work?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I went ahead and, in very typical gamedev fashion, <a href="https://docs.google.com/spreadsheets/d/1sLFIp0Dv50TSxNA6xh5pC49d-ReEjKe6wIU5xahDXzs/edit?gid=388236112#gid=388236112">created a sheet to store all quest design content</a> we're drafting. It got a bit annoying to scroll up/down the doc because of the tables and the info inside it being crunched from the page setup.</p>
+<p>(On that note, I am hoping that we can transition the Quest Format into a sheet as well because the format itself is table-based <em>anyway</em>, which'll make it work much better on sheets than docs.)</p>
+<p>— <strong>Pruthvi</strong> in #Quest Design Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534828038351491183/1569949826312052828">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>@Dione @Pruthvi @Lianhua @Luolang @Pimenefusarund </p>
+<p>This is the what's next. Since there are four main quests for Act 1, a few people will be working on a quest alone. Otherwise, there will be a pair working on a quest or two.</p>
+<p>If there's any particular preference for which quest you'd like to work on, let me know. Otherwise, I will simply assign them in the next day or two.</p>
+<p>— <strong>sadegun93</strong> in #Quest Design Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534828038351491183/1569803076171468812">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I'd say keep fleshing out act 2 if that's what you were on before.  @sadegun93 might point you in a different direction later.  We are now also moving into Kanban so sprints will not work exactly the same.  If it helps, and as time allows, I can help break down the Acts into smaller tasks on GitHub for people to take and work through.</p>
+<p>— <strong>RocketDell</strong> in #Quest Design Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534828038351491183/1569789864151351418">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Can I be paired with someone who has quest design experience so I can learn from them?</p>
+<p>— <strong>Lianhua</strong> in #Quest Design Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534828038351491183/1569803381030264934">jump</a>)</p>
+</blockquote>
+<h2>#Inkpot inegration</h2>
+<p><em>29 messages from 2 people</em></p>
+<p>cpgeiste (Reda) got the Ink dialogue demo working on the branch reda-mazoz/ink-dialogue, including a typewriter effect when talking to the AI character that will become Castella. The PR was waiting on Linnea's PR so WBP_HUD_Root could be unlocked. dbugslayer urged merging early to keep momentum. Once Linnea's PR merged, cpgeiste's PR was merged on Thursday.</p>
+<p>cpgeiste noted that converting Twine to Ink is not complicated and that the existing work covers about 80% of the related subtasks. Save/load was postponed because there is no save system yet. Removing the story uasset in favor of reading Inkpot's JSON directly was set aside for now.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Ink dialogue now works with a typewriter effect for Castella.</li>
+<li>The Ink integration PR was merged on Nov 12.</li>
+<li>Converting Twine to Ink turned out to be fairly easy, whether done manually or with help.</li>
+<li>Save/load for dialogue was postponed until a save system exists.</li>
+<li>dbugslayer's guidance: prioritize integration speed over waiting until a feature is complete.</li>
+</ul>
+<p><strong>Topics:</strong> Inkpot integration, Dialogue system, Twine to Ink, Pull requests</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Should the story uasset eventually be replaced with direct JSON calls?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Do it just to get the bulk of the work in <code>main</code>, you don't risk it getting stale and other people can get their hands on it more easily. As long as it doesn't break anything, it'll be fine. We're iterating in all of this anyway. So implementation and integration velocity over it come in feature complete.</p>
+<p>— <strong>dbugslayer</strong> in #Inkpot inegration (<a href="https://discord.com/channels/1511905718419198013/1566894873037119692/1569797699287523339">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Definitely
+I saw that initially, which is why I thought about throwing a bowling strike using ink or similar instead of doing every piece separately</p>
+<p>— <strong>cpgeiste</strong> in #Inkpot inegration (<a href="https://discord.com/channels/1511905718419198013/1566894873037119692/1570081109008453756">jump</a>)</p>
+</blockquote>
+<h2>#🎯│qa-discussions</h2>
+<p><em>29 messages from 6 people</em></p>
+<p>ThePokePreston kept working on the test cases and shared a progress screenshot. After a meeting with Seth, he set out a new QA rule so tickets don't go stale: if a ticket marked QA can't be validated, file a new ticket/bug saying it's not in the build, link it in a comment on the original task, and move the original to done. VibeBlind said the new defect tickets can be either tasks or bugs. By Tuesday, everything up through 1.3 was closed and the regression list was about half done. Preston expected to finish it Thursday, then add content for newer features and turn design/GitHub acceptance criteria into tests.</p>
+<p>Hamm was caring for his sick daughter (fever up to 103.9 F) and planned to pair with Preston on writing test plans on Wednesday afternoon PST. dbugslayer said build 0.1.4 was delayed a day and should land Wednesday. NamasteGeek planned to test the latest build on Steam Deck. Preston noted the menus lack controller support, and Hamm pointed out the Steam Deck touchpad works as a mouse. Rha will miss this week's meeting; Hamm will attend.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>New QA process: unvalidatable QA tickets get a linked 'not in build' ticket, and the original is moved to done.</li>
+<li>VibeBlind said new defect tickets can be filed as either tasks or bugs.</li>
+<li>Preston closed everything through 1.3; the regression list was about half done, with Thursday as the target.</li>
+<li>Build 0.1.4 slipped a day and was expected Wednesday, Nov 11.</li>
+<li>Hamm and Preston arranged to work together on test plans Wednesday afternoon PST.</li>
+<li>NamasteGeek planned to test the build on Steam Deck; the touchpad can stand in for the missing menu controller support.</li>
+</ul>
+<p><strong>Topics:</strong> QA process, Regression test cases, Build 0.1.4, Steam Deck testing, Meeting availability</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will the controller support ticket for menus be addressed?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>@QA Also had a meeting with Seth yesterday and we decided to not have tickets go stale, as part of our QA process, for things that are listed as QA and not able to be validated, we should create a ticket/bug that says it's not in the build, leave a comment on the original task linking to the new ticket, and move the original task to done.</p>
+<p>— <strong>ThePokePreston</strong> in #🎯│qa-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254601720987668/1569176535674523679">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Thank you for all your hard work Preston</p>
+<p>— <strong>Hamm</strong> in #🎯│qa-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254601720987668/1569176868706586675">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>It isn't. Steam deck has a touch pad for mouse controls</p>
+<p>— <strong>Hamm</strong> in #🎯│qa-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254601720987668/1570155119218135200">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1521254601720987668/1569175588504215603">ThePokePreston's in-progress QA test cases</a></li>
+</ul>
+<h2>#🎯│director-discussion</h2>
+<p><em>27 messages from 6 people</em></p>
+<p>Zef, GreenCat and Cafedunoir settled the visibility of a channel that had come up in the producer meeting. Zef was fine leaving it as GreenCat had set it, and they agreed to revisit it if more issues come up. Xelnath asked Zef and Matt Barnes for short status videos (under 1 minute) on Beautiful Corner and puzzles/gameplay for the announcement channels, due Wednesday. VibeBlind told Matt that the stealth patrols and journal systems are further along than he might think; they mainly need levels that use them. He pointed Matt to Daniel and Aldo, who lead that work.</p>
+<p>Cafedunoir announced a Director meeting for Tuesday night and asked GreenCat to move a hidden channel under Production. On Wednesday the videos came in: Zef's Beautiful Corner review (1:23), Xelnath's narrative Twine update (1:31) and Matt's Atlantis gameplay update, shared through Google Drive because of upload limits. Xelnath asked GreenCat (Mila) to compile the three into one update video. She stitched them together on Thursday with a voiceover heading and skipped subtitles so the visuals stayed clear. Cafedunoir and Xelnath praised the result.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xelnath asked Zef and Matt Barnes for status videos under 1 minute on Beautiful Corner and puzzles, due Wednesday.</li>
+<li>VibeBlind noted that stealth patrols and journal systems are further along than expected; they just need levels that use them.</li>
+<li>Zef's Beautiful Corner review came in at 1:23 and Xelnath's narrative Twine update at 1:31.</li>
+<li>Matt Barnes shared his Atlantis gameplay update through Google Drive because he doesn't have Nitro.</li>
+<li>GreenCat (Mila) compiled the three videos into one update with a voiceover intro and no subtitles.</li>
+<li>A Director meeting was called for Tuesday night, with agenda topics to be posted in a thread.</li>
+</ul>
+<p><strong>Topics:</strong> Channel visibility, Status update videos, Director meeting, Channel organization</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Did Matt Barnes sync with Daniel and Aldo about the stealth patrol and journal systems?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Mine is 1:05:55. I don't have this fancy "Nitro" so the video is too big.... so here is a google link. 
+https://drive.google.com/file/d/1GSzcISfP0KlpHwZQBsVnBLwtrB-wTzzt/view?usp=sharing</p>
+<p>— <strong>Matt Barnes</strong> in #🎯│director-discussion (<a href="https://discord.com/channels/1511905718419198013/1512105827257946273/1570280043173781554">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Be careful of boffers</p>
+<p>— <strong>Xelnath</strong> in #🎯│director-discussion (<a href="https://discord.com/channels/1511905718419198013/1512105827257946273/1569483546228424835">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>&lt;:cattoblush:1098717145501802647&gt; As always, you are the guys doing the cool stuff and preparing these updates! Nothing to thank me for; you all rock &lt;:whearts:819335498857447474&gt;</p>
+<p>— <strong>GreenCat</strong> in #🎯│director-discussion (<a href="https://discord.com/channels/1511905718419198013/1512105827257946273/1570614109211201649">jump</a>)</p>
+</blockquote>
+<h2>#Build/Release Pipeline</h2>
+<p><em>25 messages from 5 people</em></p>
+<p>With Xandemon out sick and Ricchio in the ER (thankfully okay), dbugslayer took point on the 0.1.4 build. He reviewed and merged PRs and asked for a review of the version bump PR. Despite sick kids, solo parenting and slow internet, he published ProjectAtlantis v0.1.4 for Windows on GitHub and Steam on Nov 11. He asked how to avoid Microsoft Defender SmartScreen warnings, but neither Xandemon nor Ricchio had run into it before. The macOS build was uploaded on Nov 12 to GitHub and the Steam qa_testing branch.</p>
+<p>Ricchio posted the release announcement. dbugslayer asked for it to link the message listing the new input controls, since they changed in this release and the game doesn't explain them. Brandon Trabon shared a story about how a doctor's push for a stress echo saved his life.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>dbugslayer stepped in to run the v0.1.4 build while Xandemon was sick and Ricchio was in the ER.</li>
+<li>ProjectAtlantis v0.1.4 for Windows was published on GitHub and Steam on Nov 11.</li>
+<li>The macOS v0.1.4 build followed on Nov 12, on GitHub and the Steam qa_testing branch.</li>
+<li>The cause of the SmartScreen warning on Windows builds remains unknown.</li>
+<li>dbugslayer asked for the announcement to link the updated input controls.</li>
+<li>dbugslayer is also entering Epic's MegaJam.</li>
+</ul>
+<p><strong>Topics:</strong> v0.1.4 release, Windows SmartScreen, macOS build, Release announcement, Team health</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Why does the Windows build trigger Microsoft Defender SmartScreen, and does it need signing?</li>
+<li>Was the announcement updated to link the input controls message?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>ProjectAtlantis v0.1.4 Windows archived on GitHub and published on Steam. I'm having issues uploading the Mac version. @Ricchio @Xandemon one of you will have to post the announcement in #<strong><em>hidden</em></strong> because I don't have permission.</p>
+<p>— <strong>dbugslayer</strong> in #Build/Release Pipeline (<a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1570251740102795355">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>It's always better to be safe than sorry...went to the doctor years back with what I thought was pain from an extended cold. Turned out to be a blockage in an artery and that saved my life, I wouldn't be here today if the doctor hadn't pushed to have me do a stress echo.</p>
+<p>— <strong>Brandon Trabon</strong> in #Build/Release Pipeline (<a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1569916554504568893">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I made both builds but I've been having all imaginable setbacks this week that keep on delaying the conclusion of the release. This week my kids got sick and I'm solo parenting, and excruciating slow internet to name a few. Bear with me. This will get done eventually 😅</p>
+<p>— <strong>dbugslayer</strong> in #Build/Release Pipeline (<a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1570212010086629490">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1532221338524061866/1569912766431625377">Ricchio checking in from the ER</a></li>
+</ul>
+<h2>#🎯│art-discussions</h2>
+<p><em>23 messages from 11 people</em></p>
+<p>Xhemoz posted the ASGC Project Atlantis art specs to pin: FBX file format, Unreal's Z-up axis, and Blender tips on Rigify and the remesh modifier. Brandon Trabon recommended AutoRig Pro and Retopoflow instead, and Nitro and Brandon agreed that rigging without add-ons is a slog.</p>
+<p>On asset uploads, CamCamtehCamsta said tech artists upload their own assets, and Zef asked what integration process would work best. Xhemoz favored batch uploads to a single branch, which gives tech art experience integrating assets into Unreal, and offered to help with integrations. VibeBlind shared the list of current asset GitHub issues (seagrass/kelp, pipes, corals, rocks, brine pools and more). Several artists (TebTheCat, Robert Meeks, mnstr_qn) flagged they may miss the deadline due to illness, school or travel, and Zef was supportive. Jess asked whether the Gitea security issue was resolved and was pointed to the announcement.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xhemoz pinned the art specs: FBX format, Z-up axis in Unreal, and Blender tips.</li>
+<li>Brandon Trabon recommended AutoRig Pro and Retopoflow over Rigify and remesh.</li>
+<li>The team agreed on batch-uploading finished assets to a single branch, with Xhemoz offering to help with integration.</li>
+<li>VibeBlind shared the list of current art asset GitHub issues, including kelp, pipes, magic coral, the coral door and cave rocks.</li>
+<li>TebTheCat, Robert Meeks and mnstr_qn flagged possible missed deadlines, and Zef told them to take care of themselves first.</li>
+</ul>
+<p><strong>Topics:</strong> Art specs, Blender add-ons, Asset upload pipeline, Asset task list, Deadlines</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Was the Gitea security issue fully resolved, and can the team use the issue → branch workflow again?</li>
+<li>What will the finalized hand-off process be? Xhemoz is still looking into ways to smooth it out.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Posting to pin: ASGC PROJECT ATLANTIS ART SPECS</p>
+<p><strong>File Format:</strong>
+FBX
+<strong>Axis:</strong>
+Z is the vertical axis in Unreal and X is the horizontal axis so keep that in mind when modeling assets.
+<strong>Blender Tips</strong>
+Rigify is a free addon to generate Humanoid rigs (it can generate other rigs but its best for humanoid.
+The remesh modifer can be used to quickly create low poly meshes but manual retopolgy is often best.</p>
+<p>— <strong>Xhemoz</strong> in #🎯│art-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254470951108608/1569498633005699154">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>its ok, take care of you first! no need to explode lol. We'll see Castella in all her glory when she's ready!</p>
+<p>— <strong>Zef</strong> in #🎯│art-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254470951108608/1569951253973172336">jump</a>)</p>
+</blockquote>
+<h2>#3D Animation Pod</h2>
+<p><em>22 messages from 4 people</em></p>
+<p>The animation pod was waiting on the player character rig. Xhemoz said the project uses Unreal 5.7.4, suggested Rigify in Blender would work, and offered to write a spec document on how assets work in Unreal for the art team. Koa:D welcomed the idea.</p>
+<p>On Wednesday Jake Goodheart shared the main character rig on Google Drive, and Xhemoz said he'd make a ticket for integrating it. Koa:D tested it and found the FK/IK switchers. Koa:D also fixed the foot weight painting, which was bending too much of the lower leg, planning to check the changes with Zef. Koa:D then shared MAIN_CHARACTER_RIG_V.02.blend and planned to fix some remaining minor skinning issues.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The project is on Unreal 5.7.4; Rigify in Blender should be fine.</li>
+<li>Xhemoz offered an Unreal asset spec document for the art team.</li>
+<li>Jake Goodheart delivered the main character rig.</li>
+<li>Xhemoz will make a ticket to integrate the rig.</li>
+<li>Koa:D fixed the foot weight painting and shared MAIN_CHARACTER_RIG_V.02.</li>
+</ul>
+<p><strong>Topics:</strong> Character rig, Unreal asset pipeline, Weight painting</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Has Zef approved Koa:D's rig changes?</li>
+<li>Is the Unreal asset spec document still coming?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Ope, nvm. I found the FK IK switchers😄</p>
+<p>— <strong>Koa:D</strong> in #3D Animation Pod (<a href="https://discord.com/channels/1511905718419198013/1565123519031939325/1570295515793461350">jump</a>)</p>
+</blockquote>
+<h2>#Nicholas Wittie 3D Artist</h2>
+<p><em>22 messages from 2 people</em></p>
+<p>NICK! is working on pipes and bolts with feedback from Zef. Zef said the pipes looked good and asked NICK! to pack any textures. NICK! confirmed there are no pipe materials, only a placeholder on the bolts. He then shared an updated bolt; Zef liked the depth but asked to reduce the inside radius, and NICK! fixed it the same night. NICK! uploaded the repackaged project to the Google doc and offered to UV-unwrap it. Zef said unwrapping and texturing could be the next step after review. NICK! also recently celebrated his birthday and took on a second job.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Zef said the pipes looked good and are ready to go up the chain.</li>
+<li>NICK! iterated on the bolt, fixing the inside radius the same night.</li>
+<li>The repackaged project was uploaded to the Google doc.</li>
+<li>UV unwrapping and texturing are a possible next step.</li>
+<li>Belated birthday wishes to NICK!, and congrats on the second job.</li>
+</ul>
+<p><strong>Topics:</strong> Pipes, Bolt model, Feedback, UV unwrapping</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will NICK! take on UV unwrapping and texturing after Zef's review?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Need that mooola</p>
+<p>— <strong>NICK!</strong> in #Nicholas Wittie 3D Artist (<a href="https://discord.com/channels/1511905718419198013/1528921192613019808/1570658712841101464">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1528921192613019808/1570651040833867957">Updated bolt model by NICK!</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1528921192613019808/1570679389451067422">Bolt with fixed inside radius</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1528921192613019808/1570658598252707884">Zef's feedback on the bolt radius</a></li>
+</ul>
+<h2>#[Gameplay] Level Architecture</h2>
+<p><em>20 messages from 5 people</em></p>
+<p>Xhemoz asked whether players go straight from the tutorial into the main hub. Matt Barnes confirmed that L_Tutorial_District_Entrance is no longer needed now that the project uses the District 1 hub and its two puzzles, so dbugslayer removed it from L_Atlantis. Xhemoz and Leonardo are building the level, and Xhemoz is also integrating art and will create GitHub issues for the hub.</p>
+<p>dbugslayer opened PR #544, which adds the ocean and District 1 route. Xhemoz accidentally merged main into the PR while resolving conflicts, which made him a contributor, so CoffeeAddict was asked to review instead. The PR missed this week's build and will go into 0.1.5.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>L_Tutorial_District_Entrance was removed as no longer needed.</li>
+<li>Xhemoz matched L_District1_Cityhub to the design top-down layout.</li>
+<li>PR #544 adds the Atlantis ocean and District 1 route.</li>
+<li>Xhemoz's accidental merge of main meant CoffeeAddict had to review #544.</li>
+<li>PR #544 slipped to version 0.1.5.</li>
+</ul>
+<p><strong>Topics:</strong> Level design, L_Atlantis, District 1 hub, Git workflow</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will Xhemoz's GitHub issues for the main hub be created?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Who are the designers involved in building <code>L_Atlantis</code>? @Ö...Ü I'm assuming you're one of them. 🙂 Feel free to make a call if there's no information anywhere. It's likely that no one has decided that yet. Just keep things moving a long. Anything that helps us keep moving forward and avoid decision paralysis is welcome.</p>
+<p>— <strong>dbugslayer</strong> in #[Gameplay] Level Architecture (<a href="https://discord.com/channels/1511905718419198013/1565084183322169344/1569106451329191937">jump</a>)</p>
+</blockquote>
+<h2>#Production Handoffs</h2>
+<p><em>20 messages from 4 people</em></p>
+<p>YosephAlex4nder announced pulse-check DMs with production members, covering bandwidth through the end of 2026, familiarity with the jam and the new tools, and any support they need. He asked someone to set up a meeting with Matt Barnes, Stephen Adegun and Abdullah Yusuf, noting that Matt needs a gcal invite. He also asked butchbear to handle ownership of the character sample dialogues.</p>
+<p>butchbear made a when2meet and a calendar invite, updated the character statuses, and shared the 'Project Atlantis Github Codex' spreadsheet. Ridley said to just DM Matt. butchbear noted that the Citizen Watch writer left and asked about the bible. Ridley said the bible is behind and that Caitlin has been the only one really working on it. Pruthvi offered to help, and Ridley accepted with a reminder not to burn out.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>YosephAlex4nder started pulse-check conversations with production members.</li>
+<li>A meeting is needed with Matt Barnes, Stephen Adegun and Abdullah Yusuf; Matt needs a gcal invite.</li>
+<li>butchbear took on character sample-dialogue ownership and updated the statuses.</li>
+<li>butchbear shared the Project Atlantis Github Codex spreadsheet.</li>
+<li>The bible is behind; Pruthvi volunteered to help.</li>
+</ul>
+<p><strong>Topics:</strong> Pulse checks, Meeting scheduling, Character ownership, Bible</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Who will take over the Citizen Watch character?</li>
+<li>One character status was still waiting on a reply.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I'm going to follow up with you production friends in DMs today when I get home with some tailored questions just like the previous pulse checks.</p>
+<p>A couple of things to think about headed into our conversations.</p>
+<ul>
+<li>What's your bandwidth like and what will it look like as 2026 comes to a close?</li>
+<li>How familiar are you with the state of the jam and the current statuses and goals of the groups and individuals you're supporting?</li>
+<li>How familiar are you with the new tools we are using?</li>
+<li>What kind of clarity, support, or direction do you need?</li>
+</ul>
+<p>There is zero pressure, I just need to get a handle on where everyone's headspace is at.</p>
+<p>You're also welcome to initiate these conversations with me before I am able to.</p>
+<p>Thanks, team.</p>
+<p>— <strong>YosephAlex4nder</strong> in #Production Handoffs (<a href="https://discord.com/channels/1511905718419198013/1529871369121038597/1569384632691204129">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>If you have time. Don’t burn yourself out!</p>
+<p>— <strong>Ridley</strong> in #Production Handoffs (<a href="https://discord.com/channels/1511905718419198013/1529871369121038597/1570415240640860257">jump</a>)</p>
+</blockquote>
+<h2>#Beautiful Corner (Sprint #GoTime lol)</h2>
+<p><em>18 messages from 7 people</em></p>
+<p>Beautiful Corner art kept moving. Mollunn iterated on kelp and seagrass and, with Zef's feedback, added smaller shapes to the kelp. Mollunn then chose gradients over lighting-based shading for the grass and aimed for the yellows of real Zostera seagrass. CamCamtehCamsta shared expression flipbook templates for the characters. Jess showed two water styles, one flat and cartoony and one more realistic. coffindweller666 shared glowing mushrooms, big_al showed a touch trigger for the bleach effect, and Robert Meeks made more rock models and plans to sculpt them next week.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Mollunn's kelp improved after adding small shapes.</li>
+<li>CamCamtehCamsta shared expression flipbook templates.</li>
+<li>Jess showed two water styles: flat/cartoony and more realistic.</li>
+<li>coffindweller666 shared glowing mushrooms (5 reactions).</li>
+<li>big_al got a bleach effect working on touch.</li>
+<li>Robert Meeks added rock models and will sculpt them next week.</li>
+</ul>
+<p><strong>Topics:</strong> Environment art, Water shader, Character expressions, Props</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Which water style will be used?</li>
+<li>What does Zef think of Mollunn's latest grass iteration?</li>
+</ul>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1570119740205043856">Glowing mushrooms by coffindweller666</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1569954870600015963">Character expression flipbook templates by CamCamtehCamsta</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1570928242452471859">New rock models by Robert Meeks</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564471385156485160/1571387473370546206">Mollunn's latest seagrass iteration</a></li>
+</ul>
+<h2>#Dialogue</h2>
+<p><em>17 messages from 4 people</em></p>
+<p>cpgeiste asked how Trust and the "cold"/"wary" labels in the Twine dialogue should work. Laurence said cold/wary are just flavor text, and later confirmed that Trust is intended to be a hidden variable. butchbear noted that Clayton has stepped away from the jam.</p>
+<p>cpgeiste built two dialogue systems: one in branch 150-dialogue-playback using a graph in BaseConversationDatabase, and one in branch reda-mazoz/ink-dialogue using Ink with hot reload from the Inky editor. He shared a demo where you swim to the exit to talk to Castella, plus a feature update if the team goes with Ink. EMatter asked about barks for puzzle 2. cpgeiste said the system fully supports them: writers add barks in the Ink story file, then two blueprint functions display them.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Trust is a hidden variable, and cold/wary are flavor text only.</li>
+<li>cpgeiste built two dialogue systems, a Unreal graph-based one and an Ink-based one, for the team to choose from.</li>
+<li>The demo uses the Ink system: swim to the exit to talk to Castella.</li>
+<li>Barks for puzzle 2 are fully supported via the Ink file plus two blueprint calls.</li>
+<li>Clayton has stepped away from the jam.</li>
+</ul>
+<p><strong>Topics:</strong> Dialogue systems, Ink, Trust variable, Barks</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Which dialogue system will the team adopt? cpgeiste noted no meeting is planned to decide.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I've made 2 dialogue systems which I was hoping we'd have meeting altogether so you can choose
+but apparently now we're not having any meeting organized
+I've put them in the branches <code>150-dialogue-playback</code> and <code>reda-mazoz/ink-dialogue</code> if anybody wanna play around with </p>
+<p>in the first branch, you can play around modifying the graph in BaseConversationDatabase in unreal (you can add choices by right click &gt; add choice)</p>
+<p>the second choice relies on <a href="https://www.inklestudios.com/ink/">Ink</a> if you're familiar with, so you can modify the story in the Inky editor and it'll show up on the game after you save, wait 3 secs, and enter play mode again</p>
+<p>Feel free to ask me any questions here</p>
+<p>— <strong>cpgeiste</strong> in #Dialogue (<a href="https://discord.com/channels/1511905718419198013/1534715260143931502/1569757866192015422">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>that means:
+- People writing the dialogue barks on the ink story file
+- Calling 2 blueprint functions to display the dialogue UI and show all the dialogue barks</p>
+<p>— <strong>cpgeiste</strong> in #Dialogue (<a href="https://discord.com/channels/1511905718419198013/1534715260143931502/1570440533900271700">jump</a>)</p>
+</blockquote>
+<h2>#Gameplay</h2>
+<p><em>15 messages from 7 people</em></p>
+<p>dbugslayer thanked Xhemoz and CoffeeAddict for their work on puzzles 1 and 2. He announced that MisterLaddie is building an interactable actor component (#541) to implement puzzle 1. Existing BP_AtlantisInteractable dependencies will then be refactored onto it, favoring composition over inheritance. MM, who had to replace a CPU, could take the hiding spot refactor (#542) after #541 is done.</p>
+<p>Jacob Braunhut asked for a review but had forgotten to publish his branch, and dbugslayer asked him to open a PR. EMatter asked whether the stealth system is on main and whether crouch interacts with perception. CoffeeAddict said the stealth PR was pulled for fixes and that crouch probably doesn't interact, but he would check.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>MisterLaddie is building an interactable actor component (#541) to replace BP_AtlantisInteractable.</li>
+<li>The hiding spot refactor (#542) is queued for MM after #541.</li>
+<li>dbugslayer explained the change: composition is generally preferable over inheritance.</li>
+<li>CoffeeAddict confirmed the stealth system is not on main yet; the PR was pulled for fixes.</li>
+</ul>
+<p><strong>Topics:</strong> Interactable actor component, Refactoring, Stealth system, Pull requests</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Does the crouch system interact with stealth/perception? CoffeeAddict said he would check.</li>
+<li>Did Jacob Braunhut open a PR for his changes?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>FYI @cpgeiste @MM:</p>
+<p>@MisterLaddie is going to make an interactable actor component that he'll use to implement puzzle 1 (see below), we'll then need to refactor any <code>BP_AtlantisInteractable</code> dependencies to use the actor component instead. Having this is an Actor limits the options we have when implementing new features.</p>
+<p>Composition is generally preferable over inheritance.</p>
+<p>https://discord.com/channels/1511905718419198013/1560726515254173806/1569405961511239711</p>
+<p>https://discord.com/channels/1511905718419198013/1568751691497738461/1569173679567413261</p>
+<p>— <strong>dbugslayer</strong> in #Gameplay (<a href="https://discord.com/channels/1511905718419198013/1535347392956600470/1569406827123314801">jump</a>)</p>
+</blockquote>
+<h2>#[Gameplay] Puzzle Room 1 - Wired Door Interactions</h2>
+<p><em>15 messages from 2 people</em></p>
+<p>dbugslayer asked that all puzzle 1 work be tracked in issue #335. MisterLaddie couldn't finish puzzle 1 for build 0.1.4 because he was stuck on the sequencing logic. The two got on a voice call that evening. The plan is to first build an interactable actor component and use it in the puzzle, then refactor the BP_AtlantisInteractable dependencies separately.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Puzzle 1 work should be tracked in issue #335.</li>
+<li>Puzzle 1 missed build 0.1.4.</li>
+<li>A voice call produced an implementation plan.</li>
+<li>The actor component and the refactor are being done as separate stages.</li>
+</ul>
+<p><strong>Topics:</strong> Puzzle 1, Wired door, Interactable component</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Got it. You can do that in stages. You should be able to create the actor component and use on the puzzle you're working on. That way you don't touch any of the features that depend on <code>BP_AtlantisInteractable</code>. Once the interactable actor component is in place and functional, we can refactor the <code>BP_AtlantisInteractable</code> dependencies and replace the Actor with the actor component. Remember, these are related but independent tasks.</p>
+<p>— <strong>dbugslayer</strong> in #[Gameplay] Puzzle Room 1 - Wired Door Interactions (<a href="https://discord.com/channels/1511905718419198013/1560726515254173806/1569405961511239711">jump</a>)</p>
+</blockquote>
+<h2>#🎯│production-discussions</h2>
+<p><em>15 messages from 3 people</em></p>
+<p>VibeBlind shared a simplified Task template (Description plus Acceptance Criteria). He also added separate milestones for each lane, so Alpha 2 is split into Gameplay Pillar 1, Beautiful Pillar 1 and Narrative Pillar 1. When Cafedunoir asked what the pillars meant, he explained they follow Alex's earlier split into Gameplay, Narrative &amp; Character, and Beautiful Corner.</p>
+<p>Cafedunoir asked Production to watch the ticket-request channel and help create GitHub tickets for anyone who needs them. dbugslayer added that regular backlog triage is needed. Cafedunoir offered to run a triage session and asked for a PO or an outline on how to set priority. VibeBlind connected this to his offer to walk production through the processes at Tuesday's directors' meeting. Cafedunoir announced the weekly meeting will include stand-up and the team's first retro.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>VibeBlind shared a simplified Task template with Description and Acceptance Criteria.</li>
+<li>Alpha 2 milestones are now split into Gameplay, Beautiful and Narrative Pillar 1.</li>
+<li>The pillars follow Alex's earlier split: Gameplay, Narrative &amp; Character, Beautiful Corner.</li>
+<li>Production was asked to help create GitHub tickets for any discipline that requests them.</li>
+<li>dbugslayer asked for regular backlog triage; a process walkthrough is planned for Tuesday's directors' meeting.</li>
+<li>The next weekly meeting will include stand-up and the first retro.</li>
+</ul>
+<p><strong>Topics:</strong> Ticket templates, Milestones, Backlog triage, Retro</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Who will define backlog priorities: will a PO join, or will someone send an outline?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>@Production please make sure you are reviewing the #<strong><em>hidden</em></strong> channel. Folks need help creating tickets for GitHub so if you see a request, feel free to jump in to create the ticket and put an emoji or respond once you have done so. You don't have to be part of that discipline or group requesting to help add in tickets! Thank you so much! You are all amazing and I appreciate you all so much! 💖</p>
+<p>— <strong>Cafedunoir</strong> in #🎯│production-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254677226848436/1570000030742614077">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>@Production it that time again  almost for our weekly! I don’t have a huge agenda. Let’s do stand up and let’s do a small retro as well since we haven’t done one before. What’s been going well, what’s not been going so well, what’s something you’ve learned, what’s something we can improve for the future? Looking forward to chatting!</p>
+<p>— <strong>Cafedunoir</strong> in #🎯│production-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254677226848436/1571056557297377301">jump</a>)</p>
+</blockquote>
+<h2>#Oxygen System</h2>
+<p><em>15 messages from 4 people</em></p>
+<p>Josue Monge started on ticket 480, Move-pause-menu-input, on his own branch as Xhemoz advised. Lunaz_xo explained the task: move the Escape handling from the Level Blueprint into BP_AtlantisPlayerController. Key points were to store the widget and check IsValid, have Esc both open and close the menu, give the pause menu priority over the Journal, and handle input mode and cursor state. dbugslayer suggested searching online to find the EventGraph. Josue later asked whether an existing widget can be reused, shared his progress, and said he's struggling with inputs.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Josue is working on issue 480, Move-pause-menu-input.</li>
+<li>Lunaz_xo gave a detailed spec for moving Esc handling to BP_AtlantisPlayerController.</li>
+<li>The pause menu should block Journal input while it's open.</li>
+<li>Josue shared his work in progress and is stuck on inputs.</li>
+</ul>
+<p><strong>Topics:</strong> Pause menu, PlayerController, Onboarding</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is there an existing pause menu widget, or does it need to be built from scratch?</li>
+<li>Josue needs help sorting out the inputs.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>By “move the pause-menu input” the issue means the Escape handling that’s currently in the Level Blueprint: it should live in the PlayerController instead (BP_AtlantisPlayerController, or a better shared place if you can find one), so it works in every level, and then get removed from the Level Blueprint.</p>
+<p>A few things to make sure of:</p>
+<ul>
+<li>Save the widget in a variable and check IsValid so repeated Esc presses don’t create duplicate menus.</li>
+<li>Esc should both open and close the menu. Since the menu takes over input, you might need to handle Esc inside the widget too (or use an input action set to execute when paused).</li>
+<li>The pause menu should take priority over the Journal: Journal input is blocked while the pause menu is open, since pause affects the whole game.</li>
+<li>Check input mode and cursor state when opening and closing.</li>
+</ul>
+<p>— <strong>✧･ﾟ: * 𝓛𝓾𝓷𝓪𝔃_𝔁𝓸 ꨄ *:･ﾟ✧</strong> in #Oxygen System (<a href="https://discord.com/channels/1511905718419198013/1533801825080315965/1570049171963248641">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1533801825080315965/1570605580530352218">Josue's pause menu Blueprint in progress</a></li>
+</ul>
+<h2>#@Production it that time again  almost</h2>
+<p><em>15 messages from 6 people</em></p>
+<p>Turnout for the Saturday Production meeting was low. EMatter posted a progress update on creating tickets and on his assigned tech tasks. Cafedunoir noted Vincent wants to help Tech. butchbear explained Saturdays don't work for them (Sabbath) and shared that narrative is going well: Character &amp; Cinematics is on top of bios and the dialogue system, a puzzle meeting with Abdullah, Stephen and Matt is being set up, and Clayton has left the project. Cafedunoir shared a when2meet (https://www.when2meet.com/?39884840-GBJrj) to find a better meeting time. They also asked producers to act as communication points between disciplines and Tech, and to do async refinement of To Do/Draft tickets in the GitHub backlog.</p>
+<p>Lunaz_xo offered help with UI ticket descriptions, suggested using Copilot or another AI for first drafts, and gave an example of breaking the options menu into research, wireframe, implement and style tasks. ThePokePreston clarified that task, ticket and issue mean the same thing. He described the producer role in two parts: creating and filling out narrative tickets with descriptions and acceptance criteria, and bridging disciplines, including writing Tech feature requests. He asked for at least one producer in every meeting and offered butchbear a call to walk through things.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The Saturday Production meeting had low turnout, and a when2meet poll is open to pick a new time.</li>
+<li>Clayton has left the project.</li>
+<li>Producers are asked to refine To Do/Draft GitHub tickets asynchronously.</li>
+<li>Lunaz_xo suggested AI-drafted ticket descriptions and gave an options menu task breakdown.</li>
+<li>ThePokePreston: task, ticket and issue all mean the same thing.</li>
+<li>Producer role per ThePokePreston: write tickets with acceptance criteria and bridge disciplines, including Tech feature requests.</li>
+<li>Goal: at least one producer in every meeting.</li>
+</ul>
+<p><strong>Topics:</strong> production meeting, meeting scheduling, ticket refinement, producer role, team updates</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will the production meeting move to a new day/time based on the when2meet results?</li>
+<li>How will Vincent be looped into EMatter's tech work?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>@Production hey crew - we had a low turn out today and I see Safronio's note above, so just wondering if this day/time is still ideal for folks. I made a new whentomeet I'd like folks to fill out this week to see if we should move this meeting to a different day/time https://www.when2meet.com/?39884840-GBJrj </p>
+<p>Some other highlights we chatted about for how to help the team:</p>
+<ul>
+<li>
+<p>What we mentioned a little bit before about jumping in to #<strong><em>hidden</em></strong> and to act as the communication point between the different verticals so acceptance criteria is accurately represented from different groups to Tech (who need to implement it) </p>
+</li>
+<li>
+<p>Try for some async refinement. Go into the GitHub backlog and look for tasks that are in To Do or Draft status and see if you can start fleshing out tickets more that don't look like they have a lot of information. If it looks like a Design task, pop into some of those design channels and see if you can figure out who can help provide you with the information to flesh out the ticket more</p>
+</li>
+<li>
+<p>Keep being awesome and best! Know that you are appreciated!! 💖  Thanks all!</p>
+</li>
+</ul>
+<p>— <strong>Cafedunoir</strong> in #@Production it that time again  almost (<a href="https://discord.com/channels/1511905718419198013/1571056557297377301/1571288908522594486">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>For the tasks, there are kind of 2 parts.</p>
+<p>For narrative specifically, create tickets for things that narrative needs to accomplish to meet the current goal of the narrative pillar. For existing narrative tickets, make sure that there is information on them, including a description and acceptance criteria so that both Production and the ICs know what is expected for them to do and what the turn in looks like for it to be considered done. This ideally helps the ICs know what to do or what work can be done and gives them actionable items to take on and lowers the barrier of entry for newer people.</p>
+<p>Part 2 is bridging communication between disciplines, so attending all the narrative meetings and communicating pertinent info to other disciplines either in their meetings or async through the discord. Part of this also is Creating Feature Requests for the Tech team that Narrative has. For example, if narrative needs X feature for dialogue or this specific quest line, then you would create that ticket describing what the feature needs, so the description and acceptance criteria, and then Seth or other Tech leads would fill in the Implementation part.</p>
+<p>We also need this support for design and art if there is bandwidth for that.</p>
+<p>— <strong>ThePokePreston</strong> in #@Production it that time again  almost (<a href="https://discord.com/channels/1511905718419198013/1571056557297377301/1571396600608194691">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>btw i wanted to add that I would be more than glad to help out with descriptions on the UI focused tasks and honestly i would recommend using either the copilot ai built in or some other ai to get a basic task description, it should be good enough to get a good idea of what the task is and whoever takes it upon themself/reviews the task can then adjust accordingly for more details</p>
+<p>For example the "Design Options" would in short be like a "Decide what options and settings should get prioritized" thats more of a research task</p>
+<p>then theres "What options are possible/perhaps already available" that is found out through someone from tech</p>
+<p>then "Wireframe the options menu layout" would be where a designer just lays out how the settings layout would look, what settings go where, how to navigate. </p>
+<p>"Implement widget according to wireframe" 
+and then lastly "Adjust layout widget to fit UI style of game/high fidelity wireframe"</p>
+<p>— <strong>✧･ﾟ: * 𝓛𝓾𝓷𝓪𝔃_𝔁𝓸 ꨄ *:･ﾟ✧</strong> in #@Production it that time again  almost (<a href="https://discord.com/channels/1511905718419198013/1571056557297377301/1571339163062636567">jump</a>)</p>
+</blockquote>
+<h2>#Ok, I'm still having issue logging on</h2>
+<p><em>14 messages from 2 people</em></p>
+<p>dbugslayer helped MisterLaddie fix his Git Credential Manager login loop. The fix was to reset his Gitea password (not GitHub) and authenticate with a token, following the Gitea 2FA doc in the repo. It works with GitHub Desktop once the right option is enabled. dbugslayer asked that the doc be updated if anything in it is unclear. The issue was resolved.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>CLI authentication requires a token, not a password.</li>
+<li>The Gitea 2FA doc in the repo explains how to create a token.</li>
+<li>GitHub Desktop picks up the same credentials once configured.</li>
+</ul>
+<p><strong>Topics:</strong> Gitea authentication, Git Credential Manager</p>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1569088109851844709/1569099361034571807">GitHub Desktop setting to enable</a></li>
+</ul>
+<h2>#Investigation</h2>
+<p><em>13 messages from 4 people</em></p>
+<p>Anrakyr had nothing on the agenda this week. Kurezar is adding GitHub tasks for examine mode. Xhemoz said his August prototype (PR #169) is already in BP_AtlantisPlayerCharacter, but it's based on the old FDS doc. Kurezar linked the current ticket, issue #141, which VibeBlind called old and due for a rewrite. VibeBlind later finished reworking the tickets, sharing issue #26.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The examine mode prototype is PR #169, based on the old FDS.</li>
+<li>The current examine mode ticket is issue #141, which is outdated.</li>
+<li>VibeBlind reworked the Investigation tickets, sharing issue #26.</li>
+</ul>
+<p><strong>Topics:</strong> Examine mode, Investigation tickets</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I want to note this ticket is old, like really old, and is about to be rewritten</p>
+<p>— <strong>VibeBlind</strong> in #Investigation (<a href="https://discord.com/channels/1511905718419198013/1532930622669066300/1569885669306794055">jump</a>)</p>
+</blockquote>
+<h2>#🎯│audio-discussions</h2>
+<p><em>12 messages from 5 people</em></p>
+<p>NateTheMood posted the Music and Audio 11/9 notes. The current team is Jack, Nate, Luciano, Alex, Jorge and Clara (Clara will be out at the end of Nov), with roby, guarav, Tsering and Sid still unconfirmed. Major design changes: combat has been removed, stealth and puzzles are now treated more as a single unit, and the Active Player State OST is gone. There are now three tension states: Puzzle/Stealth, Low O2, and Low Trust (possibly a goofy joke version of the area themes). New work includes base compositions for District 1 (The King's Court) and District 2 (Temple of Aishui), rewriting the tutorial cave and first hub themes, and character themes for King Lareas, Sir Richard Black, Aishui and Seayssal.</p>
+<p>Jorge Daniel noted that tasks are moving from ClickUp to GitHub, and Clara asked how to structure audio tasks there, since they mix tech and design. VibeBlind explained the setup: a Tech Audio domain holds shared, reusable audio systems that need their own Specs, while feature-specific audio goes under the relevant gameplay Spec (e.g., Examine Mode audio feedback under Investigation). VibeBlind asked Clara for a walkthrough of what's implemented and planned so the GitHub backlog can be organized around the real work.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Combat was removed, and audio now has three tension states: Puzzle/Stealth, Low O2 and Low Trust.</li>
+<li>New compositions are needed for District 1 (The King's Court) and District 2 (Temple of Aishui), plus rewrites of the tutorial cave and first hub themes.</li>
+<li>Character themes are planned for King Lareas, Sir Richard Black, Aishui and Seayssal.</li>
+<li>Task tracking is moving from ClickUp to GitHub.</li>
+<li>VibeBlind explained the split: the Tech Audio domain covers shared systems, while feature audio goes under gameplay Specs.</li>
+<li>VibeBlind asked Clara to walk through current and planned audio work to shape the backlog.</li>
+</ul>
+<p><strong>Topics:</strong> Audio team roster, Tension states, District and character themes, GitHub task migration, Tech Audio domain</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Are roby, guarav, Tsering and Sid still on the audio team?</li>
+<li>Should audio tasks be one large task with subtasks, or sub-issues attached to pods and other tasks?</li>
+<li>When will Clara walk VibeBlind through the current audio implementation?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p><strong>Music and Audio 11/9 Notes</strong>
+Current Team (from Miro and Discord Activity)
+Jack, Nate, Luciano, Alex, Jorge, Clara (will be out end of Nov)
+roby?, guarav?, Tsering? Sid?</p>
+<p><strong>Major Changes (since last team meeting)</strong>
+- Combat removed
+- Stealth and puzzles more of a single unit
+- Active Player State OST removed
+- Now 3 tension states
+     - Puzzle/Stealth
+     - Low O2
+     - Low Trust (triggered by fumbling multiple interactions in a row, maybe like a goofy joke version of area themes?)</p>
+<p><strong>New Things to Do</strong>
+Base Composition for District 1: The King's Court (see narr splice)
+Base Comp for District 2: Temple of Aishui 
+Rewriting of tutorial cave and first hub themes
+Character Specific Themes
+     - King Lareas (regal but arrogant and naive)
+     - Sir Richard Black ('he's a little confused but he's got the spirit')
+     - Aishui (eldritch but docile and benevolent sea serpent)
+     - Seayssal (more inscrutable than Aishui, often seen as antagonistic)</p>
+<p>— <strong>NateTheMood</strong> in #🎯│audio-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254504836890664/1569495108406222919">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>quick summary, we have a Tech Audio domain for the shared systems specifically for you guys so you can find any larger technical work that needs its own Specs. For audio work that's specific to a gameplay feature, we put those tasks under the relevant gameplay Spec instead</p>
+<p>— <strong>VibeBlind</strong> in #🎯│audio-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254504836890664/1570990085430579322">jump</a>)</p>
+</blockquote>
+<h2>#Since we are moving out of click up I’ll</h2>
+<p><em>11 messages from 4 people</em></p>
+<p>butchbear, returning after time away, said GitHub is getting easier but catching up on Discord history is the hard part. Cafedunoir and ThePokePreston both offered help, and YosephAlex4nder sent encouragement. Cafedunoir pointed butchbear to the producer notes from the call, which cover each vertical and its goals, and offered meeting times. butchbear said a voice-call walkthrough would help most and that the Narrative issues feel vague while the Design formatting is hard to read. Cafedunoir later had to reschedule and offered Wednesday at 9pm EST.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Cafedunoir and ThePokePreston offered butchbear walkthroughs of GitHub.</li>
+<li>Cafedunoir pointed butchbear to the producer notes, which cover each vertical and its goals.</li>
+<li>butchbear asked for a live voice-call check of how he's reading GitHub.</li>
+<li>butchbear found the Narrative tasks vague and the Design formatting hard to read.</li>
+<li>Cafedunoir rescheduled to Wednesday at 9pm EST.</li>
+</ul>
+<p><strong>Topics:</strong> Onboarding, GitHub, Moving off ClickUp, Producer notes</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Did butchbear's questions get answered, and did the Wednesday 9pm EST meeting happen?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>It's a lot to take in. You're okay, Safronio. I know you're trying your best. </p>
+<p>Lori and Preston have offered to help, and I am still here for you as a resource as time permits. I'm trying to chime in when and where I can.</p>
+<p>— <strong>YosephAlex4nder</strong> in #Since we are moving out of click up I’ll (<a href="https://discord.com/channels/1511905718419198013/1568517788652404947/1569007579827282072">jump</a>)</p>
+</blockquote>
+<h2>#Narrative Corner (Sprint #GoTime lol)</h2>
+<p><em>11 messages from 6 people</em></p>
+<p>Character concept art kept coming in for the narrative sprint. Nitro sketched Serena Waves with three directions: an outfit inspired by 1900s nurses and WW1 field medics, ancient-Greek-inspired common wear, and several hairstyles. Nitro then added a clearer dress with sleeves. starsixty9 posted a Dr. Longshore rework and then a refined final colored version. Venom made a portrait more square and cleaned it up.</p>
+<p>Vaporstar4x4 finished King Lareas with detailed reference sheets and two portraits, one snarling and one neutral, after being up 33 hours. Zef praised the work and linked feedback on Serena. BubbleBee shared an Aishui concept.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Nitro sketched Serena Waves outfits inspired by WW1 medics and ancient Greek clothing.</li>
+<li>starsixty9 posted a Dr. Longshore rework and then a final colored pass.</li>
+<li>Vaporstar4x4 finished King Lareas with detailed reference sheets and snarling and neutral portraits (10 reactions).</li>
+<li>BubbleBee shared an Aishui concept.</li>
+<li>Venom updated a portrait to a more square aspect ratio.</li>
+</ul>
+<p><strong>Topics:</strong> Character concept art, Serena Waves, Dr. Longshore, King Lareas, Aishui</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Does BubbleBee's Aishui concept need any fixes or additions?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I believe he is done. Made 2 versions of the portrait, one with the snarl and one that’s more neutral
+My love of extremely over-detailed ref sheets strikes again</p>
+<p>(I think I got everything from the notes but it’s hard to tell right now. I’ve been up for 33 hours straight because my body hates me and wouldn’t let me rest last night. My eyes cannot perceive right now)</p>
+<p>— <strong>Vaporstar4x4</strong> in #Narrative Corner (Sprint #GoTime lol) (<a href="https://discord.com/channels/1511905718419198013/1564467763278520501/1570272992020267038">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>hopefully the completion of this great deed will allow you the rest you deserve</p>
+<p>good work! it looks awesome</p>
+<p>— <strong>Zef</strong> in #Narrative Corner (Sprint #GoTime lol) (<a href="https://discord.com/channels/1511905718419198013/1564467763278520501/1570280163336519763">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1564467763278520501/1570272992020267038">King Lareas reference sheets and portraits by Vaporstar4x4</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564467763278520501/1571280394249179187">Dr. Longshore final colored pass by starsixty9</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564467763278520501/1568944663434362911">Serena Waves outfit and hairstyle sketches by Nitro</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1564467763278520501/1570654652880523394">Aishui concept by BubbleBee</a></li>
+</ul>
+<h2>#🎯│narrative-discussions</h2>
+<p><em>11 messages from 4 people</em></p>
+<p>Lianhua posted the naming vote results, and Ridley made the final picks. Currency is Merunes. The city and people are Koralis/Koralean, replacing Atlantis. The special coral is Acropora (the scientific name) and Firelace (the common name). The districts are Luxial, Ryman, Thresan, Diyon and Umbryss. Steampunk becomes Steamtech, Hydropunk becomes Hydrotech, and the manta ray transport hub is Mantaport. Coraltech needs another round; Ridley suggested Acroponics, Firetics, Acroware, Firoware and Firowork, with Koraltech as a fallback. Lianhua updated the World Bible.</p>
+<p>Ridley also decided that the Twine 'trust' value will be a hidden variable for now. Nitro asked GJtheAutist for feedback on a Serena Waves sketch.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The city is now Koralis and its people Koraleans, replacing Atlantis/Atlantean.</li>
+<li>Currency is Merunes.</li>
+<li>The special coral is Acropora (scientific) and Firelace (common).</li>
+<li>Districts are Luxial, Ryman, Thresan, Diyon and Umbryss.</li>
+<li>Coraltech naming is reopened, with Koraltech as the fallback.</li>
+<li>Trust in dialogue will be a hidden variable for now.</li>
+<li>Lianhua updated the World Bible with the new names.</li>
+</ul>
+<p><strong>Topics:</strong> Worldbuilding names, World Bible, Dialogue trust variable</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>What will Coraltech's final name be?</li>
+<li>Where should Nitro's Serena Waves sketch feedback happen?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Currency: I prefer Runlia, personally, but I’ll let <strong>Merunes</strong> stand since it got one more vote.</p>
+<p>Place/People: <strong>Koralis/Koralean</strong> works as a replacement for Atlantis/Atlantean.
+Special Coral: The scientific folk (Atlantean researchers, Oceanography Council researchers, etc.) will call it <strong>Acropora,</strong> but the common name used by most Koraleans will be <strong>Firelace.</strong></p>
+<p>Coraltech: <strong>I would like for us to take another shot at this one now that we have some more interesting names for the special coral.</strong> If we can’t come up with anything more inspiring, Koraltech I think would make more sense to match the city name Koralis.</p>
+<p>District 1: <strong>Luxial</strong>
+District 2: <strong>Ryman</strong>
+District 3: <strong>Thresan</strong>
+District 4: <strong>Diyon</strong>
+District 5: <strong>Umbryss</strong> </p>
+<p>Steampunk: <strong>Steamtech</strong></p>
+<p>Hydropunk: <strong>Hydrotech</strong></p>
+<p>Manta Ray Transportation Hub: <strong>Mantaport</strong></p>
+<p>— <strong>Ridley</strong> in #🎯│narrative-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254556477161552/1569623122703945783">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>Variable. Hidden for now. We can decide later if testing shows that people want to see the values</p>
+<p>— <strong>Ridley</strong> in #🎯│narrative-discussions (<a href="https://discord.com/channels/1511905718419198013/1521254556477161552/1569793506094882948">jump</a>)</p>
+</blockquote>
+<h2>#Game Writing / Research Pod Discussions</h2>
+<p><em>11 messages from 3 people</em></p>
+<p>Lianhua made a series of updates to the Steampunk Bible (final names) and the World Bible, adding Koraltech, the Koraleans' religions, Game Pillars, The Experience, steamtech vs. hydrotech, and cultural exchange. Pruthvi shared some bible brainstorming. Since classes aren't racially bound, Ridley suggested redirecting snobbery toward economic class in a Gilded Age style: old money versus new money buying into Luxial. Pruthvi proposed adding a Dos and Don'ts section on social behavior to the World Bible. Ridley will work on the culture section Monday/Tuesday, possibly with help from Imraël.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Lianhua made many World Bible updates, including Koraltech, religions, pillars and technology.</li>
+<li>Ridley proposed Gilded Age-style economic class tension in place of racial classes.</li>
+<li>Pruthvi suggested a Dos and Don'ts section on social behavior.</li>
+<li>Ridley plans to expand the culture section Monday/Tuesday.</li>
+</ul>
+<p><strong>Topics:</strong> World Bible, Worldbuilding, Social class, Culture</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will Imraël help write the culture section and social Dos and Don'ts?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Because we decided not to make the classes racially bound in general, maybe we can redirect that snobbery towards something more economic? I know it's a monarchy, but the economic greed component I think implies some degree of possible class mobility. I'm thinking kind of Gilded Age of American politics, where "old money" may have more prestige, but "new money" can still buy their way into Luxial if they have enough.</p>
+<p>— <strong>Ridley</strong> in #Game Writing / Research Pod Discussions (<a href="https://discord.com/channels/1511905718419198013/1534827744628834344/1571089298915328001">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1534827744628834344/1570486316720726098">Pruthvi's bible brainstorming</a></li>
+</ul>
+<h2>#Sprint 7 - Janitor Snail</h2>
+<p><em>10 messages from 2 people</em></p>
+<p>Brandon Trabon got a decent bake on the Janitor Snail character and showed it in color, along with a baking artifact. With Zef's prompting, he traced the artifact to the baking cage colliding with itself. A small artifact remains near the moustache, but it's only visible up close.</p>
+<p>Zef found that FBX exports came out shaded sharp because a geometry export checkbox needs to be ticked to keep shade smooth. Zef said 'Gary' looks good and is on hold until he gets a texture and rig. Brandon is detailing the vehicle next, then plans to bake, try early texturing, and test his rigging tool on non-humanoids.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Brandon got a decent bake of the Janitor Snail character.</li>
+<li>The baking artifact came from the cage colliding with itself; a minor bit remains near the moustache.</li>
+<li>Zef found the FBX export checkbox that keeps shade smooth.</li>
+<li>Gary is on hold until he gets a texture and rig.</li>
+<li>Brandon is moving on to the vehicle, then baking, texturing and rigging tests.</li>
+</ul>
+<p><strong>Topics:</strong> Texture baking, FBX export, Character Gary, Vehicle modeling</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Will Brandon's rigging tool work on non-humanoid characters?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>found out why all the fbx's i kept getting were marked sharp. Apparently if you want them to maintain the "shade smooth" option when exporting you've gotta check that little box under geometry</p>
+<p>so at least not, they won't look so blocky going into unreal.</p>
+<p>— <strong>Zef</strong> in #Sprint 7 - Janitor Snail (<a href="https://discord.com/channels/1511905718419198013/1559444880701522000/1570285219615998042">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1559444880701522000/1569213365962940506">Janitor Snail character with a first color bake</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1559444880701522000/1569563502929125386">Close-up of the moustache baking artifact</a></li>
+<li><a href="https://discord.com/channels/1511905718419198013/1559444880701522000/1570285219615998042">FBX export settings for keeping shade smooth</a></li>
+</ul>
+<h2>#📝│narrative-lead-discussion</h2>
+<p><em>10 messages from 5 people</em></p>
+<p>sadegun93 asked whether the sprint had ended and what Quest Design pairs should work on next, and shared the Quest Brainstorming doc. Ridley commented on the doc and asked that outlines show the quest giver's initial ask. Ridley decided the pairs should flesh out the individual Act 1 quests by 11/21. The goal is to start Act 1 game writing before the end of November and implement it in Twine by mid-December, without crunch.</p>
+<p>butchbear pinged Matt Barnes, sadegun93 and Luolang about a meeting on how narrative can contribute to puzzles. Matt said he'd update it that night.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Ridley set an 11/21 due date for fleshing out the Act 1 quests.</li>
+<li>Act 1 game writing should start before the end of November, with Twine implementation by mid-December.</li>
+<li>Ridley asked quest outlines to include the quest giver's initial ask.</li>
+<li>A meeting is being set up on narrative's role in puzzles.</li>
+</ul>
+<p><strong>Topics:</strong> Quest design, Act 1 timeline, Narrative/puzzle overlap</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>When will the narrative/puzzle meeting be scheduled?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Let’s assign them to fleshing out the individual quests for Act 1 with an 11/21 due date. I want the game writing portion of the work for Act 1 to start before the end of the month, so we can start getting that implemented in Twine by mid-December. If we can hit those goals early with even some of the quests (without crunching), that would be even better, but I’m trying to give enough time so hopefully nobody will feel like they have to crunch.</p>
+<p>— <strong>Ridley</strong> in #📝│narrative-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517557907036836082/1569800171292983408">jump</a>)</p>
+</blockquote>
+<h2>#❔tech-questions❔</h2>
+<p><em>9 messages from 5 people</em></p>
+<p>After the Gitea OAuth key was regenerated, MisterLaddie and Jacob Braunhut had trouble logging in from the command line; Jacob could log in through the browser but not the terminal. VibeBlind told MisterLaddie he can add icons to issue #460 as links or artifacts. ogam is building a map screenshot and coordinate conversion tool and asked where its images and custom tools should go.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Everyone must re-login to Gitea with a new password after the OAuth key was regenerated.</li>
+<li>Jacob Braunhut can log in via browser but not from the terminal.</li>
+<li>ogam is building a map tool for screenshots and world-to-map coordinate conversion.</li>
+</ul>
+<p><strong>Topics:</strong> Gitea authentication, Tooling, GitHub issues</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Was Jacob Braunhut's terminal login issue resolved?</li>
+<li>Where should map images go (Maps/Images?), and should custom tools sit under the 'Atlantis' menu category?</li>
+</ul>
+<h2>#Gitea Security</h2>
+<p><em>9 messages from 3 people</em></p>
+<p>Xhemoz asked for advice on using the Gitea security incident in a state IT/Security internship application. Adrian said he wasn't sure, explaining that sysadmin/network security has been a hobby of his for 8 years (he shared a photo of his home server) while he works as a software engineer focused on game engine tools. Adrian is still drafting a report on the incident, delayed by work travel. VibeBlind reminded Adrian he isn't stuck with the admin role, and Adrian said he enjoys being server owner but is busy juggling LEGO, Wolcen, TAGAP and his own game. Xhemoz mentioned the breach in the application, credited Adrian as Gitea admin for rotating OAuth keys, and reset his own GitHub password as a precaution.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xhemoz cited the Gitea breach response in a state IT security internship application.</li>
+<li>Adrian shared a photo of his home server, built through 8 years of hobby sysadmin work.</li>
+<li>Adrian is still drafting an incident report, slowed by work travel.</li>
+<li>Adrian credited for rotating OAuth keys; Xhemoz reset his GitHub password as a precaution.</li>
+<li>Adrian is avoiding extra tasks while juggling LEGO, Wolcen, TAGAP and his own game.</li>
+</ul>
+<p><strong>Topics:</strong> security incident, Gitea administration, internship application, workload</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Adrian's incident report draft is still unfinished.</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I am aware of that, I actually like the owner of the server part 😛 </p>
+<p>But I had a chaotic schedule switching between LEGO / Wolcen / TAGAP and my own game in the past few months 🫠</p>
+<p>So I would like to avoid taking more than I know I can deliver at the moment</p>
+<p>— <strong>Adrian</strong> in #Gitea Security (<a href="https://discord.com/channels/1511905718419198013/1568743824694444174/1571189032371753001">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>just making sure you didn't feel like your got stuck with it</p>
+<p>— <strong>VibeBlind</strong> in #Gitea Security (<a href="https://discord.com/channels/1511905718419198013/1568743824694444174/1571194195216044125">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1568743824694444174/1571086413259087872">Adrian's home server setup</a></li>
+</ul>
+<h2>#finishing up building a map tool to take</h2>
+<p><em>8 messages from 2 people</em></p>
+<p>ogam described a map tool for the journal map, also reusable for a minimap. It scans all levels for actors tagged with something like MapBounds (combining their AABBs), takes a top-down orthographic screenshot, and saves the level bounds to JSON for runtime use. The remaining step is a Slate UI for choosing which levels to process. dbugslayer confirmed it's separate from his QA screenshot tool (PR #303). He asked ogam to split issue #146 into sub-issues and keep its status up to date.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>ogam's tool captures orthographic level screenshots and saves bounds to JSON for the journal map.</li>
+<li>Next step is a Slate UI for picking which levels to process.</li>
+<li>dbugslayer asked ogam to break issue #146 into sub-issues and keep its status updated.</li>
+</ul>
+<p><strong>Topics:</strong> Journal map tool, Issue tracking</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Has issue #146 been broken into sub-issues yet?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>it's different, this is for map side of journal and can be reused for minimap if we get to that.</p>
+<p>currently tool looks over all levels and checks for all <code>AActor</code> (can be multiple, it would combine all AABBs) with specific tag say <code>MapBounds</code></p>
+<p>it'll take a top down orthographic screenshot and save level bounds in some json so we can use it at runtime</p>
+<p>— <strong>ogam</strong> in #finishing up building a map tool to take (<a href="https://discord.com/channels/1511905718419198013/1569525841069609020/1569530065124065404">jump</a>)</p>
+</blockquote>
+<h2>#Coraltech Name Ideas</h2>
+<p><em>8 messages from 2 people</em></p>
+<p>Ridley asked for more Coraltech name ideas ahead of another poll in a couple of days. Lianhua suggested Acrotech, Filatech, Filaware, Filex and Acropex.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Lianhua proposed five names: Acrotech, Filatech, Filaware, Filex and Acropex.</li>
+<li>Ridley plans another poll in a couple of days.</li>
+</ul>
+<p><strong>Topics:</strong> Naming, Polls</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Which name will win the upcoming poll?</li>
+</ul>
+<h2>#@Aldo Xhemollari [Tech] (EST), @Glen</h2>
+<p><em>8 messages from 4 people</em></p>
+<p>Glenny couldn't get into Gitea at asgc.freemyip via GitHub sign-in. Xhemoz brought in Adrian, who found the GitHub button working on his end. Glenny reported a "Registration is disabled" error when signing in with GitHub and "Username or password is incorrect" when linking an existing account, even after making a new account. Glenny suspected the account was never registered, since an access request page led nowhere. Adrian concluded it's a server config issue and will report back once it's fixed.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Glenny gets "Registration is disabled. Please contact your site administrator." when signing in with GitHub.</li>
+<li>Linking an existing account fails with "Username or password is incorrect."</li>
+<li>Adrian traced it to the server config and is working on a fix.</li>
+</ul>
+<p><strong>Topics:</strong> Gitea access, GitHub OAuth, server configuration</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Adrian still needs to fix the Gitea server config so Glenny can register/sign in.</li>
+</ul>
+<h2>#Austin Billinghurst - 2D/3D Artist</h2>
+<p><em>7 messages from 3 people</em></p>
+<p>Zef gave Austin (Nitro) feedback on the Serena concepts. He liked the WW1 war-nurse idea but asked for research into clothing materials that would work underwater. He also suggested exploring which merfolk type she is, such as whale folk, with whale baleen as a reference for hair. Nitro argued the WW1 outfit might suit a different character, since Serena's story is about a neighborhood kid doing her best. Nitro planned to ask the writer, and Zef was open to other references. GJtheAutist loved the sketches.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Zef liked the WW1 war-nurse direction for Serena but asked for research into underwater-friendly materials.</li>
+<li>Zef suggested making Serena whale folk, with whale baleen as a hair reference.</li>
+<li>Nitro felt the WW1 outfit might fit a different character better and planned to ask the writer.</li>
+</ul>
+<p><strong>Topics:</strong> Serena character design, Art feedback, Merfolk races</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>What does the writer think about Serena's outfit direction?</li>
+<li>Which merfolk type will Serena be?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Loving the ideas for Serena!
+I think having her look like a war nurse from WW1 would be really interesting. </p>
+<p>We'll just have to be careful with the kinds of materials we're using. I had Debra do her own research into possible alternatives to the standard textiles we think of because most cloth we use on land wont work underwater. 
+So do a little more research into what some alternative clothing materials may be. </p>
+<p>Also try to think more about what specific kind of merfolk she could be. We could make her Jellyfolk similar to Castella, but i think it would be interesting to explore other whale folk. You could then use Whale Baleen as a reference to  possible whale hair texture. (Notice Vapor's solution to "hair" with the extended tendrils)</p>
+<p>All in all, great work! Next I'll just have you explore more versions of her using the character races and ideas what we know we'll be trying to put into the game already and riff off of those!</p>
+<p>— <strong>Zef</strong> in #Austin Billinghurst - 2D/3D Artist (<a href="https://discord.com/channels/1511905718419198013/1530237312871563265/1569496362293264586">jump</a>)</p>
+</blockquote>
+<h2>#Alan Lee - Unity VFX Artist</h2>
+<p><em>7 messages from 2 people</em></p>
+<p>big_al iterated on a watercolor spread VFX. Following Zef's tip, he added multiply and lerp adjustments plus noise. Zef approved cleaning up the effect and setting defaults. Zef also liked big_al's idea of triggering the spread on collision or interaction, which could open options for puzzle design.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The watercolor spread now wraps edges and has an adjustable rim.</li>
+<li>Multiply, lerp and noise fixed the washed-out look.</li>
+<li>A collision- or interaction-triggered spread was approved.</li>
+</ul>
+<p><strong>Topics:</strong> VFX, Watercolor shader</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Yes and yes, man! That sounds super cool.</p>
+<p>Looks great. Yeah go ahead and clean it up and set the defaults you think would be good. </p>
+<p>I think having the effect be trigger-able on collision and/or interact could open up the design/puzzle crew to do something interesting with that in the future… so yeah why not! </p>
+<p>Nice work brudda!</p>
+<p>— <strong>Zef</strong> in #Alan Lee - Unity VFX Artist (<a href="https://discord.com/channels/1511905718419198013/1530157305595957268/1569477556367921225">jump</a>)</p>
+</blockquote>
+<h2>#🎸│general</h2>
+<p><em>7 messages from 6 people</em></p>
+<p>Xelnath posted the latest newsletter link. MisterLaddie pointed out that Quixel Megascans assets (models, materials, decals, brushes, textures) are free again and asked whether Project Atlantis should use them or focus on its own assets. Lunaz_xo replied that there's no harm in grabbing free assets that come with a commercial license.</p>
+<p>dbugslayer announced that Unreal Engine 5.8 and 5.9 Preview upgrade branches are available to explore: <code>dtavares/upgrade-unreal-5.8</code> and <code>dtavares/upgrade-unreal-5.9</code>. The week ended with Xhemoz, Lunaz_xo and Lianhua celebrating everyone's game jam progress.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Xelnath shared the latest newsletter.</li>
+<li>MisterLaddie flagged that Quixel Megascans assets are free again and asked if Project Atlantis should use them.</li>
+<li>Lunaz_xo recommended grabbing the free assets since they come with a commercial license.</li>
+<li>dbugslayer announced UE 5.8 and 5.9 Preview upgrade branches (dtavares/upgrade-unreal-5.8 and dtavares/upgrade-unreal-5.9).</li>
+<li>Xhemoz's shout-out on the game jam work drew 18 reactions.</li>
+</ul>
+<p><strong>Topics:</strong> Newsletter, Quixel Megascans, Unreal Engine upgrades, Game jam morale</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Should Project Atlantis use the free Megascans assets in production, or focus on making its own?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Great work everyone on the game jam!</p>
+<p>— <strong>Xhemoz</strong> in #🎸│general (<a href="https://discord.com/channels/1511905718419198013/1515509844675661994/1570577414835142798">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p><strong>PSA</strong>&lt;:announcement:1332066213718921328&gt; -  Unreal Engine 5.8 and 5.9 Preview upgrade branches are available for anyone interested in exploring them.</p>
+<ul>
+<li><code>dtavares/upgrade-unreal-5.8</code></li>
+<li><code>dtavares/upgrade-unreal-5.9</code></li>
+</ul>
+<p>— <strong>dbugslayer</strong> in #🎸│general (<a href="https://discord.com/channels/1511905718419198013/1515509844675661994/1570508470267027517">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>It's so much fun to see everyone's progress like that!</p>
+<p>— <strong>✧･ﾟ: * 𝓛𝓾𝓷𝓪𝔃_𝔁𝓸 ꨄ *:･ﾟ✧</strong> in #🎸│general (<a href="https://discord.com/channels/1511905718419198013/1515509844675661994/1570578698904797259">jump</a>)</p>
+</blockquote>
+<h2>#Gabriella Longtin - 3D Artist [Prop/Creature]</h2>
+<p><em>6 messages from 2 people</em></p>
+<p>Eidethea (Gabi) shared the high-poly NPC_Mermaid FBX and a screenshot, unsure whether the neck is long enough, and offered to retopologize and unwrap once the look is approved. Zef couldn't open the ASCII FBX and asked for a binary export. Gabi shared it via Google Drive as NPC_Mermaid_02.fbx, and Zef will take a look soon.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The NPC Mermaid sculpt was shared and is looking a lot better.</li>
+<li>A binary FBX was shared via Google Drive for review.</li>
+<li>Retopology and unwrapping will follow approval.</li>
+</ul>
+<p><strong>Topics:</strong> NPC Mermaid, FBX export, Review</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Is the mermaid's neck long enough? Zef's review is pending.</li>
+</ul>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1529463396544544768/1569946517333213299">Gabi's high-poly NPC Mermaid sculpt</a></li>
+</ul>
+<h2>#@Preston Phung | QA Dir/Prod</h2>
+<p><em>6 messages from 2 people</em></p>
+<p>EMatter and ThePokePreston arranged a chat to go over some items. They planned it for Thursday, then met earlier than scheduled in the QA voice channel on Nov 12.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>EMatter and ThePokePreston met in QA voice on Thursday Nov 12, a bit earlier than planned.</li>
+</ul>
+<p><strong>Topics:</strong> scheduling, QA sync</p>
+<h2>#🗓️│production-lead-discussion</h2>
+<p><em>6 messages from 3 people</em></p>
+<p>Leads talked about careers and the jam retro. ThePokePreston described 'T-shaped' developers (deep in one discipline, broad in others), noting that applying as a specialist is usually better. David Thompson agreed that cross-discipline knowledge reduces friction, and said studios focus on specialist roles because those are easier to assess. For the retro, ThePokePreston argued the jam lacked proper preproduction and a clear vision holder, which left people unsure how to contribute so they dropped off. He pointed to the University of Utah capstone model: small prototype teams that pitch and cut ideas, then merge into larger teams. Cafedunoir liked the approach.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Discussion of T-shaped developers vs. applying as a specialist.</li>
+<li>David Thompson: studios favor specialist roles because they're easier to assess and measure.</li>
+<li>Retro takeaway: the jam needed preproduction, a vision holder and a clearer game vision earlier.</li>
+<li>University of Utah capstone model suggested: small prototype teams, pitch and cut, then merge.</li>
+</ul>
+<p><strong>Topics:</strong> career advice, T-shaped developers, jam retrospective, preproduction</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Also, in terms of retro for the jam, I think we were missing a proper preproduction part of development before bringing people on. IK it was kind of supposed to be the ICs are helping with the preprod and planning, but it ended up with people not knowing what to do or how to contribute and dropping off. The way the University of Utah structured things for the year long capstone project was getting people into smaller teams and prototyping game mechanics and ideas for a couple weeks first and then pitching and cutting games. Then they reorged and combined teams together to make bigger teams with a more concrete goal/game idea. I do think we suffered from not really knowing what we were making, even tho the team at large was responsible for creating the ideas for what we were making for a long time.</p>
+<p>TLDR need some kind of preproduction and vision holder + more concise vision for the game earlier, and get people working on things related to their discipline earlier.</p>
+<p>— <strong>ThePokePreston</strong> in #🗓️│production-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517558685956706534/1571285970383282228">jump</a>)</p>
+</blockquote>
+<div></div>
+
+<blockquote>
+<p>I was gonna add to the conversation, my university always pressed the idea of T shaped developers, meaning you are really specced in 1 discipline but know a general amount of the rest. Probably when applying, advertising as a specialist is better bc they are looking for someone to do a specific thing, but the other knowledge is always important.</p>
+<p>— <strong>ThePokePreston</strong> in #🗓️│production-lead-discussion (<a href="https://discord.com/channels/1511905718419198013/1517558685956706534/1571284082640289794">jump</a>)</p>
+</blockquote>
+<h2>#🔕│leads-inactive-or-away</h2>
+<p><em>5 messages from 3 people</em></p>
+<p>Leads shared availability updates. MisterLaddie was away one afternoon to watch Godzilla Minus Zero with his dad. dbugslayer is mostly away until Monday due to sick kids and school events. Xandemon is still sick and likely out until the end of the week.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>MisterLaddie took an afternoon off to see Godzilla Minus Zero with his dad.</li>
+<li>dbugslayer is mostly away until Monday.</li>
+<li>Xandemon is still out sick, likely until the end of the week.</li>
+</ul>
+<p><strong>Topics:</strong> Availability</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>I’ll be gone around 2:00pm EST to probably around 6:00pm EST as my dad is coming down to visit so we can go watch Godzilla Minus Zero</p>
+<p>— <strong>MisterLaddie</strong> in #🔕│leads-inactive-or-away (<a href="https://discord.com/channels/1511905718419198013/1528068500365643907/1569693927307477003">jump</a>)</p>
+</blockquote>
+<h2>#❔qa-questions❔</h2>
+<p><em>5 messages from 3 people</em></p>
+<p>dbugslayer asked where to document the current input mappings, and ThePokePreston said this channel was fine. dbugslayer then announced ProjectAlantis v0.1.4 for Windows on the Steam <code>qa_testing</code> branch, with a full control reference: Interact moved from E to F (RB to B/Circle on controller), ballast cycling added on Q/E (LB/RB), ballast selection applying 0.5s after the last press, ballast controls now working on land, and J as an extra journal shortcut while swimming. Hamm also let ThePokePreston know they'd been away due to their daughter's health setback, and Preston was understanding.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>ProjectAlantis v0.1.4 (Windows) published on the Steam <code>qa_testing</code> branch.</li>
+<li>Interact rebound from E to F on keyboard and from RB to B/Circle on controller.</li>
+<li>Ballast cycling added via Q/E or LB/RB, applying 0.5s (tunable) after the last press.</li>
+<li>Ballast controls now work on land, and J opens the journal while swimming.</li>
+<li>The build announcement drew 12 reactions.</li>
+</ul>
+<p><strong>Topics:</strong> QA build release, control mappings, ProjectAlantis v0.1.4</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>ProjectAlantis v0.1.4 for Windows has been published on the <code>qa_testing</code> branch on Steam. Please get it while it's hot.</p>
+<p><strong>Note about the controls:</strong></p>
+<p>Controls updated in 0.1.4</p>
+<p>• Interact: changed from <strong>E</strong> → <strong>F</strong> (keyboard), and <strong>RB</strong> → <strong>B / Circle</strong> (controller).
+• Ballast cycling: added <strong>Q/E</strong> (keyboard) or <strong>LB/RB</strong> (controller), replacing the controller face-button shortcuts.
+• Ballast selection applies <strong>0.5 seconds</strong> (tunable in the editor) after the last cycle press.
+• Ballast controls now work on land.
+• <strong>J</strong> is an additional journal shortcut while swimming.</p>
+<p>Keyboard &amp; mouse
+Action                    Binding
+────────────────────────────────────────────
+Move:                                 WASD / arrow keys
+Look                                   Mouse
+Jump (on land)                Space
+Crouch (on land)              Left Shift
+Interact                               F
+Cycle ballast forward     Q
+Cycle ballast backward  E
+Select Descend                 2
+Select Wander                   3
+Select Ascend                    4
+Open journal                        Tab
+Open journal (swimming) J
+Pause menu                          Escape
+UI interaction                       Left mouse button
+Screenshot + metadata    F9*</p>
+<p><strong>Controller</strong>
+Action                                 Xbox / PlayStation
+──────────────────────────────────────────
+Move                                    Left stick
+Look                                     Right stick
+Jump (on land)                 A / Cross
+Crouch (on land)              Right-stick click
+Interact                               B / Circle
+Cycle ballast forward      LB / L1
+Cycle ballast backward  RB / R1
+Open journal                      Menu / Options
+UI interaction                     B / Circle</p>
+<p><strong>Ballast cycle:</strong> Descend → Wander → Ascend → Descend. E / RB cycles in reverse.</p>
+<p><strong>F9</strong> requires the <code>-debug</code> launch option in this Shipping build. The debug menu is unavailable in 0.1.4; enabling it with <code>-debug</code> is tracked for a future update.</p>
+<p>— <strong>dbugslayer</strong> in #❔qa-questions❔ (<a href="https://discord.com/channels/1511905718419198013/1528748019770724454/1570252193716768769">jump</a>)</p>
+</blockquote>
+<h2>#I'm trying to log in, but I'm having</h2>
+<p><em>4 messages from 2 people</em></p>
+<p>dbugslayer explained that with 2FA enabled, you now need an access token instead of your password, and linked the docs. Jacob Braunhut got it working.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Logins now need an access token because of 2FA.</li>
+<li>Jacob Braunhut's login issue was resolved.</li>
+</ul>
+<p><strong>Topics:</strong> 2FA, Access tokens</p>
+<h2>#[ASGC-Game-Jam/asgc-gamejam-2026] Pull r...</h2>
+<p><em>4 messages from 2 people</em></p>
+<p>dbugslayer asked Xhemoz for a quick PR review. Xhemoz needed to sleep before work, and dbugslayer noted it was a one-line change.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>dbugslayer requested a quick review of a one-line PR.</li>
+</ul>
+<p><strong>Topics:</strong> PR review</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>Did the one-line PR get reviewed?</li>
+</ul>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>it's a one line change</p>
+<p>— <strong>dbugslayer</strong> in #[ASGC-Game-Jam/asgc-gamejam-2026] Pull r... (<a href="https://discord.com/channels/1511905718419198013/1569940861066674339/1569941821805830175">jump</a>)</p>
+</blockquote>
+<h2>#Today's newsletter is up:</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>MagneticMemory offered to help with characters that still need writers and asked to have the creators tagged. Xelnath pointed them to a dedicated channel to ask there.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>MagneticMemory volunteered to write for unassigned characters.</li>
+<li>Xelnath linked the channel where creators can be asked.</li>
+</ul>
+<p><strong>Topics:</strong> Character writers</p>
+<h2>#Esai Alvarez [Animation, Char/Color/BG Design, Concept/Vis Dev]</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>Zef praised Esai's Dr. Longshore updates and suggested removing the nose and adding two more arms, with one final simplification pass later for the modelers. starsixty9 posted the updated version, closer to Zef's design, and was unsure about the colors.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Zef asked for no nose and two more arms on Dr. Longshore.</li>
+<li>An updated design was posted; the colors are still uncertain.</li>
+</ul>
+<p><strong>Topics:</strong> Character design, Dr. Longshore</p>
+<p><strong>Open questions</strong></p>
+<ul>
+<li>What should the color scheme be for Dr. Longshore?</li>
+</ul>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1529026523242430486/1569924904613187687">Zef's feedback on the Dr. Longshore design</a></li>
+</ul>
+<h2>#Jessie Leung: 3D Prop/Environment Artist</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>Jess shared a video comparing two visual styles for a water/caustics effect: a flatter, cartoony version (left) and a more 'real' version (right). Zef praised the work and asked for something close to the middle but leaning toward the cartoony side, with tighter caustics and less blur on the highlights, sharing a reference image (while joking it shouldn't be that hand-painted).</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>Jess produced two style options: flat/cartoony vs. more realistic.</li>
+<li>Zef's direction: land near the middle, leaning cartoony, with tighter caustics and less highlight blur.</li>
+<li>Zef shared a hand-painted reference image, joking the final shouldn't be quite that hand-painted.</li>
+</ul>
+<p><strong>Topics:</strong> art direction, caustics/water shading, style exploration</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>that's looking great Jessie, lets see if we can find somewhere close to the middle, leaning slightly more to the left, </p>
+<p>like a bit tighter caustics and a bit less blur on the highlights and i think it will be perfect</p>
+<p>Nice work!</p>
+<p>— <strong>Zef</strong> in #Jessie Leung: 3D Prop/Environment Artist (<a href="https://discord.com/channels/1511905718419198013/1529209424931983441/1570288646874079262">jump</a>)</p>
+</blockquote>
+<p><strong>Images</strong></p>
+<ul>
+<li><a href="https://discord.com/channels/1511905718419198013/1529209424931983441/1570288646874079262">Zef's reference for the target caustics look</a></li>
+</ul>
+<h2>#Im getting a weird new (to me) issue</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>dbugslayer helped Matt Barnes with a Gitea login problem, noting that with 2FA enabled (recommended) you need an access token instead of a password, and linked the docs. Matt confirmed that generating a new token fixed it.</p>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>With Gitea 2FA enabled, an access token is needed instead of a password.</li>
+<li>Matt Barnes resolved his issue by generating a new token.</li>
+</ul>
+<p><strong>Topics:</strong> Gitea authentication, 2FA, access tokens</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>Did you reset your gitea password? If enabling 2FA (recommended) you'll need an access token instead of pw.</p>
+<p>See the doc link in the message below.
+https://discord.com/channels/1511905718419198013/1569088109851844709/1569091626436001802</p>
+<p>Let me know if that fix (or not) your problem.</p>
+<p>— <strong>dbugslayer</strong> in #Im getting a weird new (to me) issue (<a href="https://discord.com/channels/1511905718419198013/1570237308521943123/1570239662495371265">jump</a>)</p>
+</blockquote>
+<h2>#❔narrative-questions❔</h2>
+<p><em>3 messages from 2 people</em></p>
+<p>Plasmak returned after time away and asked how to catch up and contribute. Pruthvi explained the Plot pod's work is finished and its members are being moved to other pods:</p>
+<ul>
+<li>Character &amp; Cinematics (lead Joseph): character bios and sample dialogue in the Twine playable.</li>
+<li>Quest Design (lead Stephen): assembling Act quests for the Twine prototype, with Act 1 as the priority.</li>
+<li>Game Writing &amp; Research (Caitlin and Pruthvi): the world and steampunk bibles.
+Pruthvi suggested the bible work needs more hands and is a good starting point, and pointed Plasmak to the project update.</li>
+</ul>
+<p><strong>Highlights</strong></p>
+<ul>
+<li>The Plot pod's work is finished and its members are joining other pods.</li>
+<li>Character &amp; Cinematics (lead Joseph) is writing character bios and sample dialogue in Twine.</li>
+<li>Quest Design (lead Stephen) is prioritizing Act 1 quests.</li>
+<li>The world and steampunk bibles (Caitlin and Pruthvi) could use more help.</li>
+</ul>
+<p><strong>Topics:</strong> onboarding, narrative pods, Twine prototype, world bible</p>
+<p><strong>Notable messages</strong></p>
+<blockquote>
+<p>You were part of the Plot pod, but with the plot work now finished, we are distributing its members to other pods as additional support.</p>
+<p>The Character &amp; Cinematics Pod is currently working on character biographies and sample dialogues on the Twine playable. Joseph's the pod's lead, so if you're interested in writing character content, I'd speak with him. The Quest Design Pod is currently working on putting the quests for the Acts together to prototype on the Twine playable. Stephen's the pod's lead, so if you're interested in designing quests, I'd speak with him. (Current priority is to get Act 1's quests done.) The Game Writing &amp; Research Pod is currently working on the world and steampunk bibles. Currently, only Caitlin and I are working on it.</p>
+<p>Purely from a resource standpoint, the bible work could use more hands, and it's a good place to start for anyone coming from Plot, IMO. But poke around before you pick what you like to work with or are most curious about.</p>
+<p>Non-writing-wise, go check out the project update in #<strong><em>hidden</em></strong>, it might help you understand what's been happening so far overall.</p>
+<p>— <strong>Pruthvi</strong> in #❔narrative-questions❔ (<a href="https://discord.com/channels/1511905718419198013/1528747915122708631/1570971487572332677">jump</a>)</p>
+</blockquote>
+</main></body>
+</html>
